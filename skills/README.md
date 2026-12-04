@@ -1,0 +1,18 @@
+# Proposed skills
+
+Drafts in the same format as the live skill library (`SKILL.md` with `name` and `description` front matter). **Not installed.** EA installs the ones Trevor approves.
+
+They're written generically: roles by name (the coordinator, Ona Janitor, Jira Janitor, PR Janitor), no bot ids. Ids and section ids live in [`roles/README.md`](../roles/README.md) and the briefs.
+
+| Skill | Who uses it | When |
+|---|---|---|
+| [spin-up-single-task-bot](spin-up-single-task-bot/SKILL.md) | Coordinator | Trevor mentions a new actionable bit. |
+| [implementation-pr-flow](implementation-pr-flow/SKILL.md) | Implementation bots | Owning a change from first commit to merged. |
+| [pr-review-bot](pr-review-bot/SKILL.md) | Review bots | Reviewing someone else's PR for Trevor. |
+| [adversarial-review](adversarial-review/SKILL.md) | Any bot with a PR | CI is green and before `ready_for_review`. |
+| [draft-slack-review-request](draft-slack-review-request/SKILL.md) | Implementation bots | PR is blocked on a human review. |
+| [ona-env](ona-env/SKILL.md) | Any bot | Work needs the full stack. |
+| [cull-bot](cull-bot/SKILL.md) | Coordinator and finishing bots | Finished-when is met. |
+| [daily-come-online](daily-come-online/SKILL.md) | Coordinator and every bot | 8:30 AM PT resume. |
+| [daily-spin-down](daily-spin-down/SKILL.md) | Coordinator and every bot | EOD or 6 PM PT. |
+| [janitor-sweep](janitor-sweep/SKILL.md) | Janitors | Writing or running a recurring sweep. |

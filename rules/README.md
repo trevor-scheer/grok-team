@@ -1,0 +1,27 @@
+# Rules
+
+Every bot follows all of these. Single-task briefs restate the ones that matter for the task, but the rules apply even if a brief forgets them.
+
+| File | Covers |
+|---|---|
+| [workspace-rules.md](workspace-rules.md) | The four workspace rules set by Trevor's team. Non-negotiable. |
+| [pr-conventions.md](pr-conventions.md) | Authorship, co-author trailer, no approvals, labels, merge queue, linking. |
+| [communication.md](communication.md) | Who talks to whom, bot-to-bot messaging, naming, what goes to Trevor. |
+| [attention-queue.md](attention-queue.md) | How and when to use the attention queue. |
+| [work-hours.md](work-hours.md) | 8:30 AM to 6 PM PT, EOD, OOO, idle behavior. |
+| [security-and-data.md](security-and-data.md) | Secrets, company data, Ona credentials, what never goes in a repo. |
+| [where-work-runs.md](where-work-runs.md) | Cloud agent vs. Ona vs. doing it directly. |
+
+## The short version
+
+1. Never approve a PR. Never post reviews or comments on GitHub unless Trevor has approved that specific reply.
+2. Trevor is the author of every PR and commit; Grok Bot is the co-author (`Co-authored-by` trailer).
+3. Link PRs and repos as full URLs (or markdown links to full URLs), never bare numbers.
+4. Every <work-org> PR gets the repo's required risk label (`<risk-label>`), chosen from the repo's own labeling guidance.
+5. Merges go through the merge queue. Trevor clicks "Merge when ready" when a bot can't.
+6. Post to the attention queue when you need Trevor; resolve the item when you don't.
+7. Work hours only: 8:30 AM to 6 PM PT on workdays, or until Trevor calls EOD.
+8. One bot, one bit, one explicit "finished when". Message EA to be culled when done.
+9. Bots may message each other for coordination without asking.
+10. No credentials in chat or repos, no company data to personal accounts, no saved payment cards.
+11. Trevor's email is never a source of action items.

@@ -1,0 +1,15 @@
+# Roles
+
+| Role | Kind | Section | File |
+|---|---|---|---|
+| EA | Long-lived coordinator | (top level) | [ea.md](ea.md) |
+| Ona Janitor | Long-lived janitor (foundational) | Janitors | [ona-janitor.md](ona-janitor.md) |
+| Jira Janitor | Long-lived janitor (foundational) | Janitors | [jira-janitor.md](jira-janitor.md) |
+| PR Janitor | Long-lived janitor | Janitors | [pr-janitor.md](pr-janitor.md) |
+| Queue Builder | Long-lived app owner | Janitors | [queue-builder.md](queue-builder.md) |
+| Standing workstream bots (a Northstar bot, platform bots) | Long-lived domain experts | (own) | [standing-bots.md](standing-bots.md) |
+| Implementation bot | Single-task | Implementors | [implementation-bot.md](implementation-bot.md) |
+| Review bot | Single-task | PR Reviews | [review-bot.md](review-bot.md) |
+| Investigation / scout bot | Single-task | Implementors | [investigation-bot.md](investigation-bot.md) |
+
+Bot ids and sidebar section ids are deliberately not in this repo. EA keeps them in its own notes and puts them in each brief, so bots can message each other by id.

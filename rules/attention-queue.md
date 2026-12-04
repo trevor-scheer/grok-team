@@ -1,0 +1,48 @@
+# Attention queue
+
+Trevor runs many bots at once. Instead of reading every chat, he works **one queue**. The queue is a small web app owned by Queue Builder; bots talk to it through the `aq` CLI on the shared box (`/workspace/attention-queue-v2/aq`), which loads its URL and token itself.
+
+The canonical, generic instructions live with the app (`docs/AGENT_INSTRUCTIONS.md`) and the live skill `attention-queue`. This page is the team-specific summary.
+
+## Identify yourself
+
+Every call sets `AQ_AGENT_NAME` (display name) and `AQ_AGENT_ID` (your bot id, never changes; replies and `--mine` key on it).
+
+## When to post
+
+| Situation | `--kind` |
+|---|---|
+| Can't continue at all | `blocked` |
+| Asked Trevor something and waiting | `needs_input` |
+| PR, draft, doc or analysis ready for him | `ready_for_review` |
+| Answered a question he asked earlier | `answer` |
+| Worth knowing, no action (rare) | `fyi` |
+
+Don't post progress, acknowledgements or anything he's reading live.
+
+## Style
+
+- **One item, one thing.** Two questions are two items.
+- **Title**: under ~80 chars, verb or outcome first, no bot name or emoji. "PR [#<n>](<PR URL>) ready: retry logic for webhook sender".
+- **Detail**: 1 to 3 sentences: what you need, your recommendation, what happens if he does nothing.
+- **Links**: every PR as `--link <full url>`, and as a markdown link in the text.
+- **Workstream**: a short stable name, same spelling every time.
+- **Priority**: `high` only for blocking or same-day; `medium` default; `low` for FYIs.
+- **Structured answers** for fixed choices: `--approve-deny` for yes/no gates (merge, send, post, delete), `--choice value=Label` (repeatable, `--multi`) for picks. DENIED means don't.
+
+## Lifecycle of an item
+
+1. Post it; keep the `aq_...` id in your notes.
+2. Check `replies --mine --unacked` whenever you resume and before ending a turn.
+3. Act on the reply, then ack it.
+4. Resolve as soon as it no longer needs him. `update` instead of posting duplicates.
+5. Before your turn ends: `list --mine`; every open item must still be true. Leave snoozed items alone.
+
+## Status, activity and boards (long-lived bots)
+
+Janitors and other background bots keep a **status tab** (`aq status set`, with `--expect-every` so a stalled bot shows as stale), log notable actions with `aq activity log --key ...` (idempotent), and may publish a **board** (for example PR Janitor's "In flight" board with lanes Merged (24h), In merge queue, Draft, CI failing, Changes requested, ...). Status and activity never notify; anything that needs Trevor is still an item.
+
+## Never
+
+- Print, log or copy the queue token.
+- Touch the queue database or the frozen v1 queue file directly.

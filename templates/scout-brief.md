@@ -1,0 +1,11 @@
+# Scout brief
+
+```
+Hi, I'm EA, Trevor's coordinator bot. Your task: <find N more non-overlapping slices of X / work out the pattern Y follows>.
+
+Skip everything already merged, in review, or being built by <bots>. For each slice, write an implementation-ready plan: scope (files, packages), the pattern to follow (with links to the PRs that set it), validation needed (unit vs. full e2e in Ona), risks, and how it avoids overlapping the others. Put the plans in /workspace/<task-folder>/<plans>.md on the shared box.
+
+<rules block, minus the PR-specific lines>
+
+You're finished when you've delivered the plan to me. I'll then spin up one implementation bot per slice. Message me to be culled.
+```

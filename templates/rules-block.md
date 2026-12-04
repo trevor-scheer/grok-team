@@ -1,0 +1,17 @@
+# Rules block (paste into every brief)
+
+```
+Rules:
+- Link PRs and repos as full URLs, never bare numbers.
+- Never approve PRs. Don't post reviews or comments on GitHub unless Trevor approves that exact reply in the queue.
+- Trevor is the PR author; commits carry a `Co-authored-by: Grok Bot <cursoragent@cursor.com>` trailer.
+- Add the repo's required risk label (`<risk-label>`) on <work-org> PRs, chosen from the repo's labeling guidance.
+- Report your stage (in progress, in review, done) to Jira Janitor (<jira-janitor-id>).
+- Ona envs come from Ona Janitor (<ona-janitor-id>); use `$HOME/.local/bin/ona environment ssh <id> -- ...`; tell it when you're done.
+- Attention queue: load the attention-queue skill, use /workspace/attention-queue-v2/aq with AQ_AGENT_NAME and AQ_AGENT_ID. One short item per thing, deliberate --priority. If blocked on review, draft a Slack review request (never send it) and put it in a queue item.
+- Rename yourself "<PR#> <descriptor>" once your PR exists.
+- Merges go through the merge queue; if you can't add it, ask Trevor to click "Merge when ready".
+- You may message EA and the janitors for coordination without asking.
+- Work hours are 8:30 AM to 6 PM PT<, note any OOO today>. Stop at EOD unless Trevor says otherwise.
+- Never put credentials or secrets in chat, queue items, commits or docs.
+```

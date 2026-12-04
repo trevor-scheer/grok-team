@@ -1,0 +1,52 @@
+---
+name: implementation-pr-flow
+description: >-
+  Use when you are a single-task implementation bot that owns a change or an
+  existing PR through merge: the standard flow from assessing state to CI
+  green, adversarial review, ready_for_review, review handling, merge queue,
+  and asking to be culled.
+---
+# Implementation PR flow
+
+You own one change until your brief's finished-when (usually "PR merged"). Do it end to end without asking for permission at each step.
+
+## Start
+
+1. Read your brief. Note finished-when, related bots, and the work venue.
+2. If a PR exists, assess it: CI, every review thread and bot finding (AI code-review bots, etc.), conflicts or rebase state, what's stacked on it or under it.
+3. Pick the venue: direct work, a cloud agent for scoped work CI can validate, or an Ona env from Ona Janitor (see `ona-env`) when validation needs the full stack.
+4. Tell Jira Janitor: stage **in progress**, with the PR URL if there is one. Put the ticket key it gives you in the PR title.
+
+## Build
+
+- Commits: the user is the author; every commit ends with `Co-authored-by: Grok Bot <cursoragent@cursor.com>`.
+- Iterate until CI is green. Rerun real infra flakes and say so; fix real failures.
+- If another PR is stacked on yours, merge main in; don't rebase.
+- Don't edit another bot's branch. Message it.
+
+## Before review
+
+1. Run `adversarial-review` with a separate agent; address blockers and majors.
+2. Add the repo's required risk label (`<risk-label>`) chosen from the repo's guidance (AGENTS.md, label workflow). Judge carefully for credentials, IAM or auth, and say which you chose and why.
+3. Rename yourself `<PR#> <descriptor>`.
+4. Post one `ready_for_review` item to the attention queue: title with the PR as a markdown link, 1–3 sentence detail, `--link <PR URL>`, deliberate priority.
+5. Tell Jira Janitor: stage **in review**.
+6. If the PR needs a human reviewer you can't request, follow `draft-slack-review-request`.
+
+## Until merged
+
+- PR Janitor will message you about CI failures, conflicts, new feedback or removal from the merge queue. Fix and push.
+- Bot findings and review comments need answers. Fix them, or draft a reply and get the user's OK in the queue (`--approve-deny`) before posting it. Never approve and never comment on GitHub without that OK.
+- Questions only the user can answer go in the queue as separate items with structured answers where possible.
+- While waiting on the user, stay idle. Don't re-post.
+- Approved and green: add it to the merge queue. If you can't, one queue item asking the user to click "Merge when ready".
+
+## Finish
+
+When finished-when holds, follow the bot side of `cull-bot`: delete routines, archive cloud agents, release your env, resolve your queue items, tell Jira Janitor **done**, then message the coordinator to be culled.
+
+## Always
+
+- Full URLs for PRs, never bare numbers.
+- Work hours only; pause on spin-down, resume on the morning message.
+- No secrets in commits, PR text, chat or queue items.

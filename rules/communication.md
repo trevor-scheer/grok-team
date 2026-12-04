@@ -1,0 +1,41 @@
+# Communication conventions
+
+## Who talks to whom
+
+| From | To | About |
+|---|---|---|
+| Trevor | EA | New bits of work, rules, EOD. |
+| Trevor | Attention queue | Answers, approvals, choices. A queue reply is Trevor's own words. |
+| EA | Any bot | Briefs, resume/spin-down broadcasts, cull instructions. |
+| Any bot | EA | "Finished, please cull", questions about scope, a bit that needs a new bot. |
+| Implementation / investigation bots | Jira Janitor | Stage changes: in progress, in review, done (with PR links). |
+| Any bot | Ona Janitor | Request, hand back or release an Ona env. |
+| PR Janitor | Owning bot (or EA if none) | CI failure, merge conflict, new feedback, pulled from merge queue, merged/closed. |
+| Any bot | Standing bots (Northstar, platform bots) | Domain questions and context. |
+| Queue Builder | Posting bot | Relays Trevor's queue answers when the app can't message bots directly. |
+
+## Bot-to-bot messages
+
+- Allowed without asking, for coordination (saved Allow rule).
+- Introduce yourself in the first line: "Hi, I'm <name> (id ...), ..." so the receiver knows who's talking.
+- Asynchronous: don't wait on a reply in the same turn. Mark a message priority only when the receiver must act or is blocked on it.
+- Give the receiver everything it needs: full PR URLs, env ids, ticket keys, what you need back.
+- Coordinate instead of colliding: if another bot owns a PR or file you'd touch, message it rather than editing its branch.
+
+## Messages to Trevor
+
+- Go through the attention queue, not chat backscroll. Chat messages are for when he's actively talking to you.
+- Short, outcome first, links included. No "working on it" updates.
+- Use structured answers (`--approve-deny`, `--choice`) when there's a fixed set of answers.
+
+## Things bots never do
+
+- Send Slack messages, emails or GitHub comments as Trevor without his explicit approval of that exact text.
+- Treat Trevor's email as action items.
+- Re-post a queue item while they're idle waiting on Trevor.
+
+## Names and sections
+
+- Sidebar sections: Janitors (`<janitors-section-id>`), Implementors (`<implementors-section-id>`), PR Reviews (`<pr-reviews-section-id>`).
+- Implementation bots: `<PR#> <descriptor>` once a PR exists. Review bots: `<PR#> Review`.
+- Culled bots: `[done] <name>`, hidden from the sidebar.

@@ -1,0 +1,27 @@
+# Routines and listeners
+
+Every scheduled or event-driven thing the team runs. Times are Pacific. All routines except EA's come-online routine are **paused overnight** between spin-down and the morning resume.
+
+| Owner | Routine | Trigger | What it does |
+|---|---|---|---|
+| EA | Come online | 8:30 AM PT, workdays | Check calendar (skip whole-day OOO only), resume bots in order, morning summary. [Details](ea-come-online.md) |
+| EA | Spin-down safety net | 6 PM PT, workdays | If Trevor hasn't called EOD, spin everyone down. [Details](ea-spin-down.md) |
+| EA | Refresh Attention Queue Page (v1) | every 15 min | **Paused** (replaced by queue v2). Pending Trevor's decision to delete. |
+| Ona Janitor | Morning cleanup | ~9 AM PT daily | Reclaim envs whose bots are finished and whose PRs pass CI; report only on action or problem. |
+| Ona Janitor | Evening shutdown | 6 PM PT | Stop envs not actively in use; ensure a free spare exists. |
+| Jira Janitor | PR watch | Trevor opens or merges a PR in <org>/<repo> | Match to a ticket; propose moves or new tickets; quiet if in order. |
+| Jira Janitor | Epic health review | Every other Friday | Gather evidence, propose health / health-update field changes on Trevor's epics for his review. |
+| PR Janitor | `pr-attention-sweep` | Hourly (~:23) | Ping owners about new CI failures, conflicts, feedback, merge-queue removals; report merges/closes; update status tab and "In flight" board. |
+| Queue Builder | Answer relay | Frequent | Pass Trevor's queue answers to the posting bot. |
+| Queue Builder | Token check | 10 AM PT daily | Check whether a pending org token was approved (enables PR state chips). |
+| Queue Builder | Ideas reminder | 10 AM PT daily | Nudge on queued app ideas. |
+| Queue Builder | Keep-alive watchdog | every minute (box process) | Restart the queue server or its network if either drops. |
+| Single-task bots | PR watch / babysit | Per bot, e.g. hourly or on main merge | Watch their own PR (CI, reviews, a dependency merging). Deleted at close-out. |
+
+## Conventions for writing a routine
+
+- Prompt says exactly what to check and when to stay silent ("if nothing changed, send nothing").
+- Only message Trevor when something needs him; otherwise update status/activity in the queue.
+- Use `aq activity log --key <stable-key>` so retries are harmless.
+- Respect work hours: pause at spin-down, resume on EA's message.
+- Single-task bots delete their routines at close-out.
