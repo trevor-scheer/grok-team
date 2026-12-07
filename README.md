@@ -61,9 +61,9 @@ sequenceDiagram
   R->>R: Check calendar, skip only whole-day OOO
   R->>OJ: Come online first: restart in-use envs, top up pool
   OJ-->>R: Which envs are up for which bots
-  R->>J: Resume routines; Queue Builder confirms queue is up
+  R->>J: Resume routines, Queue Builder confirms queue is up
   R->>I: Re-check PRs (merged? CI? reviews?), reclaim env, continue
-  R->>V: Re-check PR; culled if approved, merged/closed or ~3 days quiet
+  R->>V: Re-check PR, culled if approved, merged/closed or ~3 days quiet
   R->>S: Resume normal work
   R->>T: Morning summary
   Note over R,T: Work hours 8:30 AM to 6 PM PT

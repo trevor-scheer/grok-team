@@ -18,7 +18,7 @@ sequenceDiagram
   participant JJ as Jira Janitor
   participant OJ as Ona Janitor
   EA->>EA: Verify on GitHub / Jira that finished-when holds
-  EA->>B: You're finished; please close out
+  EA->>B: You're finished, please close out
   B->>B: Delete own routines and listeners
   B->>B: Archive cloud agents
   B->>OJ: Release Ona env (if any)
