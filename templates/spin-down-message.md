@@ -16,4 +16,5 @@ From EA: EOD. Stop growing the warm pool, stop envs bots release tonight, stop (
 
 ```
 From EA: EOD. Pause your routines so nothing runs overnight. Resume when I send the morning message.
+Retro Janitor: if today's retro scan hasn't run yet, run it now, then pause.
 ```

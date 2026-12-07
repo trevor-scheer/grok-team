@@ -26,6 +26,6 @@ EA broadcasts to every bot:
 - PRs already in the merge queue can stay there.
 - Don't resume until EA's morning resume.
 
-Janitors stop growing the warm pool, stop released envs, and pause their own routines. Bots work past EOD only if Trevor explicitly says so.
+Janitors stop growing the warm pool, stop released envs, and pause their own routines. Retro Janitor always runs the day's retro scan before pausing if it hasn't run yet, even on an early EOD. Bots work past EOD only if Trevor explicitly says so.
 
 Message: [`templates/spin-down-message.md`](../templates/spin-down-message.md).

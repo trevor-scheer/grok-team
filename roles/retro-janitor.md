@@ -33,10 +33,11 @@ Proposal items in the attention queue, one per fix; approved proposals handed to
 ## Routines
 
 - Weekday retro scan: weekdays around 3:30 PM PT. Checks Trevor's answers on its queue items, sends approved ones to EA to route, and posts up to 3 new proposals. Quiet unless something needs Trevor.
+- **Always one scan per workday.** If Trevor calls EOD before the scan has run, Retro Janitor runs the day's scan at spin-down, then pauses its routine. An early EOD never skips the day's retro.
 
 ## Lifecycle
 
-EA brings it online and spins it down with the other standing janitors (see [`lifecycles/daily-cycle.md`](../lifecycles/daily-cycle.md)). Its routine is paused overnight.
+EA brings it online and spins it down with the other standing janitors (see [`lifecycles/daily-cycle.md`](../lifecycles/daily-cycle.md)). Its routine is paused overnight. On an early EOD it runs the day's scan first if it hasn't run yet.
 
 ## Finished when
 
