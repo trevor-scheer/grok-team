@@ -19,6 +19,7 @@ The human is the PR author and Grokbot is always the co-author (team workspace r
 4. The PR title carries the Jira key if Jira Janitor gave one (for example `[<JIRA-KEY>] ...`).
 5. The PR body follows the repo's PR template (`.github/pull_request_template.md`), keeping every heading in order, and uses the repo's own PR-description skill if it has one (obsidian: `.agents/skills/pr-descriptions/SKILL.md`). A cloud agent's auto-written body doesn't count: rewrite it to the template before going ready.
 6. Then post `ready_for_review` to the attention queue with the full PR URL as a `--link`.
+7. Bots never move a PR out of draft (to ready for review) without Trevor's approval: raise an `--approve-deny` queue item and flip it only on APPROVED. Spike PRs (for example ones meant only for a manual QA infra deploy) stay in draft. The `ready_for_review` item can be that approve-deny item.
 
 ## Getting it reviewed
 

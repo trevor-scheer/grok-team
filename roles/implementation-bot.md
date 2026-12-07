@@ -15,6 +15,7 @@ Implementors section (`<implementors-section-id>`). Renames itself `<PR#> <descr
 5. Run a separate **adversarial-review agent**; address findings.
 6. Add the repo's required risk label. Never apply the highest risk level (for example `security-risk-high`) without asking Trevor first: raise an `--approve-deny` queue item explaining why, and use the next level down until he approves.
 7. Post **`ready_for_review`** to the queue; report **in review** to Jira Janitor.
+   Bots never move a PR out of draft (to ready for review) without Trevor's approval: raise an `--approve-deny` queue item and flip it only on APPROVED. Spike PRs (for example ones meant only for a manual QA infra deploy) stay in draft.
 8. If blocked on review, draft a Slack review-request message (never sent) and put it in a queue item.
 9. Handle feedback and PR Janitor pings until approved; merge via the merge queue (or ask Trevor to click "Merge when ready").
 10. When merged: close out and message EA to be culled.

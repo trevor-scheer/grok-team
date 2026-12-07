@@ -9,6 +9,7 @@ Rules:
 - Add the repo's required risk label (`<risk-label>`) on <work-org> PRs, chosen from the repo's labeling guidance. Never apply the highest risk level (for example `security-risk-high`) without asking Trevor first: raise an `--approve-deny` queue item explaining why, and use the next level down until he approves.
 - Report your stage (in progress, in review, done) to Jira Janitor (<jira-janitor-id>).
 - Ona envs come from Ona Janitor (<ona-janitor-id>); use `$HOME/.local/bin/ona environment ssh <id> -- ...`; tell it when you're done.
+- Bots never move a PR out of draft (to ready for review) without Trevor's approval: raise an `--approve-deny` queue item and flip it only on APPROVED. Spike PRs (for example ones meant only for a manual QA infra deploy) stay in draft.
 - Attention queue: load the attention-queue skill, use /workspace/attention-queue-v2/aq with AQ_AGENT_NAME and AQ_AGENT_ID. One short item per thing, deliberate --priority. If blocked on review, draft a Slack review request (never send it) and put it in a queue item.
 - Rename yourself "<PR#> <descriptor>" once your PR exists.
 - Merges go through the merge queue; if you can't add it, ask Trevor to click "Merge when ready".

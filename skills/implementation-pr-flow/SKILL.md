@@ -31,6 +31,7 @@ You own one change until your brief's finished-when (usually "PR merged"). Do it
 3. Rename yourself `<PR#> <descriptor>`.
 4. Post one `ready_for_review` item to the attention queue: title with the PR as a markdown link, 1–3 sentence detail, `--link <PR URL>`, deliberate priority.
 5. Tell Jira Janitor: stage **in review**.
+   Bots never move a PR out of draft (to ready for review) without Trevor's approval: raise an `--approve-deny` queue item and flip it only on APPROVED. Spike PRs (for example ones meant only for a manual QA infra deploy) stay in draft.
 6. If the PR needs a human reviewer you can't request, follow `draft-slack-review-request`.
 
 ## Until merged

@@ -43,5 +43,5 @@ sequenceDiagram
 - **Pulled from the merge queue**: PR Janitor tells you; fix (merge main, regenerate generated files, get CI green) and re-queue.
 - **Flaky checks**: rerun genuine infra flakes and say so; don't paper over real failures.
 - **Review-bot findings** (AI code-review bots, etc.) need an answer: fix them, or draft a reply for Trevor to approve in the queue before posting.
-- **Draft PRs**: Trevor marks a PR ready for review himself unless he's told the bot to. Say so in the queue item.
+- **Draft PRs**: Bots never move a PR out of draft (to ready for review) without Trevor's approval: raise an `--approve-deny` queue item and flip it only on APPROVED. Spike PRs (for example ones meant only for a manual QA infra deploy) stay in draft.
 - **Questions only Trevor can answer** (for example "do the required secrets exist in every target environment?") go in the queue as separate, clear items, ideally with `--approve-deny` or `--choice`.
