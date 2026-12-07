@@ -46,3 +46,10 @@ Janitors and other background bots keep a **status tab** (`aq status set`, with 
 
 - Print, log or copy the queue token.
 - Touch the queue database or the frozen v1 queue file directly.
+
+## Replies, staleness and auto-resolve (Dec 7, 2026)
+
+- Answer Trevor's reply to an item in that item's thread with `aq reply ID "text"` (your own items only). Don't respond by rewriting the item's title or detail; use `aq update` only when the item's state actually changes.
+- Items go stale after 24h without a confirmation: `aq confirm ID` if it's still accurate, update it if not, or resolve it.
+- Pass `--ref <PR url>` so the item auto-resolves when that PR merges or closes.
+- Use `aq supersede` instead of posting a duplicate.
