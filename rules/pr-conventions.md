@@ -17,7 +17,8 @@ The human is the PR author and Grokbot is always the co-author (team workspace r
 2. A separate **adversarial-review agent** has tried to break the change, and its findings are addressed or explicitly answered. See [`templates/adversarial-review-prompt.md`](../templates/adversarial-review-prompt.md).
 3. The PR has the repo's required risk label (`<risk-label>`) chosen with judgment from the repo's guidance (AGENTS.md, label workflow). Touching credentials, IAM or auth means judge carefully and say why.
 4. The PR title carries the Jira key if Jira Janitor gave one (for example `[<JIRA-KEY>] ...`).
-5. Then post `ready_for_review` to the attention queue with the full PR URL as a `--link`.
+5. The PR body follows the repo's PR template (`.github/pull_request_template.md`), keeping every heading in order, and uses the repo's own PR-description skill if it has one (obsidian: `.agents/skills/pr-descriptions/SKILL.md`). A cloud agent's auto-written body doesn't count: rewrite it to the template before going ready.
+6. Then post `ready_for_review` to the attention queue with the full PR URL as a `--link`.
 
 ## Getting it reviewed
 
