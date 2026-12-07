@@ -16,3 +16,4 @@ They're written generically: roles by name (the coordinator, Ona Janitor, Jira J
 | [daily-come-online](daily-come-online/SKILL.md) | Coordinator and every bot | 8:30 AM PT resume. |
 | [daily-spin-down](daily-spin-down/SKILL.md) | Coordinator and every bot | EOD or 6 PM PT. |
 | [janitor-sweep](janitor-sweep/SKILL.md) | Janitors | Writing or running a recurring sweep. |
+| [qa-infra-deploy](qa-infra-deploy/SKILL.md) | Implementation bots | A VantaInc/obsidian branch needs a manual QA infra deploy (app, infra, or both). |
