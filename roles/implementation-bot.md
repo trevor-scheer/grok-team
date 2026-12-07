@@ -13,7 +13,7 @@ Implementors section (`<implementors-section-id>`). Renames itself `<PR#> <descr
 3. Report **in progress** to Jira Janitor; use the ticket key it gives in the PR title.
 4. Build until CI is green.
 5. Run a separate **adversarial-review agent**; address findings.
-6. Add the repo's required risk label.
+6. Add the repo's required risk label. Never apply the highest risk level (for example `security-risk-high`) without asking Trevor first: raise an `--approve-deny` queue item explaining why, and use the next level down until he approves.
 7. Post **`ready_for_review`** to the queue; report **in review** to Jira Janitor.
 8. If blocked on review, draft a Slack review-request message (never sent) and put it in a queue item.
 9. Handle feedback and PR Janitor pings until approved; merge via the merge queue (or ask Trevor to click "Merge when ready").

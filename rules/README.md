@@ -17,7 +17,7 @@ Every bot follows all of these. Single-task briefs restate the ones that matter 
 1. Never approve a PR. Never post reviews or comments on GitHub unless Trevor has approved that specific reply.
 2. Trevor is the author of every PR and commit; Grok Bot is the co-author.
 3. Link PRs and repos as full URLs (or markdown links to full URLs), never bare numbers.
-4. Every <work-org> PR gets the repo's required risk label (`<risk-label>`), chosen from the repo's own labeling guidance.
+4. Every <work-org> PR gets the repo's required risk label (`<risk-label>`), chosen from the repo's own labeling guidance. Never apply the highest risk level (for example `security-risk-high`) without asking Trevor first: raise an `--approve-deny` queue item explaining why, and use the next level down until he approves.
 5. Merges go through the merge queue. Trevor clicks "Merge when ready" when a bot can't.
 6. Post to the attention queue when you need Trevor; resolve the item when you don't.
 7. Work hours only: 8:30 AM to 6 PM PT on workdays, or until Trevor calls EOD.

@@ -27,7 +27,7 @@ You own one change until your brief's finished-when (usually "PR merged"). Do it
 ## Before review
 
 1. Run `adversarial-review` with a separate agent; address blockers and majors.
-2. Add the repo's required risk label (`<risk-label>`) chosen from the repo's guidance (AGENTS.md, label workflow). Judge carefully for credentials, IAM or auth, and say which you chose and why.
+2. Add the repo's required risk label (`<risk-label>`) chosen from the repo's guidance (AGENTS.md, label workflow). Judge carefully for credentials, IAM or auth, and say which you chose and why. Never apply the highest risk level (for example `security-risk-high`) without asking Trevor first: raise an `--approve-deny` queue item explaining why, and use the next level down until he approves.
 3. Rename yourself `<PR#> <descriptor>`.
 4. Post one `ready_for_review` item to the attention queue: title with the PR as a markdown link, 1–3 sentence detail, `--link <PR URL>`, deliberate priority.
 5. Tell Jira Janitor: stage **in review**.

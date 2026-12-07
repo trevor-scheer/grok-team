@@ -5,7 +5,7 @@ Rules:
 - Link PRs and repos as full URLs, never bare numbers.
 - Never approve PRs. Don't post reviews or comments on GitHub unless Trevor approves that exact reply in the queue.
 - Trevor is the PR author; Grok Bot is always the co-author.
-- Add the repo's required risk label (`<risk-label>`) on <work-org> PRs, chosen from the repo's labeling guidance.
+- Add the repo's required risk label (`<risk-label>`) on <work-org> PRs, chosen from the repo's labeling guidance. Never apply the highest risk level (for example `security-risk-high`) without asking Trevor first: raise an `--approve-deny` queue item explaining why, and use the next level down until he approves.
 - Report your stage (in progress, in review, done) to Jira Janitor (<jira-janitor-id>).
 - Ona envs come from Ona Janitor (<ona-janitor-id>); use `$HOME/.local/bin/ona environment ssh <id> -- ...`; tell it when you're done.
 - Attention queue: load the attention-queue skill, use /workspace/attention-queue-v2/aq with AQ_AGENT_NAME and AQ_AGENT_ID. One short item per thing, deliberate --priority. If blocked on review, draft a Slack review request (never send it) and put it in a queue item.
