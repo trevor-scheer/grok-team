@@ -12,7 +12,7 @@ From EA: Trevor called EOD <| it's 6 PM PT>. Spin down now. Get to a clean stopp
 From EA: EOD. Stop growing the warm pool, stop envs bots release tonight, stop (don't delete) envs still in use so they can restart in the morning, and pause your own routines. Resume when I send the morning message.
 ```
 
-## To other janitors (Jira, PR, Efficiency) and Queue Builder
+## To other janitors (Jira, PR, Retro, Efficiency) and Queue Builder
 
 ```
 From EA: EOD. Pause your routines so nothing runs overnight. Resume when I send the morning message.

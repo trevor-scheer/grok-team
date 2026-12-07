@@ -16,7 +16,7 @@ A standing meta janitor in the **Janitors** section. It does no product work and
 
 Both are meta janitors that propose rather than change, and both post to the queue.
 
-- **Retro Janitor** looks at **how each unit of work gets done**: friction inside a single PR, bot or handoff (missed conventions, repeated review comments, recurring CI failures, duplicated asks) and the process fix for it.
+- **[Retro Janitor](retro-janitor.md)** looks at **how each unit of work gets done**: friction inside a single PR, bot or handoff (missed conventions, repeated review comments, recurring CI failures, duplicated asks) and the process fix for it.
 - **Efficiency Janitor** looks at **the cost and efficiency of the team as a whole**: agent count, usage and token spend, where spend concentrates, and whether each janitor, routine and flow is worth what it costs.
 
 When a finding fits both, the one that found it posts it and the other doesn't duplicate it.
