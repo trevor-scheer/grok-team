@@ -18,6 +18,12 @@ Good morning, it's 8:30 AM PT and time to come online. Resume your routines and 
 Good morning, it's 8:30 AM PT and time to come online. Resume your routines and your normal PR sweeps. If any tracked PR merged or closed overnight, tell me so I can retire its bot.
 ```
 
+## Efficiency Janitor
+
+```
+Good morning, it's 8:30 AM PT and time to come online. Resume your routines and your team efficiency reviews. Suggestions go to Trevor's queue as usual.
+```
+
 ## Queue Builder
 
 ```

@@ -16,6 +16,7 @@ Every scheduled or event-driven thing the team runs. Times are Pacific. All rout
 | Queue Builder | Token check | 10 AM PT daily | Check whether a pending org token was approved (enables PR state chips). |
 | Queue Builder | Ideas reminder | 10 AM PT daily | Nudge on queued app ideas. |
 | Queue Builder | Keep-alive watchdog | every minute (box process) | Restart the queue server or its network if either drops. |
+| Efficiency Janitor | Weekday team efficiency review | ~4 PM PT, weekdays | Compare against the last saved review, check replies on open suggestions, queue only new evidence-backed suggestions about team cost and efficiency. |
 | Single-task bots | PR watch / babysit | Per bot, e.g. hourly or on main merge | Watch their own PR (CI, reviews, a dependency merging). Deleted at close-out. |
 
 ## Conventions for writing a routine

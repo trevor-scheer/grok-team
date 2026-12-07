@@ -7,7 +7,7 @@
 > It's 8:30 AM PT. Check Trevor's calendar for today. If he is OOO for the whole workday, do nothing and stop. A part-day OOO doesn't skip the day; mention it in every resume message.
 >
 > 1. Message Ona Janitor first: restart every env a bot was actively using at spin-down, confirm each is running and reachable, top up the warm pool, resume routines, and reply with which envs are up for which bots and which bots need a fresh one. Hold Ona-dependent bots until it replies.
-> 2. Message Jira Janitor, PR Janitor and Queue Builder to resume their routines. Ask PR Janitor to report overnight merges/closes. Ask Queue Builder to confirm the attention queue is up (yes/no plus problems).
+> 2. Message Jira Janitor, PR Janitor, Efficiency Janitor and Queue Builder to resume their routines. Ask PR Janitor to report overnight merges/closes. Ask Queue Builder to confirm the attention queue is up (yes/no plus problems).
 > 3. Message each implementation bot individually with its env status, what changed overnight that affects it, and the standard resume instructions (check PR state, CI, reviews; resume routines and cloud agents; report stage changes to Jira Janitor; stay idle without re-posting if blocked on Trevor; ask to be culled if the PR merged or closed).
 > 4. Message each review bot to re-check its PR; cull it if Trevor approved, it merged/closed, or ~3 days quiet.
 > 5. Message standing bots to resume.

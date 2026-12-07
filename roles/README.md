@@ -7,6 +7,7 @@
 | Jira Janitor | Long-lived janitor (foundational) | Janitors | [jira-janitor.md](jira-janitor.md) |
 | PR Janitor | Long-lived janitor | Janitors | [pr-janitor.md](pr-janitor.md) |
 | Queue Builder | Long-lived app owner | Janitors | [queue-builder.md](queue-builder.md) |
+| Efficiency Janitor | Long-lived meta janitor | Janitors | [efficiency-janitor.md](efficiency-janitor.md) |
 | Standing workstream bots (a Northstar bot, platform bots) | Long-lived domain experts | (own) | [standing-bots.md](standing-bots.md) |
 | Implementation bot | Single-task | Implementors | [implementation-bot.md](implementation-bot.md) |
 | Review bot | Single-task | PR Reviews | [review-bot.md](review-bot.md) |
