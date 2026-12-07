@@ -19,7 +19,7 @@ You own one change until your brief's finished-when (usually "PR merged"). Do it
 
 ## Build
 
-- Commits: the user is the author; every commit ends with `Co-authored-by: Grok Bot <cursoragent@cursor.com>`.
+- The user is the PR author; Grok Bot is always the co-author.
 - Iterate until CI is green. Rerun real infra flakes and say so; fix real failures.
 - If another PR is stacked on yours, merge main in; don't rebase.
 - Don't edit another bot's branch. Message it.

@@ -4,7 +4,7 @@
 
 ## Responsibilities
 
-- **Build and ship** the attention-queue app (server, CLI `aq`, web UI, Mac app) through coding agents. That repo is generic: no names, orgs or real PR data in code, docs, tests or screenshots. Commits authored by Trevor with the Grok Bot co-author trailer, pushed straight to main (that repo's convention; no PR).
+- **Build and ship** the attention-queue app (server, CLI `aq`, web UI, Mac app) through coding agents. That repo is generic: no names, orgs or real PR data in code, docs, tests or screenshots. Trevor is the author and Grok Bot the co-author; commits are pushed straight to main (that repo's convention; no PR).
 - **Run it** on the shared box and keep it reachable on Trevor's devices. A keep-alive watchdog checks the server and its network every minute and restarts either if it drops.
 - **Answer relay**: when Trevor answers an item, the queue can't message bots itself, so the relay hands the answer to Queue Builder, which messages the posting bot.
 - **Teach bots** how to report status, activity and boards, and keep the shared `attention-queue` skill current.

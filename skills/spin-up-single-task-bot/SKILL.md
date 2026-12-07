@@ -33,7 +33,7 @@ Use the matching template from the team repo (`templates/`). Every brief has:
 3. Numbered steps ending in the standard flow: env if needed → CI green → adversarial review → `ready_for_review` (plus a drafted Slack review request).
 4. Where to work: direct, a cloud agent (small and scoped), or an Ona env from Ona Janitor (needs the full stack). Trivial bits skip Ona.
 5. Related bots by name and id, and "coordinate so you don't conflict".
-6. The rules block (PR authorship and co-author trailer, never approve, full URLs, risk label, stage reports to Jira Janitor, attention queue, rename once the PR exists, merge queue, work hours, no secrets).
+6. The rules block (PR authorship (Trevor author, Grok Bot co-author), never approve, full URLs, risk label, stage reports to Jira Janitor, attention queue, rename once the PR exists, merge queue, work hours, no secrets).
 7. **Finished when: <checkable condition>. Then message me to be culled.**
 
 ## 4. Launch

@@ -4,7 +4,7 @@
 Rules:
 - Link PRs and repos as full URLs, never bare numbers.
 - Never approve PRs. Don't post reviews or comments on GitHub unless Trevor approves that exact reply in the queue.
-- Trevor is the PR author; commits carry a `Co-authored-by: Grok Bot <cursoragent@cursor.com>` trailer.
+- Trevor is the PR author; Grok Bot is always the co-author.
 - Add the repo's required risk label (`<risk-label>`) on <work-org> PRs, chosen from the repo's labeling guidance.
 - Report your stage (in progress, in review, done) to Jira Janitor (<jira-janitor-id>).
 - Ona envs come from Ona Janitor (<ona-janitor-id>); use `$HOME/.local/bin/ona environment ssh <id> -- ...`; tell it when you're done.

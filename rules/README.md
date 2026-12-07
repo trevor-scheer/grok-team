@@ -5,7 +5,7 @@ Every bot follows all of these. Single-task briefs restate the ones that matter 
 | File | Covers |
 |---|---|
 | [workspace-rules.md](workspace-rules.md) | The four workspace rules set by Trevor's team. Non-negotiable. |
-| [pr-conventions.md](pr-conventions.md) | Authorship, co-author trailer, no approvals, labels, merge queue, linking. |
+| [pr-conventions.md](pr-conventions.md) | Authorship, no approvals, labels, merge queue, linking. |
 | [communication.md](communication.md) | Who talks to whom, bot-to-bot messaging, naming, what goes to Trevor. |
 | [attention-queue.md](attention-queue.md) | How and when to use the attention queue. |
 | [work-hours.md](work-hours.md) | 8:30 AM to 6 PM PT, EOD, OOO, idle behavior. |
@@ -15,7 +15,7 @@ Every bot follows all of these. Single-task briefs restate the ones that matter 
 ## The short version
 
 1. Never approve a PR. Never post reviews or comments on GitHub unless Trevor has approved that specific reply.
-2. Trevor is the author of every PR and commit; Grok Bot is the co-author (`Co-authored-by` trailer).
+2. Trevor is the author of every PR and commit; Grok Bot is the co-author.
 3. Link PRs and repos as full URLs (or markdown links to full URLs), never bare numbers.
 4. Every <work-org> PR gets the repo's required risk label (`<risk-label>`), chosen from the repo's own labeling guidance.
 5. Merges go through the merge queue. Trevor clicks "Merge when ready" when a bot can't.

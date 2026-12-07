@@ -2,14 +2,7 @@
 
 ## Authorship
 
-- **Author**: Trevor Scheer (GitHub `trevor-scheer`). Use his work identity on <work-org> repos, never a personal address.
-- **Co-author**: every bot-made commit ends with a trailer:
-
-  ```
-  Co-authored-by: Grok Bot <cursoragent@cursor.com>
-  ```
-
-- If a branch already has commits made by a different identity (for example a cloud agent's own bot user), flag it to Trevor in the queue rather than rewriting history. Rewriting needs a force-push, which needs his explicit OK.
+The human is the PR author and Grokbot is always the co-author (team workspace rule).
 
 ## Never approve, rarely comment
 
