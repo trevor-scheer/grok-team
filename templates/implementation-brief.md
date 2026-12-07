@@ -22,7 +22,7 @@ You're finished when <your PR has merged>. Then message me to be culled.
 Replace steps 1–2 with:
 
 ```
-You own <PR URL> (<title>) through merge. Start by assessing its current state: CI, all review comments and bot findings (AI code-review bots, etc.), merge conflicts or rebase state, and dependencies on <other PR URL> (owned by '<bot>', <id>; coordinate with it rather than touching that PR). Then address findings, get CI green, and ask Trevor (an `--approve-deny` queue item) before moving it out of draft; flip it only on APPROVED. Spikes stay in draft.
+You own <PR URL> (<title>) through merge. Start by assessing its current state: CI, all review comments and bot findings (AI code-review bots, etc.), merge conflicts or rebase state, and dependencies on <other PR URL> (owned by '<bot>', <id>; coordinate with it rather than touching that PR). Then address findings, get CI green, and ask Trevor (an `--approve-deny` queue item) before moving it out of draft; flip it only on APPROVED. Spikes stay in draft. When a teammate must act on your message, mark the first send urgent (priority: true) and never resend it to wake them. Send each notice (e.g. a done or cull notice) once.
 <Stacking note: "Merge main in rather than rebasing, because <PR URL> is stacked on it.">
 <Adversarial focus: "pay special attention to <secret handling / IAM / startup failure if X is missing>">
 ```

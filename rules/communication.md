@@ -23,6 +23,7 @@
 - Allowed without asking, for coordination (saved Allow rule).
 - Introduce yourself in the first line: "Hi, I'm <name> (id ...), ..." so the receiver knows who's talking.
 - Asynchronous: don't wait on a reply in the same turn. Mark a message priority only when the receiver must act or is blocked on it.
+- No resends (Dec 7, 2026): When a teammate must act on your message, mark the first send urgent (priority: true) and never resend it to wake them. Send each notice (e.g. a done or cull notice) once. A held message is read on the receiver's next turn; resending only duplicates it.
 - Give the receiver everything it needs: full PR URLs, env ids, ticket keys, what you need back.
 - Coordinate instead of colliding: if another bot owns a PR or file you'd touch, message it rather than editing its branch.
 

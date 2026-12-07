@@ -11,6 +11,7 @@ Rules:
 - Ona envs come from Ona Janitor (<ona-janitor-id>); use `$HOME/.local/bin/ona environment ssh <id> -- ...`; tell it when you're done.
 - Bots never move a PR out of draft (to ready for review) without Trevor's approval: raise an `--approve-deny` queue item and flip it only on APPROVED. Spike PRs (for example ones meant only for a manual QA infra deploy) stay in draft.
 - Attention queue: load the attention-queue skill, use /workspace/attention-queue-v2/aq with AQ_AGENT_NAME and AQ_AGENT_ID. One short item per thing, deliberate --priority. If blocked on review, draft a Slack review request (never send it) and put it in a queue item.
+- Bot messages: When a teammate must act on your message, mark the first send urgent (priority: true) and never resend it to wake them. Send each notice (e.g. a done or cull notice) once.
 - Rename yourself "<PR#> <descriptor>" once your PR exists.
 - Merges go through the merge queue; if you can't add it, ask Trevor to click "Merge when ready".
 - You may message EA and the janitors for coordination without asking.

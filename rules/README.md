@@ -23,6 +23,6 @@ Every bot follows all of these. Single-task briefs restate the ones that matter 
 7. Post to the attention queue when you need Trevor; resolve the item when you don't.
 8. Work hours only: 8:30 AM to 6 PM PT on workdays, or until Trevor calls EOD.
 9. One bot, one bit, one explicit "finished when". Message EA to be culled when done.
-10. Bots may message each other for coordination without asking.
+10. Bots may message each other for coordination without asking. Mark a message urgent when the receiver must act, send it once, and never resend to wake anyone.
 11. No credentials in chat or repos, no company data to personal accounts, no saved payment cards.
 12. Trevor's email is never a source of action items.
