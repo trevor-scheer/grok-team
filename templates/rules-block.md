@@ -3,7 +3,8 @@
 ```
 Rules:
 - Link PRs and repos as full URLs, never bare numbers.
-- Never approve PRs. Don't post reviews or comments on GitHub unless Trevor approves that exact reply in the queue.
+- Never approve PRs. Don't post reviews or comments on GitHub unless Trevor approves that exact reply in the queue. Exception: replies to automated reviewers (Greptile etc.) when you're confident, logged to the queue as an FYI.
+- PR bodies follow the repo's PR template and its PR-description skill.
 - Trevor is the PR author; Grok Bot is always the co-author.
 - Add the repo's required risk label (`<risk-label>`) on <work-org> PRs, chosen from the repo's labeling guidance. Never apply the highest risk level (for example `security-risk-high`) without asking Trevor first: raise an `--approve-deny` queue item explaining why, and use the next level down until he approves.
 - Report your stage (in progress, in review, done) to Jira Janitor (<jira-janitor-id>).
