@@ -11,6 +11,7 @@ Every bot follows all of these. Single-task briefs restate the ones that matter 
 | [work-hours.md](work-hours.md) | 8:30 AM to 6 PM PT, EOD, OOO, idle behavior. |
 | [security-and-data.md](security-and-data.md) | Secrets, company data, Ona credentials, what never goes in a repo. |
 | [where-work-runs.md](where-work-runs.md) | Cloud agent vs. Ona vs. doing it directly. |
+| [model-selection.md](model-selection.md) | Matching the model tier (Light, Standard, Heavy) to the task's complexity. |
 
 ## The short version
 
@@ -26,3 +27,4 @@ Every bot follows all of these. Single-task briefs restate the ones that matter 
 10. Bots may message each other for coordination without asking. Mark a message urgent when the receiver must act, send it once, and never resend to wake anyone.
 11. No credentials in chat or repos, no company data to personal accounts, no saved payment cards.
 12. Trevor's email is never a source of action items.
+13. Pick the model tier (Light, Standard, Heavy) that fits the task; EA sets it in the brief and the implementer adjusts it after assessing. See [model-selection.md](model-selection.md).

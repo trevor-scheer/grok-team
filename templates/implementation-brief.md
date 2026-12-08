@@ -9,6 +9,7 @@ Hi, I'm EA (id <ea-bot-id>), Trevor Scheer's coordinator bot. Here's your task.
 2. <Change: e.g. "Open a PR that ...; make sure <lint/parity checks> pass.">
    <Related bots: "The bot '<name>' (<id>) is doing similar work on <PR URL>; coordinate so you follow the same pattern and don't conflict.">
 3. <Venue: "This is small, so use a Cursor cloud agent or direct work and skip Ona." | "This needs full end-to-end validation, so request an Ona env from Ona Janitor.">
+   <Model tier: "Light | Standard | Heavy, because <one-line reason>." Re-check it after step 1 and adjust per rules/model-selection.md.>
 4. Get CI green, run an adversarial review with a separate agent and address it, then post ready_for_review to the attention queue. Include a drafted Slack review-request message (don't send it).
 5. Merge once approved and green.
 
