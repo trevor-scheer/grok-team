@@ -1,15 +1,20 @@
 ---
 name: qa-infra-deploy
-description: Use when a VantaInc/obsidian branch or PR needs a manual deploy to QA infra (app deploy, infra/Terraform deploy, or both for a new service): choosing which deploy, claiming, triggering Buildkite, watching, verifying, releasing.
+description: >-
+  Use when a VantaInc/obsidian branch or PR needs a manual deploy to QA infra
+  (app deploy, infra/Terraform deploy, or both for a new service), or when a
+  test service must be torn down and QA infra returned to main: choosing which
+  deploy, claiming, triggering, watching, verifying, collecting evidence,
+  tearing down, releasing.
 ---
-
 # Deploy a VantaInc/obsidian branch to QA infra
 
 ## Which deploy do you need? (decide first)
 - **App deploy only** (Buildkite `qa-infra-deploy`, sections 3–5): the branch changes only app code, images or task env for services that already exist in QA infra.
-- **Infra deploy, then app deploy** (Buildkite `qa-infra-infra-deploy-core` with `DEPLOY_ACTION=apply`, then `qa-infra-deploy`; section 9): the branch touches `infra/**` or `services.yml`, e.g. a new service, a new ECR repo, IAM, KMS, target groups or SSM parameters. Infra goes first, then the app deploy of the same SHA.
+- **Infra deploy, then app deploy** (GitHub Actions `core-platform-qa-infra-infra-deploy-core.yml` dispatch, or Buildkite `qa-infra-infra-deploy-core` with `DEPLOY_ACTION=apply` if you're on core-platform; then `qa-infra-deploy`; section 9): the branch touches `infra/**` or `services.yml`, e.g. a new service, a new ECR repo, IAM, KMS, target groups or SSM parameters. Infra goes first, then the app deploy of the same SHA.
 - When unsure, diff the branch against `main` for `infra/**` and `services.yml`; any change there means infra first.
-- Claim what you'll run in `#eng-qa-infra-ops`: "taking app deploys", or "taking app and infra deploys".
+- Claim what you'll run in `#eng-qa-infra-ops`: "taking app deploys", or "taking app and infra deploys". Pausing the QA infra Terraform workflow during the test is assumed by an infra claim and needs no separate announcement (Trevor, Dec 7).
+- **Tearing a test service back down** is its own flow: section 10. Plan for it before you deploy a new service, because `main` cannot remove it.
 
 ## Human gates
 The human (Trevor) owns the claim and done messages in Slack, taking over stale claims, disabling or re-enabling shared CD workflows, and whether to resume app CD afterwards. Prepare these and ask through the attention queue; never post to Slack or toggle shared workflows on your own.
@@ -106,6 +111,7 @@ Use the time window from the ECS registration time to now (Datadog, `env:qa-infr
 ## 7. Buildkite vs GitHub Actions
 - GitHub Actions: **"QA-Infra Application Deploy"**, `.github/workflows/core-platform-qa-infra-deploy.yml`, `workflow_dispatch` with inputs `actor`, `build-and-push` (bool) and `fetch-depth-override`. It uses `concurrency: terraform-qa-infra`. [verified]
   - Main QA CD runs through it as `developer-experience-ci-cd-app[bot]`.
+  - **Do not enable it** as part of a branch test or teardown; leave its state alone.
   - It posts start and finish messages to `#build-qa-infra` (`C08FHJNN4DP`).
   - When `build-and-push` is set, its `disable-qa-infra-deploy` job **disables the workflow itself** (`gh api .../workflows/<file>/disable`) and posts a "please re-enable" reminder to `#build-qa-infra`, so main can't overwrite a branch deploy.
   - On Dec 7 it was `disabled_manually`, left that way by an earlier branch deploy (updated Dec 5, 5:27 PM PT).
@@ -122,7 +128,8 @@ Use the time window from the ECS registration time to now (Datadog, `env:qa-infr
 - **No direct task-definition inspection without AWS creds.** Proving `secrets` vs `environment` needs `aws ecs describe-task-definition --task-definition web:<rev> --region us-east-1` with QA infra credentials (account 443370698712). Not available on the box.
 - **GitHub Actions job logs** download from `*.blob.core.windows.net`, which may be blocked by the bot network allowlist. Use check-run annotations instead: `gh api repos/VantaInc/obsidian/check-runs/<job_id>/annotations`.
 - **Editing the PR body** causes a new PR event, so `buildkite/security-risk-labels` runs again. That's harmless.
-- **Expect about 70 minutes.** Don't poll in tight loops.
+- **Expect about 60–70 minutes.** Don't poll in tight loops.
+- **Read a failure before retrying.** Report the failing job's actual error text first; never rerun blind.
 - **Branch moves during a deploy are safe.** The deploy is pinned to the SHA you unblocked with, and syncs use the deployed-SHA tag.
 
 ## 9. First-time service: a new ECS service in QA infra
@@ -196,4 +203,33 @@ Researched in the repo on Dec 7, around 11:15 AM PT. I have **not** run this pat
    - unlock `qa-infra-infra-deploy-core` via `manually-lock-or-unlock-key`;
    - re-enable whichever workflows you disabled (`gh workflow enable …`; it's the human's call whether app CD should resume now);
    - post the done note or `:done:` on the claim.
-   - Once both are re-enabled, `main` CD will restore `main`'s infra and apps, removing the service again until it merges [inferred].
+   - Once re-enabled, `main` app CD restores `main`'s apps, but `main`'s infra apply **cannot** remove the new ECS service: `aws_ecs_service` has `prevent_destroy = true`, so the apply fails instead [verified Dec 7]. Tear down with section 10.
+
+### (f) What actually worked, Dec 7 (feature-flagging, PR #241727) [verified]
+- Buildkite `qa-infra-infra-deploy-core` refused the build: only the core-platform team may run it. The GitHub Actions route worked: `gh workflow enable core-platform-qa-infra-infra-deploy-core.yml -R VantaInc/obsidian`, then `gh workflow run core-platform-qa-infra-infra-deploy-core.yml -R VantaInc/obsidian --ref <branch>`. The run disables the workflow again within about a minute.
+- The first `aws` apply failed and a `gh run rerun` ghost-queued (still "queued" hours later). A **fresh dispatch** passed. Never `gh run rerun` this workflow.
+- The plan for a new service was 13 to add, 0 to destroy, plus a couple of unrelated in-place drift changes.
+- To see gateway query plans in qa-infra, the branch exposed them with `exposeQueryPlans: Config.isDev || Config.isQaInfra`.
+
+## 10. Tear down a test service and return QA infra to `main` [verified Dec 7, feature-flagging]
+Why this is needed: `main`'s Terraform can't delete the branch's ECS service (`prevent_destroy = true` on the four `aws_ecs_service` blocks in `infra/aws/fargate/fargate.tf`), and if the branch was the last infra deploy, `assert_moving_forward` refuses a plain branch off `main`.
+
+1. **App deploy of `main`** through Buildkite `qa-infra-deploy` (branch `main`, `input_git_sha` = full main HEAD SHA, `input_build_and_push_images=true`, `input_dry_run=false`). This moves web and other callers off the test service. About 60 minutes; step 2 can run alongside it.
+2. **Throwaway teardown branch** off `main` with ONE commit (human as author, Grokbot co-author trailer) setting `prevent_destroy = false` on all four `aws_ecs_service` blocks. Make it pass `assert_moving_forward`:
+   - Find the last deployment: `gh api 'repos/VantaInc/obsidian/deployments?environment=qa-infra-infra-aws&per_page=1'`.
+   - If `compare/<last>...main` is `diverged`, build the commit with tree = main + the one-file change and parents `[main HEAD, last deployed SHA]` (`git commit-tree` or the GitHub git-data API). It brings none of the old branch's code.
+   - Check `compare/<last>...<new>` is `ahead` and `compare/main...<new>` touches only `fargate.tf`. Normal push only.
+3. **Get the plan before applying.** The GitHub Actions workflow applies with no plan mode. Open a **draft** PR from the throwaway branch only to get PR CI's "AWS Plan (qa-infra, us-east-1)" job (make sure you read the qa-infra job, not staging). Search its log for `will be destroyed`, `must be replaced` and `Plan:`. **Stop** if anything outside the test service would be destroyed or replaced. Expected for one service: about 13 destroys (service, task def, target group, listener rule, route53 record, IAM role/policy/attachments, s2s verify policy + attachment, log group, data protection policy, subscription filter), 0 adds, plus known drift.
+   - The ECR repo isn't in the AWS plan; the `ecr` project deletes it (`force_delete = true`, so images don't block it).
+4. **Apply:** check the infra workflow is idle (`gh run list -w core-platform-qa-infra-infra-deploy-core.yml -L 3`), `gh workflow enable`, `gh workflow run … --ref <throwaway branch>`. Confirm success, then that the service's tasks stopped (Datadog `env:qa-infra service:<svc>` "stopped… Scaling activity", and `aws.ecs.service.running{servicename:<svc>}` stops reporting).
+5. **Clean up:** close the draft PR (never mark it ready), delete the throwaway branch, run the lock `check` (`manually-lock-or-unlock-key`, key `qa-infra-infra-deploy-core`).
+6. **Infra deploy from `main`:** after the main app deploy's `deploy-backend-services` has passed, enable and dispatch the workflow on `main` (assert_moving_forward is skipped on main). It should succeed in about 13 minutes with almost nothing to change, and become the latest `qa-infra-infra-aws` deployment.
+7. **Finish:** `gh workflow enable core-platform-qa-infra-infra-deploy-core.yml` so normal main infra deploys resume. Leave `core-platform-qa-infra-deploy.yml` alone. Post the done note (human).
+
+Dec 7 run: app #57 on `7277d8b9`; teardown run 47957631108 (13 destroyed, all feature-flagging); main infra run 47963949502 on `69e7e648`, success.
+
+## 11. Collecting evidence in the qa-infra app
+- **Login:** `app.qa.infra.vanta.com` uses an emailed magic link. Request it for a shared test account; the email shows up in Slack `#qa-infra-login-link` as a Slackbot email file. Read it with the Slack connector (read channel, then read file), unescape `\/`, and take the `https://app.qa.infra.vanta.com/login/verify?code=…` URL. Single-use, expires in 30 minutes. Never paste it in chat.
+- **Ad-hoc GraphQL is blocked:** unsigned POSTs to `/graphql` get Cloudflare 403 "Access denied!", because the app only sends signed queries. The browser's own requests go to `/c/<org>/graphql?operation=…`; capture those in the network panel instead.
+- **GraphiQL doesn't work from a machine off Tailscale:** `/graphiql` returns 200 but renders blank, and `/c/<org>/graphiql` is "Page not found". Ask the human to grab GraphiQL screenshots from their own Tailscale-connected machine, or use Datadog APM traces (search spans for the subgraph's `POST /graphql`) as proof of routing.
+- **Datadog:** use the Datadog connector (spans, traces, metrics, logs). The box browser's Datadog SSO goes to Okta Verify enrollment; don't use it.
