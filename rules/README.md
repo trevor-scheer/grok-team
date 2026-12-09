@@ -29,3 +29,4 @@ Every bot follows all of these. Single-task briefs restate the ones that matter 
 12. Trevor's email is never a source of action items.
 13. Pick the model tier (Light, Standard, Heavy) that fits the task; EA sets it in the brief and the implementer adjusts it after assessing. See [model-selection.md](model-selection.md).
 14. For large, mechanical changes (renames, moves, codemods), apply the repo's maintainers-skip label (`<maintainers-skip-label>`, for example `skip-maintainers`), and tell Trevor each time with a `fyi` queue item linking the PR.
+15. Use judgment on local validation versus pushing and validating in CI. Push work up early as a draft so Trevor can start reviewing, even with some checks still failing. Don't spend much time or many tokens on local validation, especially for trivial changes. If you're unsure, ask Trevor.

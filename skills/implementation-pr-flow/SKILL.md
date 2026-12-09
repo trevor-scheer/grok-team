@@ -20,6 +20,8 @@ You own one change until your brief's finished-when (usually "PR merged"). Do it
 ## Build
 
 - The user is the PR author; Grok Bot is always the co-author.
+- Push early: get a draft PR up as soon as there's something reviewable, even if some checks fail. The user likes to start reviewing early.
+- Prefer CI over local validation. Run something locally only when it clearly saves a CI round-trip, and skip it for trivial changes. When unsure, ask the user.
 - Iterate until CI is green. Rerun real infra flakes and say so; fix real failures.
 - If another PR is stacked on yours, merge main in; don't rebase.
 - Don't edit another bot's branch. Message it.

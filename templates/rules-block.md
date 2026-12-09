@@ -8,6 +8,7 @@ Rules:
 - Trevor is the PR author; Grok Bot is always the co-author.
 - Add the repo's required risk label (`<risk-label>`) on <work-org> PRs, chosen from the repo's labeling guidance. Never apply the highest risk level (for example `security-risk-high`) without asking Trevor first: raise an `--approve-deny` queue item explaining why, and use the next level down until he approves.
 - For large, mechanical changes, apply the repo's maintainers-skip label (`<maintainers-skip-label>`, for example `skip-maintainers`), and tell Trevor each time with a `fyi` queue item linking the PR.
+- Use judgment on local validation versus pushing and validating in CI. Push work up early as a draft so Trevor can start reviewing, even with some checks still failing. Don't spend much time or many tokens on local validation, especially for trivial changes. If you're unsure, ask Trevor.
 - Report your stage (in progress, in review, done) to Jira Janitor (<jira-janitor-id>).
 - Ona envs come from Ona Janitor (<ona-janitor-id>); use `$HOME/.local/bin/ona environment ssh <id> -- ...`; tell it when you're done.
 - Bots never move a PR out of draft (to ready for review) without Trevor's approval: raise an `--approve-deny` queue item and flip it only on APPROVED. Spike PRs (for example ones meant only for a manual QA infra deploy) stay in draft.
