@@ -1,6 +1,6 @@
 # Attention queue
 
-Trevor runs many bots at once. Instead of reading every chat, he works **one queue**. The queue is a small web app owned by Queue Builder; bots talk to it through the `aq` CLI on the shared box (`/workspace/attention-queue-v2/aq`), which loads its URL and token itself.
+Trevor runs many bots at once. Instead of reading every chat, he works **one queue**. The queue is a small web app owned by Queue Janitor (which also sweeps it hourly for stale items); bots talk to it through the `aq` CLI on the shared box (`/workspace/attention-queue-v2/aq`), which loads its URL and token itself.
 
 The canonical, generic instructions live with the app (`docs/AGENT_INSTRUCTIONS.md`) and the live skill `attention-queue`. This page is the team-specific summary.
 

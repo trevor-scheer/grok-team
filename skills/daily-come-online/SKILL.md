@@ -11,7 +11,7 @@ description: >-
 
 1. Check the user's calendar. Skip the day only for a whole-day OOO; mention part-day OOO in every message.
 2. **Ona Janitor first**: restart every env in use at spin-down, confirm each is reachable, top up the pool, resume routines, report which envs are up for which bots. Hold Ona-dependent bots until it replies.
-3. **Jira Janitor, PR Janitor, Retro Janitor, Efficiency Janitor, Queue Builder**: resume routines. PR Janitor reports overnight merges and closes. Queue Builder confirms the queue is up.
+3. **Jira Janitor, PR Janitor, Retro Janitor, Efficiency Janitor, Queue Janitor**: resume routines. PR Janitor reports overnight merges and closes. Queue Janitor confirms the queue is up.
 4. **Implementation bots**, one message each: env status, overnight changes that affect them, and "check your PR (merged/closed, CI, reviews), resume routines and cloud agents, report stage changes to Jira Janitor; if blocked on the user, stay idle without re-posting; if your PR merged or closed, ask to be culled".
 5. **Review bots**: re-check; cull if approved, merged/closed or ~3 days quiet.
 6. **Standing bots**: resume.
@@ -29,4 +29,4 @@ description: >-
 
 ## Janitors receiving the resume
 
-Resume routines, do your morning duty (Ona Janitor: restart envs and report; PR Janitor: overnight merges/closes; Queue Builder: queue health yes/no; Retro and Efficiency Janitors: nothing beyond resuming their review routines), and update your status tab.
+Resume routines, do your morning duty (Ona Janitor: restart envs and report; PR Janitor: overnight merges/closes; Queue Janitor: queue health yes/no; Retro and Efficiency Janitors: nothing beyond resuming their review routines), and update your status tab.

@@ -22,7 +22,7 @@ Fill them in when you use a template. Don't add the real values back to this rep
 
 - **Exact cron strings** for the janitors' routines. Schedules here come from what each bot said in chat (for example "hourly, next run around :23 past"), not from reading the routine definitions.
 - **Jira Janitor's PR watch**: described as "whenever you open or merge a PR in the main work repo". It may be a GitHub listener or a polling routine.
-- **Queue Builder's keep-alive watchdog** is a process on the box that checks every minute, not a Grok routine. An hourly routine to re-run its startup script after a box replacement was offered; not confirmed whether Trevor accepted it.
+- **Queue Janitor's keep-alive watchdog** (inherited from Queue Builder) is a process on the box, not a Grok routine. An hourly routine to re-run its startup script after a box replacement was offered; not confirmed whether Trevor accepted it.
 - **Investigation bots** have no separate sidebar section; they have been created in Implementors.
 - Other standing bots beyond the Northstar and platform bots were not researched.
 

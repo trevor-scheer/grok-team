@@ -1,4 +1,6 @@
-# Queue Builder
+# Queue Builder (retired)
+
+> **Retired.** Its duties moved to [Queue Janitor](queue-janitor.md), which now owns the attention-queue app and the answer relay. The ideas reminder was not carried over. This page is kept as history.
 
 **One line:** owns the attention-queue app (code, deploy, uptime) and makes sure every answer Trevor gives in it reaches the right bot.
 

@@ -13,7 +13,7 @@ At EOD (the user's call, or 6 PM PT at the latest) no new work starts. Work alre
 1. If the 6 PM routine fires and everyone is already down, stop.
 2. Send every working bot the spin-down message (below). Leave alone any bot the user explicitly said keeps working.
 3. Ona Janitor: stop growing the pool, stop released envs, keep envs available for bots still finishing, then **stop (don't delete)** envs still in use and pause routines once the last bot is done.
-4. Other janitors (Jira, PR, Retro, Efficiency) and Queue Builder: pause routines. Retro Janitor first runs the day's retro scan if it hasn't run yet, even on an early EOD.
+4. Other janitors (Jira, PR, Queue, Retro, Efficiency): pause routines. Queue Janitor keeps the queue server and watchdog serving. Retro Janitor first runs the day's retro scan if it hasn't run yet, even on an early EOD.
 5. Collect replies; give the user a short list of what's waiting on him tomorrow (full PR URLs).
 
 ```

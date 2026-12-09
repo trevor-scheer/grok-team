@@ -30,10 +30,10 @@ Good morning, it's 8:30 AM PT and time to come online. Resume your routines and 
 Good morning, it's 8:30 AM PT and time to come online. Resume your routines and your team efficiency reviews. Suggestions go to Trevor's queue as usual.
 ```
 
-## Queue Builder
+## Queue Janitor
 
 ```
-Good morning, it's 8:30 AM PT and time to come online. Resume your routines, confirm the attention queue is up and serving, and reply to me with a yes or no plus any problems.
+Good morning, it's 8:30 AM PT and time to come online. Resume your routines and your hourly queue sweeps, confirm the attention queue is up and serving, and reply to me with a yes or no plus any problems.
 ```
 
 ## Implementation bot (one per bot, after Ona Janitor replies)

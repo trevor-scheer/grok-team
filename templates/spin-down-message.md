@@ -12,9 +12,10 @@ From EA: Trevor called EOD <| it's 6 PM PT>. Start no new work. If you have work
 From EA: EOD. Stop growing the warm pool and stop envs bots release tonight. Some bots may still be finishing in-flight work; keep their envs available until each tells you it's done, then stop (don't delete) envs still in use so they can restart in the morning. Pause your own routines once the last one is done. Resume when I send the morning message.
 ```
 
-## To other janitors (Jira, PR, Retro, Efficiency) and Queue Builder
+## To other janitors (Jira, PR, Queue, Retro, Efficiency)
 
 ```
 From EA: EOD. Pause your routines so nothing runs overnight. Resume when I send the morning message.
+Queue Janitor: keep the queue server and watchdog serving.
 Retro Janitor: if today's retro scan hasn't run yet, run it now, then pause.
 ```

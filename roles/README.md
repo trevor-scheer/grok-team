@@ -6,7 +6,8 @@
 | Ona Janitor | Long-lived janitor (foundational) | Janitors | [ona-janitor.md](ona-janitor.md) |
 | Jira Janitor | Long-lived janitor (foundational) | Janitors | [jira-janitor.md](jira-janitor.md) |
 | PR Janitor | Long-lived janitor | Janitors | [pr-janitor.md](pr-janitor.md) |
-| Queue Builder | Long-lived app owner | Janitors | [queue-builder.md](queue-builder.md) |
+| Queue Janitor | Long-lived janitor and app owner | Janitors | [queue-janitor.md](queue-janitor.md) |
+| Queue Builder (retired; duties moved to Queue Janitor) | Former app owner | Janitors | [queue-builder.md](queue-builder.md) |
 | Retro Janitor | Long-lived meta janitor | Janitors | [retro-janitor.md](retro-janitor.md) |
 | Efficiency Janitor | Long-lived meta janitor | Janitors | [efficiency-janitor.md](efficiency-janitor.md) |
 | Standing workstream bots (a Northstar bot, platform bots) | Long-lived domain experts | (own) | [standing-bots.md](standing-bots.md) |

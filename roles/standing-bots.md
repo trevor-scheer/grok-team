@@ -14,6 +14,10 @@ Long-lived bots that own a domain rather than a single PR. They hold context, ow
 - Hold Ona envs through Ona Janitor for their in-flight PRs and release them when those PRs merge.
 - Asked for context when an investigation touches their platform.
 
+## Janitors
+
+The standing janitors (Ona, Jira, PR, Queue, Retro and Efficiency Janitor) have their own role pages; see [`README.md`](README.md). [Queue Janitor](queue-janitor.md) replaced Queue Builder, which is retired.
+
 ## Finished when
 
 Never by default. If a standing bot's domain wraps up, EA asks Trevor whether to retire it.

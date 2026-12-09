@@ -8,7 +8,7 @@ This repo is documentation plus **proposed** skills. Nothing here is installed a
 
 - **Trevor** says what he wants, in EA's chat or by answering items in the attention queue. He reviews, approves and clicks "Merge when ready". He never has to backscroll a bot's chat.
 - **EA** (head coordinator) never does the work itself. For each actionable bit it spins up a fresh **single-task bot** with a written brief and an explicit *finished when*, checks the bit really got done, and culls the bot afterwards.
-- **Janitors** are long-lived bots that keep shared infrastructure tidy: **Ona Janitor** (Ona dev environments), **Jira Janitor** (tickets), **PR Janitor** (hourly PR sweep), **Retro Janitor** (meta: how each unit of work gets done, proposed through the queue), and **Efficiency Janitor** (meta: the team's cost and efficiency, proposed through the queue). **Queue Builder** owns the attention-queue app.
+- **Janitors** are long-lived bots that keep shared infrastructure tidy: **Ona Janitor** (Ona dev environments), **Jira Janitor** (tickets), **PR Janitor** (hourly PR sweep), **Retro Janitor** (meta: how each unit of work gets done, proposed through the queue), and **Efficiency Janitor** (meta: the team's cost and efficiency, proposed through the queue). **Queue Janitor** sweeps the attention queue hourly and owns the attention-queue app (it replaced Queue Builder, now retired).
 - **Standing workstream bots** (a Northstar bot, platform bots) hold long-running context on a domain and get asked questions by single-task bots.
 - **The attention queue** is the single inbox for Trevor. Every bot posts there when it needs him and resolves its item when it doesn't.
 
@@ -22,7 +22,7 @@ flowchart LR
   B -- "ready_for_review / needs_input / blocked" --> AQ[(Attention queue)]
   AQ -- "reply / approve / choose" --> B
   T -- "works the queue" --> AQ
-  QB[Queue Builder] -. "runs + relays answers" .-> AQ
+  QJ[Queue Janitor] -. "runs, sweeps + relays answers" .-> AQ
   RJ[Retro Janitor] -. "process-fix proposals" .-> AQ
   EJ[Efficiency Janitor] -. "team cost + efficiency suggestions" .-> AQ
   B -- "done, please cull" --> EA
@@ -55,7 +55,7 @@ sequenceDiagram
   autonumber
   participant R as EA routine (8:30 AM)
   participant OJ as Ona Janitor
-  participant J as Jira / PR / Retro / Efficiency Janitor, Queue Builder
+  participant J as Jira / PR / Retro / Efficiency / Queue Janitor
   participant I as Implementation bots
   participant V as Review bots
   participant S as Standing bots
@@ -63,7 +63,7 @@ sequenceDiagram
   R->>R: Check calendar, skip only whole-day OOO
   R->>OJ: Come online first: restart in-use envs, top up pool
   OJ-->>R: Which envs are up for which bots
-  R->>J: Resume routines, Queue Builder confirms queue is up
+  R->>J: Resume routines, Queue Janitor confirms queue is up
   R->>I: Re-check PRs (merged? CI? reviews?), reclaim env, continue
   R->>V: Re-check PR, culled if approved, merged/closed or ~3 days quiet
   R->>S: Resume normal work
