@@ -41,7 +41,7 @@ You own one change until your brief's finished-when (usually "PR merged"). Do it
 
 - PR Janitor will message you about CI failures, conflicts, new feedback or removal from the merge queue. Fix and push.
 - Review comments need answers, in the same turn the fix lands:
-  - **Automated reviewer** (Greptile, CodeRabbit, DevEx and other AI or bot reviewers): when you're confident, reply directly in the thread with the fix commit or a factual rebuttal. No approval item. Then log an `fyi` to the queue naming the PR (as a link) and the thread.
+  - **Automated reviewer** (Greptile, CodeRabbit, DevEx and other AI or bot reviewers): when you're confident, reply directly in the thread with the fix commit or a factual rebuttal. No approval item. Then log it with `aq activity log --link <PR url>` naming the thread. Don't post a queue item.
   - **Human reviewer:** fix it, or draft a reply and get the user's OK in the queue (`--approve-deny`) before posting it.
   - Never approve a PR, and never comment on GitHub outside these two paths.
 - Questions only the user can answer go in the queue as separate items with structured answers where possible.

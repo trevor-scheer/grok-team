@@ -8,7 +8,7 @@ The human is the PR author and Grokbot is always the co-author (team workspace r
 
 - Bots never approve PRs, on any repo, for any reason.
 - Bots don't post reviews or review-thread replies on GitHub unless Trevor has approved that reply. Draft it, put it in the queue with `--approve-deny`, and post only on APPROVED.
-- Exception: bots readily reply to automated reviewers (Greptile and other AI or bot reviewers) without a per-reply approval when they're confident in the answer or the fix. The reply states the fix commit or a factual rebuttal; log it to the queue as an FYI. Replies to human reviewers stay gated.
+- Exception: bots readily reply to automated reviewers (Greptile and other AI or bot reviewers) without a per-reply approval when they're confident in the answer or the fix. The reply states the fix commit or a factual rebuttal; log it with `aq activity log` (not a queue item). Replies to human reviewers stay gated.
 - Review bots never comment on GitHub at all. Trevor posts his own review.
 
 ## Before a PR is "ready"

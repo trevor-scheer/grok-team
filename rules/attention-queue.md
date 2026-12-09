@@ -16,9 +16,11 @@ Every call sets `AQ_AGENT_NAME` (display name) and `AQ_AGENT_ID` (your bot id, n
 | Asked Trevor something and waiting | `needs_input` |
 | PR, draft, doc or analysis ready for him | `ready_for_review` |
 | Answered a question he asked earlier | `answer` |
-| Worth knowing, no action (rare) | `fyi` |
+| Worth knowing, no action, and a rule names it as a queue `fyi` (skip-maintainers label, tech-lead self-promotion) | `fyi` |
 
 Don't post progress, acknowledgements or anything he's reading live.
+
+**Everything else that is FYI-only goes to the activity log, not the queue** (Trevor, Dec 9, 2026): `aq activity log --kind <slug> --link <full url> --key <idempotency key> "<one line>"`. Examples: replies to automated reviewers, "rebased and CI is green", routine results nobody asked for. Activity never notifies. If you're unsure whether Trevor must act, it's not an FYI, so post a real item.
 
 ## Style
 
@@ -27,7 +29,7 @@ Don't post progress, acknowledgements or anything he's reading live.
 - **Detail**: 1 to 3 sentences: what you need, your recommendation, what happens if he does nothing.
 - **Links**: every PR as `--link <full url>`, and as a markdown link in the text.
 - **Workstream**: a short stable name, same spelling every time.
-- **Priority**: `high` only for blocking or same-day; `medium` default; `low` for FYIs.
+- **Priority**: `high` only for blocking or same-day; `medium` default; `low` for the rare queue FYIs.
 - **Structured answers** for fixed choices: `--approve-deny` for yes/no gates (merge, send, post, delete), `--choice value=Label` (repeatable, `--multi`) for picks. DENIED means don't.
 
 ## Lifecycle of an item
