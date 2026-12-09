@@ -23,7 +23,7 @@
 ## Outputs
 
 - New bots (CreateAgent in the right section) and their briefs.
-- Broadcasts: come-online, spin-down, rule changes.
+- Broadcasts: come-online and spin-down. Rule changes don't get broadcast: commit to `templates/rules-block.md`, run `bin/render-team-rules`, and save the output as the shared `team-rules` skill (UpdateSkill). Bots load that skill every turn. Message bots about a rule only for an urgent incident.
 - Renames to `[done] ...` at cull time.
 - A morning summary to Trevor; queue items only for things EA itself needs from him.
 

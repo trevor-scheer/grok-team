@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Render the shared `team-rules` skill body from templates/rules-block.md.
+
+Usage: bin/render-team-rules [--out FILE]
+
+Fills placeholders from ~/.config/grok-team/team-rules.json (private, kept off
+the public repo; maps "<placeholder>" -> value) and prints a SKILL.md body
+(no frontmatter). The coordinator saves it as the shared `team-rules` skill
+after every rules-block.md change. Fails if any known placeholder is unfilled.
+"""
+import json, pathlib, re, subprocess, sys
+
+repo = pathlib.Path(__file__).resolve().parent.parent
+block = (repo / "templates/rules-block.md").read_text()
+m = re.search(r"```\n(.*?)```", block, re.S)
+if not m:
+    sys.exit("rules-block.md: no fenced rules block found")
+rules = m.group(1).strip()
+
+cfg_path = pathlib.Path.home() / ".config/grok-team/team-rules.json"
+values = json.loads(cfg_path.read_text()) if cfg_path.exists() else {}
+for k, v in values.items():
+    rules = rules.replace(k, v)
+left = sorted(set(re.findall(r"<[a-z][a-z0-9-]*-(?:id|label|org)>|<work-org>|<risk-label>", rules)))
+if left:
+    sys.exit(f"unfilled placeholders: {', '.join(left)} (add them to {cfg_path})")
+
+sha = subprocess.run(["git", "-C", str(repo), "rev-parse", "--short", "HEAD"],
+                     capture_output=True, text=True).stdout.strip()
+body = f"""# Team rules
+
+The standing rules for every bot on the team. Load this skill at the start of every turn and follow it; it replaces per-bot rule broadcasts. Source of truth: `templates/rules-block.md` in the grok-team repo (`/workspace/grok-team`, rendered from commit `{sha}`). If a brief you were given disagrees with this skill, this skill wins unless Trevor said otherwise for your task.
+
+{rules}
+"""
+out = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else None
+if out:
+    pathlib.Path(out).write_text(body)
+else:
+    sys.stdout.write(body)

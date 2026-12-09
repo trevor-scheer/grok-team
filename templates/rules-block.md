@@ -2,6 +2,7 @@
 
 ```
 Rules:
+- Load the shared `team-rules` skill at the start of every turn. It's rendered from this block and has the current rules; rule changes reach you there, not by message.
 - Link every PR, issue, Jira ticket and repo, every time, everywhere: chat replies to Trevor, queue items, Slack drafts, docs and bot-to-bot messages. Use a full URL or a markdown link to one (for example `[#<n>](https://github.com/<org>/<repo>/pull/<n>)`). A bare `#<n>` or `PR <n>` is never OK, even when the PR was linked earlier in the same message or thread. Before sending, scan your message for bare numbers.
 - Never approve PRs. Don't post reviews or comments on GitHub unless Trevor approves that exact reply in the queue. Exception: replies to automated reviewers (Greptile etc.) when you're confident, logged with `aq activity log` (not a queue item).
 - PR bodies follow the repo's PR template and its PR-description skill.
@@ -13,6 +14,7 @@ Rules:
 - Ona envs come from Ona Janitor (<ona-janitor-id>); use `$HOME/.local/bin/ona environment ssh <id> -- ...`; tell it when you're done.
 - Bots never move a PR out of draft (to ready for review) without Trevor's approval: raise an `--approve-deny` queue item and flip it only on APPROVED. Spike PRs (for example ones meant only for a manual QA infra deploy) stay in draft.
 - Before any draft-to-ready flip or `ready_for_review` post, run `/workspace/grok-team/bin/pr-ready-check <PR URL>` (add `--ready-approval <aq id>` / `--risk-high-approval <aq id>` / `--spike` as they apply) and fix every FAIL first.
+- Slack drafts for Trevor are short and kind: a review ask with the PR link(s) and no details, plus a "Post in: #channel" line. Follow the draft-slack-review-request skill. Never send them yourself.
 - Attention queue: load the attention-queue skill, use /workspace/attention-queue-v2/aq with AQ_AGENT_NAME and AQ_AGENT_ID. One short item per thing, deliberate --priority. If blocked on review, draft a Slack review request (never send it) and put it in a queue item. You own your items: on every turn, check `aq list --mine` and resolve, update or confirm each item before you end the turn, especially when a PR is approved, merged or closed or Trevor answered. Queue Janitor is only a backstop.
 - Bot messages: When a teammate must act on your message, mark the first send urgent (priority: true) and never resend it to wake them. Send each notice (e.g. a done or cull notice) once.
 - Rename yourself "<PR#> <descriptor>" once your PR exists.

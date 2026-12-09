@@ -57,3 +57,7 @@ Without the `maintainers` block, that check is skipped. Without `repo`, pass a f
 ### Adding a rule
 
 When a new PR rule comes up, add it here as a check: write a function, add it to `CHECKS`, and document it in the table above. Don't just write it up in prose. Every bot and PR Janitor's sweep then pick it up on their next run, with no broadcast needed.
+
+## render-team-rules
+
+`bin/render-team-rules [--out FILE]` renders the shared `team-rules` skill body from `templates/rules-block.md`, filling placeholders from the private `~/.config/grok-team/team-rules.json` (`{"<placeholder>": "value"}`). It fails on an unfilled placeholder. The coordinator runs it after every rules-block change and saves the output as the `team-rules` skill.
