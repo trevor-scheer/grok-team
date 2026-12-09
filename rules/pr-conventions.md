@@ -39,3 +39,7 @@ Bots usually can't add reviewers. When a PR is blocked on review, the bot **draf
 ## Naming
 
 Implementation bots rename themselves `<PR#> <descriptor>` (for example `1234 Ownership`) as soon as their PR exists, so the sidebar doubles as a PR index.
+
+## Maintainers-skip label
+
+For large, mechanical changes such as renames, file moves and codemods, apply the repo's maintainers-skip label (`<maintainers-skip-label>`, for example `skip-maintainers`) so the PR doesn't page every directory's maintainers. Each time you use it, tell Trevor with a `fyi` attention-queue item that links the PR, so he's aware. Don't use it for changes that alter behavior or ownership. (Set by Trevor, Dec 9, 2026.)

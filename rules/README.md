@@ -28,3 +28,4 @@ Every bot follows all of these. Single-task briefs restate the ones that matter 
 11. No credentials in chat or repos, no company data to personal accounts, no saved payment cards.
 12. Trevor's email is never a source of action items.
 13. Pick the model tier (Light, Standard, Heavy) that fits the task; EA sets it in the brief and the implementer adjusts it after assessing. See [model-selection.md](model-selection.md).
+14. For large, mechanical changes (renames, moves, codemods), apply the repo's maintainers-skip label (`<maintainers-skip-label>`, for example `skip-maintainers`), and tell Trevor each time with a `fyi` queue item linking the PR.
