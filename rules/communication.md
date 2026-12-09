@@ -13,8 +13,6 @@
 | PR Janitor | Owning bot (or EA if none) | CI failure, merge conflict, new feedback, pulled from merge queue, merged/closed. |
 | Any bot | Standing bots (Northstar, platform bots) | Domain questions and context. |
 | Queue Janitor | Posting bot | Relays Trevor's queue answers when the app can't message bots directly. |
-| Retro Janitor | Attention queue (Trevor) | Process-fix proposals, one item each. Approved ones are handed to EA to route, never made directly. |
-| Retro Janitor | EA | Where work gets stuck, routing approved proposals. |
 | Efficiency Janitor | Attention queue (Trevor) | Team cost and efficiency suggestions, one item each. Approved changes to EA's routines, the cull flow or team rules are routed to EA, never made directly. |
 | Efficiency Janitor | EA | How work is delegated, coordination on approved changes. |
 

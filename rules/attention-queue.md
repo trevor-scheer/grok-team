@@ -52,7 +52,7 @@ Every bot owns its queue items until they're resolved. Queue Janitor is a backst
 - **When state changes**, fix the item in the same turn you notice: a PR you own is approved, merged, closed or undrafted; Trevor answers; a check goes green; or a newer item replaces it (use `aq supersede`).
 - **Before you go idle or spin down**, every open item must be accurate and still need Trevor.
 - Use `--ref <PR url>` on PR items so they auto-resolve on merge or close.
-- Queue Janitor tells the owner when it resolves one of their items. An owner whose items keep getting resolved by Queue Janitor is a process gap, and Retro Janitor should look at it.
+- Queue Janitor tells the owner when it resolves one of their items. An owner whose items keep getting resolved by Queue Janitor is a process gap, and Efficiency Janitor should look at it.
 
 ## Stack gates (Dec 9, 2026)
 
