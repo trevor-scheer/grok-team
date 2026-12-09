@@ -13,7 +13,7 @@ Rules:
 - Ona envs come from Ona Janitor (<ona-janitor-id>); use `$HOME/.local/bin/ona environment ssh <id> -- ...`; tell it when you're done.
 - Bots never move a PR out of draft (to ready for review) without Trevor's approval: raise an `--approve-deny` queue item and flip it only on APPROVED. Spike PRs (for example ones meant only for a manual QA infra deploy) stay in draft.
 - Before any draft-to-ready flip or `ready_for_review` post, run `/workspace/grok-team/bin/pr-ready-check <PR URL>` (add `--ready-approval <aq id>` / `--risk-high-approval <aq id>` / `--spike` as they apply) and fix every FAIL first.
-- Attention queue: load the attention-queue skill, use /workspace/attention-queue-v2/aq with AQ_AGENT_NAME and AQ_AGENT_ID. One short item per thing, deliberate --priority. If blocked on review, draft a Slack review request (never send it) and put it in a queue item.
+- Attention queue: load the attention-queue skill, use /workspace/attention-queue-v2/aq with AQ_AGENT_NAME and AQ_AGENT_ID. One short item per thing, deliberate --priority. If blocked on review, draft a Slack review request (never send it) and put it in a queue item. You own your items: on every turn, check `aq list --mine` and resolve, update or confirm each item before you end the turn, especially when a PR is approved, merged or closed or Trevor answered. Queue Janitor is only a backstop.
 - Bot messages: When a teammate must act on your message, mark the first send urgent (priority: true) and never resend it to wake them. Send each notice (e.g. a done or cull notice) once.
 - Rename yourself "<PR#> <descriptor>" once your PR exists.
 - Merges go through the merge queue; if you can't add it, ask Trevor to click "Merge when ready".

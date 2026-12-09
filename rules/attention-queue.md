@@ -42,6 +42,16 @@ Don't post progress, acknowledgements or anything he's reading live.
 
 Janitors and other background bots keep a **status tab** (`aq status set`, with `--expect-every` so a stalled bot shows as stale), log notable actions with `aq activity log --key ...` (idempotent), and may publish a **board** (for example PR Janitor's "In flight" board with lanes Merged (24h), In merge queue, Draft, CI failing, Changes requested, ...). Status and activity never notify; anything that needs Trevor is still an item.
 
+## Owners clean up their own items (Dec 9, 2026)
+
+Every bot owns its queue items until they're resolved. Queue Janitor is a backstop, not the cleanup plan.
+
+- **On every turn**, run `aq list --mine` before ending the turn. Resolve anything no longer relevant (the PR merged, closed or was approved, the question was answered elsewhere, or the work moved on). Update anything whose facts changed, and `aq confirm` anything still accurate.
+- **When state changes**, fix the item in the same turn you notice: a PR you own is approved, merged, closed or undrafted; Trevor answers; a check goes green; or a newer item replaces it (use `aq supersede`).
+- **Before you go idle or spin down**, every open item must be accurate and still need Trevor.
+- Use `--ref <PR url>` on PR items so they auto-resolve on merge or close.
+- Queue Janitor tells the owner when it resolves one of their items. An owner whose items keep getting resolved by Queue Janitor is a process gap, and Retro Janitor should look at it.
+
 ## Never
 
 - Print, log or copy the queue token.
