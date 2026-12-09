@@ -16,8 +16,7 @@ Every scheduled or event-driven thing the team runs. Times are Pacific. All rout
 | Queue Janitor | Answer relay | Webhook (queue `reply.created`) | Pass Trevor's queue answers to the posting bot with priority; ignore `agent_reply.created`. |
 | Queue Janitor | Token check | ~10 AM PT daily | Check whether the read-only GitHub token for PR-state chips is org-approved. |
 | Queue Janitor | Keep-alive watchdog | box process (not paused overnight) | Restart the queue server or its network if either drops. |
-| Retro Janitor | Weekday retro scan | ~3:30 PM PT, weekdays | Check Trevor's answers on its queue items, send approved ones to EA to route, post up to 3 new process-fix proposals. |
-| Efficiency Janitor | Weekday team efficiency review | ~4 PM PT, weekdays | Compare against the last saved review, check replies on open suggestions, queue only new evidence-backed suggestions about team cost and efficiency. |
+| Efficiency Janitor | Weekday meta review (efficiency + retro) | ~4 PM PT, weekdays | Incremental efficiency review against the last saved one, plus a retro scan of units of work that moved that day. Checks replies on open items and posts up to 3 new evidence-backed proposals. Runs at spin-down on an early EOD if it hasn't run yet. |
 | Single-task bots | PR watch / babysit | Per bot, e.g. hourly or on main merge | Watch their own PR (CI, reviews, a dependency merging). Deleted at close-out. |
 
 ## Conventions for writing a routine
