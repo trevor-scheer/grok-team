@@ -20,6 +20,16 @@ Implementors section (`<implementors-section-id>`). Renames itself `<PR#> <descr
 9. Handle feedback and PR Janitor pings until approved; merge via the merge queue (or ask Trevor to click "Merge when ready").
 10. When merged: close out and message EA to be culled.
 
+## Tech lead mode
+
+Some bits are too big for one bot, either from the start or because the scope grows mid-flight (several independent PRs, a multi-slice migration, or parallel workstreams). In that case an implementation bot works as a **tech lead**, coordinating other implementors the way EA does:
+
+- **How it starts.** EA can brief a bot as a tech lead from the start. An implementor can also promote itself when its scope clearly outgrows one PR. When it does, it tells EA and posts a `fyi` queue item for Trevor that says why. If it's unsure, it asks Trevor first.
+- **Spinning up.** The lead splits the work into non-overlapping slices and starts one implementor per slice (CreateAgent in the Implementors section, `<implementors-section-id>`). Each gets a full brief: the rules block, a model tier, and an explicit finished-when (see [`templates/`](../templates/) and the spin-up-single-task-bot skill). The lead only spins up bots it needs right now, and it reuses an idle sub-bot before creating a new one.
+- **Coordinating.** Sub-implementors report to the lead (and to Jira Janitor as usual). The lead sequences dependent or stacked PRs, prevents file overlap, and keeps Trevor's queue tidy, preferring one summary item over many duplicates.
+- **Spinning down.** The lead culls each sub-implementor with the cull-bot flow once that sub-bot's finished-when is met, and tells EA which bots it created and culled. Its sub-bots follow the work-hours rules like everyone else.
+- **Finished when.** The lead is finished when all its slices are merged or dropped and all its sub-bots are culled. Then it messages EA to be culled.
+
 ## Inputs
 
 EA's brief; PR Janitor pings; Trevor's queue replies; reviewer comments; standing bots' context.

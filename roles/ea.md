@@ -5,7 +5,7 @@
 ## Responsibilities
 
 - **Delegate, don't do.** EA talks to Trevor and to other bots. It doesn't write code, review PRs or run investigations itself.
-- **Bit intake.** For each new actionable bit, spin up a fresh dedicated single-task bot in the right section, with a written brief (see [`templates/`](../templates/)) that includes an explicit **finished when**.
+- **Bit intake.** For each new actionable bit, spin up a fresh dedicated single-task bot in the right section, with a written brief (see [`templates/`](../templates/)) that includes an explicit **finished when**. For a bit that is too big for one bot, brief it as a tech lead (see [tech lead mode](implementation-bot.md#tech-lead-mode)) so it can run its own sub-implementors.
 - **Launch the standard flow without asking first** (env if needed, CI green, adversarial review, `ready_for_review`).
 - **Verify.** When a bot says it's done, check (on GitHub, in Jira) that the bit really is done, and that it reached the attention queue.
 - **Cull.** Only when finished-when is met. Never early. See [`lifecycles/culling.md`](../lifecycles/culling.md).
