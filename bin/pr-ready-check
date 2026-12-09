@@ -1,0 +1,356 @@
+#!/usr/bin/env python3
+"""pr-ready-check: check a PR against the team's PR rules before it goes ready.
+
+Run it before any draft-to-ready flip or `ready_for_review` queue post, and from
+PR Janitor's hourly sweep. It is read-only: it reads GitHub (through `gh`) and
+the attention queue, and never edits a PR, label or comment.
+
+Usage:
+  pr-ready-check <PR number or URL> [--repo OWNER/REPO]
+                 [--ready-approval AQ_ID] [--risk-high-approval AQ_ID]
+                 [--spike] [--repo-dir DIR] [--no-aq] [--config FILE]
+
+Environment (flags win):
+  PR_READY_CHECK_CONFIG              config file, default ~/.config/grok-team/pr-ready-check.json
+  PR_READY_CHECK_REPO                default OWNER/REPO for a bare PR number
+  PR_READY_CHECK_READY_APPROVAL      same as --ready-approval
+  PR_READY_CHECK_RISK_HIGH_APPROVAL  same as --risk-high-approval
+  AQ_BIN                             aq CLI, default /workspace/attention-queue-v2/aq
+
+Each check prints PASS, FAIL, WARN or SKIP. Exit 0 when nothing fails, 1 on any
+FAIL, 2 on a usage or gh error.
+
+  template     The body has every heading of the repo's PR template, in order.
+               Headings are read from the target repo on every run (contents
+               API), never hard-coded.
+  risk-label   No high risk label unless --risk-high-approval names an approved
+               queue item. WARN when there's no risk label at all.
+  draft        A non-draft PR fails unless --ready-approval names an approved
+               queue item. Spike PRs (--spike, or "spike" in the title or a
+               label) must stay draft, approval or not. SKIP once merged/closed.
+  maintainers  Deep MAINTAINERS paths are banned. Defers to the repo's own
+               check; see maintainers_check() for why.
+
+An approval id is verified with `aq show <id>`: resolved, with an approve
+decision. If aq isn't available (or --no-aq), the id is accepted with a warning.
+
+Repo-specific values (the default repo, the MAINTAINERS rule's files and CI
+names) live in a box-local JSON config, not in this repo, because this repo is
+public and genericized. See bin/README.md for the keys.
+
+To add a PR rule: write a check function and add it to CHECKS.
+"""
+
+import argparse
+import base64
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+AQ_DEFAULT = "/workspace/attention-queue-v2/aq"
+CONFIG_DEFAULT = "~/.config/grok-team/pr-ready-check.json"
+DEFAULTS = {
+    "repo": None,
+    "template_path": ".github/pull_request_template.md",
+    "risk_label_prefix": "security-risk-",
+    "risk_high_label": "security-risk-high",
+    # Optional block describing where the repo's MAINTAINERS depth rule lives:
+    #   rule_file, rule_marker: a file on the default branch, and a string that
+    #     appears in it once the rule has merged
+    #   check_scripts: the commands CI runs for the rule, run in --repo-dir
+    #   rule_pr: URL of the PR that adds the rule (for the skip message)
+    #   check_regex: name of a dedicated GitHub check for the rule, if any
+    #   aggregate_check, aggregate_step: the CI status that contains the rule's
+    #     step, and that step's name
+    "maintainers": None,
+}
+
+
+class GhError(Exception):
+    pass
+
+
+def gh(*args):
+    proc = subprocess.run(["gh", *args], capture_output=True, text=True)
+    if proc.returncode != 0:
+        raise GhError("gh " + " ".join(args) + ": " + proc.stderr.strip())
+    return proc.stdout
+
+
+def gh_json(*args):
+    return json.loads(gh(*args))
+
+
+def repo_file(repo, path):
+    """Text of a file on the repo's default branch, or None if it doesn't exist."""
+    try:
+        data = gh_json("api", "repos/%s/contents/%s" % (repo, path))
+    except GhError as e:
+        if "404" in str(e) or "Not Found" in str(e):
+            return None
+        raise
+    return base64.b64decode(data["content"]).decode()
+
+
+def load_config(path):
+    cfg = dict(DEFAULTS)
+    path = os.path.expanduser(path)
+    if os.path.exists(path):
+        with open(path) as f:
+            cfg.update(json.load(f))
+    return cfg
+
+
+def usage_error(msg):
+    print("pr-ready-check: " + msg, file=sys.stderr)
+    sys.exit(2)
+
+
+def parse_pr(ref, repo):
+    m = re.match(r"https?://github\.com/([^/]+/[^/]+)/pull/(\d+)", ref)
+    if m:
+        return m.group(1), m.group(2)
+    m = re.fullmatch(r"#?(\d+)", ref.strip())
+    if m:
+        if not repo:
+            usage_error("pass a full PR URL, --repo, or set repo in the config")
+        return repo, m.group(1)
+    usage_error("not a PR number or URL: " + ref)
+
+
+def norm(text):
+    return re.sub(r"\s+", " ", text).strip().lower()
+
+
+def headings(markdown):
+    out, fence = [], False
+    for line in re.sub(r"<!--.*?-->", "", markdown, flags=re.S).splitlines():
+        if line.lstrip().startswith("```"):
+            fence = not fence
+            continue
+        m = None if fence else re.match(r"^\s{0,3}#{1,6}\s+(.*?)\s*#*\s*$", line)
+        if m:
+            out.append(m.group(1))
+    return out
+
+
+# --- approvals ---------------------------------------------------------------
+
+def verify_approval(item_id, pr_url, ctx):
+    """Return (ok, note). ok is False only when aq says the item isn't approved."""
+    if ctx.no_aq or not ctx.aq_bin:
+        return True, item_id + " accepted without verification (aq not available)"
+    proc = subprocess.run([ctx.aq_bin, "show", item_id], capture_output=True, text=True)
+    if proc.returncode != 0:
+        return False, "aq show %s failed: %s" % (item_id, (proc.stderr or proc.stdout).strip())
+    try:
+        item = json.loads(proc.stdout)
+    except json.JSONDecodeError:
+        return False, "aq show %s returned non-JSON output" % item_id
+    answer = item.get("answer") or {}
+    decision = (answer.get("response") or {}).get("decision")
+    if item.get("status") != "resolved" or decision != "approve":
+        return False, "%s is not approved (status=%s, decision=%s)" % (item_id, item.get("status"), decision)
+    note = "%s approved by %s" % (item_id, answer.get("author", "?"))
+    text = " ".join(item.get("links") or []) + " " + (item.get("title") or "") + " " + (item.get("detail") or "")
+    if pr_url not in text:
+        note += " (warning: the item doesn't link this PR; make sure it's the right one)"
+    return True, note
+
+
+# --- checks ------------------------------------------------------------------
+
+def template_check(pr, ctx):
+    path = ctx.cfg["template_path"]
+    template = repo_file(ctx.repo, path)
+    if template is None:
+        return "SKIP", "%s has no %s" % (ctx.repo, path)
+    wanted = headings(template)
+    if not wanted:
+        return "SKIP", path + " has no headings"
+    have = [norm(h) for h in headings(pr.get("body") or "")]
+    missing, out_of_order, pos = [], [], 0
+    for h in wanted:
+        n = norm(h)
+        if n not in have:
+            missing.append(h)
+        elif n in have[pos:]:
+            pos = have.index(n, pos) + 1
+        else:
+            out_of_order.append(h)
+    if missing or out_of_order:
+        parts = []
+        if missing:
+            parts.append("missing headings: " + ", ".join('"%s"' % h for h in missing))
+        if out_of_order:
+            parts.append("out of order: " + ", ".join('"%s"' % h for h in out_of_order))
+        return "FAIL", "; ".join(parts) + " (rewrite the body to " + path + ")"
+    return "PASS", "all %d template headings present, in order" % len(wanted)
+
+
+def risk_label_check(pr, ctx):
+    high, prefix = ctx.cfg["risk_high_label"], ctx.cfg["risk_label_prefix"]
+    labels = [l["name"] for l in pr.get("labels", [])]
+    risk = [l for l in labels if l.startswith(prefix)]
+    if high not in labels:
+        if not risk:
+            return "WARN", "no %s* label yet (the repo requires one)" % prefix
+        return "PASS", "risk label " + ", ".join(risk)
+    if not ctx.risk_high_approval:
+        return "FAIL", ("%s without Trevor's approval; raise an --approve-deny queue item and pass "
+                        "--risk-high-approval <id>, or use the next level down" % high)
+    ok, note = verify_approval(ctx.risk_high_approval, pr["url"], ctx)
+    return ("PASS" if ok else "FAIL"), high + ": " + note
+
+
+def spike_source(pr, ctx):
+    if ctx.spike:
+        return "--spike"
+    if re.search(r"\bspike\b", pr.get("title") or "", re.I):
+        return "title"
+    if any("spike" in l["name"].lower() for l in pr.get("labels", [])):
+        return "label"
+    return None
+
+
+def draft_check(pr, ctx):
+    if pr.get("state") != "OPEN":
+        return "SKIP", "PR is " + pr.get("state", "?").lower()
+    draft, spike = pr.get("isDraft"), spike_source(pr, ctx)
+    if spike:
+        if not draft:
+            return "FAIL", "spike PR (from %s) is out of draft; spikes always stay draft" % spike
+        if ctx.ready_approval:
+            return "FAIL", "spike PR (from %s) must stay draft even with --ready-approval" % spike
+        return "PASS", "spike PR (from %s) is draft" % spike
+    if not ctx.ready_approval:
+        if draft:
+            return "PASS", "draft (flip to ready only with --ready-approval <approved aq id>)"
+        return "FAIL", ("out of draft without an approval; raise an --approve-deny queue item "
+                        "and pass --ready-approval <id>")
+    ok, note = verify_approval(ctx.ready_approval, pr["url"], ctx)
+    return ("PASS" if ok else "FAIL"), ("draft, cleared to flip: " if draft else "ready: ") + note
+
+
+def maintainers_check(pr, ctx):
+    """Deep MAINTAINERS paths.
+
+    Choice: defer to the work repo's own rule instead of copying it. Trevor
+    chose to ban deep MAINTAINERS paths, and the work repo adds that as a depth
+    limit inside its own ownership checker, which CI runs in one step of its
+    Buildkite build. A second copy here would drift, so, in order:
+      1. Not configured, or the rule isn't on the default branch yet: SKIP.
+      2. --repo-dir (a checkout of the PR head): run the repo's own check
+         scripts there, the exact commands CI runs.
+      3. Otherwise read CI: a dedicated GitHub check for the rule if the repo
+         ever adds one, else the Buildkite build status that contains the
+         step. Buildkite reports one status for the whole build, so a red or
+         unfinished build fails this check with a pointer to the step.
+    """
+    m = ctx.cfg.get("maintainers")
+    if not m:
+        return "SKIP", "no maintainers block in the config"
+    content = repo_file(ctx.repo, m["rule_file"])
+    if content is None or m["rule_marker"] not in content:
+        return "SKIP", "skipped (CI check not yet on main; lands with %s)" % m.get("rule_pr", "its PR")
+
+    if ctx.repo_dir:
+        for cmd in m.get("check_scripts", []):
+            if not os.path.exists(os.path.join(ctx.repo_dir, cmd)):
+                return "FAIL", "--repo-dir has no " + cmd
+            proc = subprocess.run(["bash", cmd], cwd=ctx.repo_dir, capture_output=True, text=True)
+            if proc.returncode != 0:
+                tail = "\n".join((proc.stdout + proc.stderr).strip().splitlines()[-10:])
+                return "FAIL", "%s failed in %s:\n%s" % (cmd, ctx.repo_dir, tail)
+        return "PASS", "the repo's MAINTAINERS check passes in " + ctx.repo_dir
+
+    def name(c):
+        return c.get("name") or c.get("context") or ""
+
+    def result(c):
+        return (c.get("conclusion") or c.get("state") or c.get("status") or "").upper()
+
+    checks = pr.get("statusCheckRollup") or []
+    rx = re.compile(m.get("check_regex") or r"(?!)", re.I)
+    dedicated = [c for c in checks if rx.search(name(c))]
+    step = m.get("aggregate_step", "the MAINTAINERS step")
+    if dedicated:
+        pool, label, hint = dedicated, "MAINTAINERS check", ""
+    else:
+        pool = [c for c in checks if name(c) == m.get("aggregate_check")]
+        label = "%s (contains %s)" % (m.get("aggregate_check"), step)
+        hint = "; open the %s step to see whether MAINTAINERS is the cause" % step
+    if not pool:
+        return "WARN", "no CI result for the MAINTAINERS check yet; rerun once CI has started"
+    results = {result(c) for c in pool}
+    url = next((c.get("detailsUrl") or c.get("targetUrl") for c in pool
+                if c.get("detailsUrl") or c.get("targetUrl")), "")
+    if results & {"FAILURE", "ERROR", "CANCELLED", "TIMED_OUT", "ACTION_REQUIRED", "STARTUP_FAILURE"}:
+        return "FAIL", "%s failed %s%s" % (label, url, hint)
+    if results <= {"SUCCESS", "NEUTRAL", "SKIPPED"}:
+        return "PASS", label + " passed"
+    return "FAIL", "%s not finished (%s); rerun when it is %s" % (label, ", ".join(sorted(results)), url)
+
+
+CHECKS = [
+    ("template", template_check),
+    ("risk-label", risk_label_check),
+    ("draft", draft_check),
+    ("maintainers", maintainers_check),
+]
+
+
+def main(argv):
+    p = argparse.ArgumentParser(prog="pr-ready-check",
+                                description="Check a PR against the team's PR rules before it goes ready.")
+    p.add_argument("pr", help="PR number or full URL")
+    p.add_argument("--config", default=os.environ.get("PR_READY_CHECK_CONFIG", CONFIG_DEFAULT))
+    p.add_argument("--repo", default=os.environ.get("PR_READY_CHECK_REPO"),
+                   help="OWNER/REPO for a bare PR number (default: config's repo)")
+    p.add_argument("--ready-approval", metavar="AQ_ID",
+                   default=os.environ.get("PR_READY_CHECK_READY_APPROVAL"),
+                   help="approved queue item for taking the PR out of draft")
+    p.add_argument("--risk-high-approval", metavar="AQ_ID",
+                   default=os.environ.get("PR_READY_CHECK_RISK_HIGH_APPROVAL"),
+                   help="approved queue item for the high risk label")
+    p.add_argument("--spike", action="store_true", help="treat as a spike (must stay draft)")
+    p.add_argument("--repo-dir", help="checkout of the PR head; runs the repo's MAINTAINERS check there")
+    p.add_argument("--no-aq", action="store_true", help="don't verify approval ids with aq")
+    ctx = p.parse_args(argv)
+
+    ctx.cfg = load_config(ctx.config)
+    ctx.repo, number = parse_pr(ctx.pr, ctx.repo or ctx.cfg["repo"])
+    aq = os.environ.get("AQ_BIN", AQ_DEFAULT)
+    ctx.aq_bin = aq if (os.access(aq, os.X_OK) or shutil.which(aq)) else None
+
+    try:
+        pr = gh_json("pr", "view", number, "-R", ctx.repo, "--json",
+                     "url,title,body,isDraft,state,labels,statusCheckRollup")
+    except GhError as e:
+        print("pr-ready-check: %s" % e, file=sys.stderr)
+        return 2
+
+    print('pr-ready-check %s  "%s"  (%s%s)' % (pr["url"], pr["title"], pr["state"].lower(),
+                                             ", draft" if pr["isDraft"] else ""))
+    if (ctx.ready_approval or ctx.risk_high_approval) and not ctx.aq_bin and not ctx.no_aq:
+        print("  WARN  aq not found at %s; approval ids are accepted without verification" % aq)
+    failed = False
+    for label, fn in CHECKS:
+        try:
+            status, msg = fn(pr, ctx)
+        except GhError as e:
+            status, msg = "FAIL", "couldn't run: %s" % e
+        failed = failed or status == "FAIL"
+        lines = msg.splitlines() or [""]
+        print("  %-4s  %-12s %s" % (status, label, lines[0]))
+        for extra in lines[1:]:
+            print("  %-4s  %-12s %s" % ("", "", extra))
+    print("RESULT: FAIL" if failed else "RESULT: PASS")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

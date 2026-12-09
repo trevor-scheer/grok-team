@@ -82,6 +82,7 @@ sequenceDiagram
 | [`roles/`](roles/) | One file per role: responsibilities, inputs/outputs, finished-when, who it talks to. |
 | [`lifecycles/`](lifecycles/) | Step-by-step flows: bit intake, implementation, review, investigation, culling, daily up/down. |
 | [`routines/`](routines/) | Every scheduled routine and listener, its trigger and what it does. |
+| [`bin/`](bin/) | Scripts bots run as they are, such as `pr-ready-check`, which checks a PR against the PR rules. |
 | [`templates/`](templates/) | The briefs and broadcast messages EA sends when spinning bots up or down. |
 | [`skills/`](skills/) | Proposed `SKILL.md` files, in the same format as the live skill library. Not installed. |
 | [`NOTES.md`](NOTES.md) | Open questions and things this export couldn't confirm. |

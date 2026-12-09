@@ -11,7 +11,7 @@ Every scheduled or event-driven thing the team runs. Times are Pacific. All rout
 | Ona Janitor | Evening shutdown | 6 PM PT | Stop envs not actively in use; ensure a free spare exists. |
 | Jira Janitor | PR watch | Trevor opens or merges a PR in <org>/<repo> | Match to a ticket; propose moves or new tickets; quiet if in order. |
 | Jira Janitor | Epic health review | Every other Friday | Gather evidence, propose health / health-update field changes on Trevor's epics for his review. |
-| PR Janitor | `pr-attention-sweep` | Hourly (~:23) | Ping owners about new CI failures, conflicts, feedback, merge-queue removals; report merges/closes; update status tab and "In flight" board. |
+| PR Janitor | `pr-attention-sweep` | Hourly (~:23) | Ping owners about new CI failures, conflicts, feedback, merge-queue removals, and new `bin/pr-ready-check` failures; report merges/closes; update status tab and "In flight" board. |
 | Queue Janitor | Queue sweep | Hourly, 8:30 AM to 6 PM PT, weekdays | Check open queue items against PRs, Jira, culled bots and newer items; resolve or supersede clearly moot ones with a note and tell the owner; flag duplicates. |
 | Queue Janitor | Answer relay | Webhook (queue `reply.created`) | Pass Trevor's queue answers to the posting bot with priority; ignore `agent_reply.created`. |
 | Queue Janitor | Token check | ~10 AM PT daily | Check whether the read-only GitHub token for PR-state chips is org-approved. |

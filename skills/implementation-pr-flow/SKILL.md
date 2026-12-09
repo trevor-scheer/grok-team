@@ -31,10 +31,11 @@ You own one change until your brief's finished-when (usually "PR merged"). Do it
 1. Run `adversarial-review` with a separate agent; address blockers and majors.
 2. Add the repo's required risk label (`<risk-label>`) chosen from the repo's guidance (AGENTS.md, label workflow). Judge carefully for credentials, IAM or auth, and say which you chose and why. Never apply the highest risk level (for example `security-risk-high`) without asking Trevor first: raise an `--approve-deny` queue item explaining why, and use the next level down until he approves.
 3. Rename yourself `<PR#> <descriptor>`.
-4. Post one `ready_for_review` item to the attention queue: title with the PR as a markdown link, 1–3 sentence detail, `--link <PR URL>`, deliberate priority.
-5. Tell Jira Janitor: stage **in review**.
-   Bots never move a PR out of draft (to ready for review) without Trevor's approval: raise an `--approve-deny` queue item and flip it only on APPROVED. Spike PRs (for example ones meant only for a manual QA infra deploy) stay in draft.
-6. If the PR needs a human reviewer you can't request, follow `draft-slack-review-request`.
+4. **Required:** run `/workspace/grok-team/bin/pr-ready-check <PR URL>` before posting `ready_for_review` and again before any draft-to-ready flip. Pass `--ready-approval <aq id>` for the flip, `--risk-high-approval <aq id>` if the PR carries the high risk label, and `--spike` for a spike. Fix every `FAIL` and rerun until it ends `RESULT: PASS`. Never flip or post while it fails. See [`bin/README.md`](../../bin/README.md).
+5. Post one `ready_for_review` item to the attention queue: title with the PR as a markdown link, 1–3 sentence detail, `--link <PR URL>`, deliberate priority.
+6. Tell Jira Janitor: stage **in review**.
+   Bots never move a PR out of draft (to ready for review) without Trevor's approval: raise an `--approve-deny` queue item and flip it only on APPROVED, after `pr-ready-check --ready-approval <that id>` passes. Spike PRs (for example ones meant only for a manual QA infra deploy) stay in draft.
+7. If the PR needs a human reviewer you can't request, follow `draft-slack-review-request`.
 
 ## Until merged
 

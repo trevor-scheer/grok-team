@@ -12,7 +12,7 @@ A janitor keeps a shared thing tidy so nobody else has to think about it. The us
 ## Shape of a sweep
 
 1. **Load state**: what you track (open PRs, claimed envs, active tickets) and what you reported last time (keep a small state file in your task folder on the box).
-2. **Diff**: find what's *new* since the last run: CI turned red, new conflict, new feedback, merged/closed, env idle or abandoned, ticket out of sync.
+2. **Diff**: find what's *new* since the last run: CI turned red, new conflict, new feedback, merged/closed, env idle or abandoned, ticket out of sync. When a rule has a script, run the script instead of re-checking the rule in prose. For example, PR Janitor runs `bin/pr-ready-check` on each open bot PR.
 3. **Route each change to its owner**:
    - The owning bot, by message, with full URLs and what it needs to do.
    - No owner, or the owner is finished: the coordinator.

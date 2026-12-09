@@ -18,8 +18,9 @@ The human is the PR author and Grokbot is always the co-author (team workspace r
 3. The PR has the repo's required risk label (`<risk-label>`) chosen with judgment from the repo's guidance (AGENTS.md, label workflow). Touching credentials, IAM or auth means judge carefully and say why. Never apply the highest risk level (for example `security-risk-high`) without asking Trevor first: raise an `--approve-deny` queue item explaining why, and use the next level down until he approves.
 4. The PR title carries the Jira key if Jira Janitor gave one (for example `[<JIRA-KEY>] ...`).
 5. The PR body follows the repo's PR template (`.github/pull_request_template.md`), keeping every heading in order, and uses the repo's own PR-description skill if it has one (obsidian: `.agents/skills/pr-descriptions/SKILL.md`). A cloud agent's auto-written body doesn't count: rewrite it to the template before going ready.
-6. Then post `ready_for_review` to the attention queue with the full PR URL as a `--link`.
-7. Bots never move a PR out of draft (to ready for review) without Trevor's approval: raise an `--approve-deny` queue item and flip it only on APPROVED. Spike PRs (for example ones meant only for a manual QA infra deploy) stay in draft. The `ready_for_review` item can be that approve-deny item.
+6. `bin/pr-ready-check <PR URL>` passes. It checks items 3, 5 and 8 plus the MAINTAINERS depth rule. Run it before the `ready_for_review` post and again, with `--ready-approval <aq id>`, before flipping out of draft. See [`bin/README.md`](../bin/README.md).
+7. Then post `ready_for_review` to the attention queue with the full PR URL as a `--link`.
+8. Bots never move a PR out of draft (to ready for review) without Trevor's approval: raise an `--approve-deny` queue item and flip it only on APPROVED. Spike PRs (for example ones meant only for a manual QA infra deploy) stay in draft. The `ready_for_review` item can be that approve-deny item.
 
 ## Getting it reviewed
 
@@ -43,3 +44,7 @@ Implementation bots rename themselves `<PR#> <descriptor>` (for example `1234 Ow
 ## Maintainers-skip label
 
 For large, mechanical changes such as renames, file moves and codemods, apply the repo's maintainers-skip label (`<maintainers-skip-label>`, for example `skip-maintainers`) so the PR doesn't page every directory's maintainers. Each time you use it, tell Trevor with a `fyi` attention-queue item that links the PR, so he's aware. Don't use it for changes that alter behavior or ownership. (Set by Trevor, Dec 9, 2026.)
+
+## New PR rules land as checks
+
+The PR rules that can be checked by a script live in [`bin/pr-ready-check`](../bin/pr-ready-check). Bots run it before going ready, and PR Janitor runs it on every sweep. When Trevor adds a PR rule, add it as a check in that script, alongside any prose here. Then every bot picks it up on its next run, and nobody has to catch it by hand or broadcast it. (Approved by Trevor, Dec 9, 2026.)
