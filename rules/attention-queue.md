@@ -54,6 +54,27 @@ Every bot owns its queue items until they're resolved. Queue Janitor is a backst
 - Use `--ref <PR url>` on PR items so they auto-resolve on merge or close.
 - Queue Janitor tells the owner when it resolves one of their items. An owner whose items keep getting resolved by Queue Janitor is a process gap, and Retro Janitor should look at it.
 
+## Stack gates (Dec 9, 2026)
+
+Approved by Trevor ("as long as it's easy to discern each individual ask of me... i don't want a wall of things to deal with").
+When you have two or more pending yes/no gates on one workstream (a PR stack, a migration), post one `--choice ... --multi` item instead of separate `--approve-deny` items. Each ask must stay easy to pick out, so no wall of text:
+
+1. **One choice per ask.** Each label stands alone: it starts with the verb, is at most about 8 words, and names the PR, for example `--choice undraft-246700="Undraft #246700"` or `--choice risk-247439="Add security-risk-high to #247439"`. Labels are plain text. The detail has one line per gate, one sentence each, with the PR as a link.
+2. **At most about 5 gates per item.** If there are more, split by PR. Never write a paragraph.
+3. **Only real yes/no gates.** Open questions and tradeoffs keep their own items.
+4. **A pick is a yes, and anything not picked stays pending.** Picking resolves the item. Act on what was picked, then post a new item (`aq add`, or `aq supersede <id>` if it's still open) with only the remaining gates. Add new gates the same way, by superseding with the full current list.
+5. **`--ref` every PR** in the item, so it tracks their state.
+
+```bash
+$AQ add --kind needs_input --multi --priority medium \
+  --title "GraphQL 17 stack: 3 gates" \
+  --choice undraft-246700="Undraft #246700" \
+  --choice risk-247439="Add security-risk-high to #247439" \
+  --choice merge-247397="Merge #247397 via merge queue" \
+  --detail $'- [#246700](https://github.com/VantaInc/obsidian/pull/246700): CI green, adversarial review done.\n- [#247439](https://github.com/VantaInc/obsidian/pull/247439): touches IAM checks.\n- [#247397](https://github.com/VantaInc/obsidian/pull/247397): approved, green.' \
+  --ref https://github.com/VantaInc/obsidian/pull/246700 --ref https://github.com/VantaInc/obsidian/pull/247439 --ref https://github.com/VantaInc/obsidian/pull/247397
+```
+
 ## Never
 
 - Print, log or copy the queue token.

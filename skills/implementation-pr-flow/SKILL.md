@@ -44,6 +44,7 @@ You own one change until your brief's finished-when (usually "PR merged"). Do it
   - **Automated reviewer** (Greptile, CodeRabbit, DevEx and other AI or bot reviewers): when you're confident, reply directly in the thread with the fix commit or a factual rebuttal. No approval item. Then log it with `aq activity log --link <PR url>` naming the thread. Don't post a queue item.
   - **Human reviewer:** fix it, or draft a reply and get the user's OK in the queue (`--approve-deny`) before posting it.
   - Never approve a PR, and never comment on GitHub outside these two paths.
+- Two or more pending yes/no gates on your workstream (undraft, high risk label, merge, ...)? Batch them into one `--choice ... --multi` item: one verb-first label of at most about 8 words per gate, naming the PR; one line per gate in the detail; at most about 5 per item; `--ref` every PR; after a pick, act on it and supersede with the gates that are left. See rules/attention-queue.md, Stack gates.
 - Questions only the user can answer go in the queue as separate items with structured answers where possible.
 - While waiting on the user, stay idle. Don't re-post.
 - Approved and green: add it to the merge queue. If you can't, one queue item asking the user to click "Merge when ready".
