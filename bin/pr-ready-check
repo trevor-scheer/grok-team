@@ -28,6 +28,8 @@ FAIL, 2 on a usage or gh error.
   draft        A non-draft PR fails unless --ready-approval names an approved
                queue item. Spike PRs (--spike, or "spike" in the title or a
                label) must stay draft, approval or not. SKIP once merged/closed.
+               PASS when the owner (`owner_login` in the config) flipped it
+               out of draft himself (see bin/pr-actor).
   maintainers  Deep MAINTAINERS paths are banned. Defers to the repo's own
                check; see maintainers_check() for why.
 
@@ -216,10 +218,23 @@ def spike_source(pr, ctx):
     return None
 
 
+def flipped_by(pr_url):
+    """Actor of the latest ready_for_review event, via bin/pr-actor."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    out = subprocess.run([os.path.join(here, "pr-actor"), pr_url], capture_output=True, text=True)
+    if out.returncode:
+        return None
+    return json.loads(out.stdout).get("ready_by")
+
+
 def draft_check(pr, ctx):
     if pr.get("state") != "OPEN":
         return "SKIP", "PR is " + pr.get("state", "?").lower()
     draft, spike = pr.get("isDraft"), spike_source(pr, ctx)
+    if not draft and ctx.cfg.get("owner_login"):
+        ready_by = flipped_by(pr["url"])
+        if ready_by == ctx.cfg["owner_login"]:
+            return "PASS", "out of draft; %s flipped it himself (no approval needed)" % ready_by
     if spike:
         if not draft:
             return "FAIL", "spike PR (from %s) is out of draft; spikes always stay draft" % spike

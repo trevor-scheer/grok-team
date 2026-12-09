@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""pr-actor: who flipped a PR out of draft and who merged it.
+
+Usage: pr-actor <PR number or URL> [--repo OWNER/REPO] [--config FILE]
+
+Read-only. Prints JSON:
+  {"pr": url, "ready_by": login|null, "merged_by": login|null, "owner": login|null,
+   "owner_flipped": bool, "owner_merged": bool}
+
+`ready_by` is the actor of the latest ready_for_review timeline event. `owner`
+is `owner_login` from the pr-ready-check config (~/.config/grok-team/
+pr-ready-check.json, kept private). Alarms (PR Janitor's sweep, the
+coordinator's merge alarm) call this first and skip flagging a draft flip or a
+merge when owner_flipped / owner_merged is true: the human did it himself.
+"""
+import json, os, re, subprocess, sys
+
+
+def gh_json(*args):
+    out = subprocess.run(["gh", *args], capture_output=True, text=True)
+    if out.returncode:
+        sys.exit("gh error: " + out.stderr.strip())
+    return json.loads(out.stdout)
+
+
+def actors(repo, number):
+    pr = gh_json("api", f"repos/{repo}/pulls/{number}")
+    pages = gh_json("api", "--paginate", "--slurp", f"repos/{repo}/issues/{number}/timeline?per_page=100")
+    events = [e for page in pages for e in page]
+    ready = [e for e in events if e.get("event") == "ready_for_review"]
+    ready_by = (ready[-1].get("actor") or {}).get("login") if ready else None
+    merged_by = (pr.get("merged_by") or {}).get("login")
+    return pr["html_url"], ready_by, merged_by
+
+
+def main(argv):
+    args, repo, cfg_path = [], None, os.environ.get(
+        "PR_READY_CHECK_CONFIG", "~/.config/grok-team/pr-ready-check.json")
+    it = iter(argv)
+    for a in it:
+        if a == "--repo":
+            repo = next(it)
+        elif a == "--config":
+            cfg_path = next(it)
+        else:
+            args.append(a)
+    if len(args) != 1:
+        sys.exit(__doc__)
+    cfg_file = os.path.expanduser(cfg_path)
+    cfg = json.load(open(cfg_file)) if os.path.exists(cfg_file) else {}
+    m = re.search(r"github\.com/([^/]+/[^/]+)/pull/(\d+)", args[0])
+    if m:
+        repo, number = m.group(1), m.group(2)
+    else:
+        repo, number = repo or os.environ.get("PR_READY_CHECK_REPO") or cfg.get("repo"), args[0].lstrip("#")
+    if not repo:
+        sys.exit("need --repo OWNER/REPO for a bare PR number")
+    url, ready_by, merged_by = actors(repo, number)
+    owner = cfg.get("owner_login")
+    print(json.dumps({"pr": url, "ready_by": ready_by, "merged_by": merged_by, "owner": owner,
+                      "owner_flipped": bool(owner and ready_by == owner),
+                      "owner_merged": bool(owner and merged_by == owner)}))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

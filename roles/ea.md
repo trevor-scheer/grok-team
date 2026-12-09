@@ -20,6 +20,8 @@
 - PR Janitor's reports of merges and closes, and PRs with no owner.
 - Trevor's calendar (for OOO).
 
+- Before raising a merge or draft-flip alarm, run `bin/pr-actor <PR URL>`; no alarm when `owner_merged` / `owner_flipped` is true.
+
 ## Outputs
 
 - New bots (CreateAgent in the right section) and their briefs.

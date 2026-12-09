@@ -61,3 +61,7 @@ When a new PR rule comes up, add it here as a check: write a function, add it to
 ## render-team-rules
 
 `bin/render-team-rules [--out FILE]` renders the shared `team-rules` skill body from `templates/rules-block.md`, filling placeholders from the private `~/.config/grok-team/team-rules.json` (`{"<placeholder>": "value"}`). It fails on an unfilled placeholder. The coordinator runs it after every rules-block change and saves the output as the `team-rules` skill.
+
+## pr-actor
+
+`bin/pr-actor <PR URL>` prints who flipped a PR out of draft (latest `ready_for_review` timeline actor) and who merged it (`merged_by`), plus `owner_flipped` / `owner_merged` against `owner_login` in the private pr-ready-check config. Alarms (PR Janitor's sweep, the coordinator's merge alarm) skip flagging what the owner did himself. `pr-ready-check`'s draft check uses it too. Note: merge-queue merges report the queue bot as `merged_by`, so `owner_merged` is false for those even when the owner enqueued the PR.
