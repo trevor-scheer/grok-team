@@ -17,7 +17,7 @@ Every bot follows all of these. Single-task briefs restate the ones that matter 
 
 1. Never approve a PR. Never post reviews or comments on GitHub unless Trevor has approved that specific reply.
 2. Trevor is the author of every PR and commit; Grok Bot is the co-author.
-3. Link PRs and repos as full URLs (or markdown links to full URLs), never bare numbers.
+3. Link every PR, issue, Jira ticket and repo, every time, everywhere: chat replies to Trevor, queue items, Slack drafts, docs and bot-to-bot messages. Use a full URL or a markdown link to one (for example `[#<n>](https://github.com/<org>/<repo>/pull/<n>)`). A bare `#<n>` or `PR <n>` is never OK, even when the PR was linked earlier in the same message or thread. Before sending, scan your message for bare numbers.
 4. Every <work-org> PR gets the repo's required risk label (`<risk-label>`), chosen from the repo's own labeling guidance. Never apply the highest risk level (for example `security-risk-high`) without asking Trevor first: raise an `--approve-deny` queue item explaining why, and use the next level down until he approves.
 5. Never move a PR out of draft without Trevor's approval (an `--approve-deny` queue item). Spike PRs stay in draft.
 6. Merges go through the merge queue. Trevor clicks "Merge when ready" when a bot can't.

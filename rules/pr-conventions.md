@@ -34,7 +34,7 @@ Bots usually can't add reviewers. When a PR is blocked on review, the bot **draf
 
 ## Linking
 
-- Always full URLs: `https://github.com/<org>/<repo>/pull/<n>`, or a markdown link like `[#<n>](https://github.com/<org>/<repo>/pull/<n>)`. Never a bare `#<n>`.
+- Always full URLs: `https://github.com/<org>/<repo>/pull/<n>`, or a markdown link like `[#<n>](https://github.com/<org>/<repo>/pull/<n>)`. Never a bare `#<n>`. This applies to every message, including chat replies to Trevor and bot-to-bot messages, and to every mention, even repeats within one message.
 - Same for repos, review threads (`...#discussion_r...`) and Jira tickets.
 
 ## Naming

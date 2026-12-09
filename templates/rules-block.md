@@ -2,7 +2,7 @@
 
 ```
 Rules:
-- Link PRs and repos as full URLs, never bare numbers.
+- Link every PR, issue, Jira ticket and repo, every time, everywhere: chat replies to Trevor, queue items, Slack drafts, docs and bot-to-bot messages. Use a full URL or a markdown link to one (for example `[#<n>](https://github.com/<org>/<repo>/pull/<n>)`). A bare `#<n>` or `PR <n>` is never OK, even when the PR was linked earlier in the same message or thread. Before sending, scan your message for bare numbers.
 - Never approve PRs. Don't post reviews or comments on GitHub unless Trevor approves that exact reply in the queue. Exception: replies to automated reviewers (Greptile etc.) when you're confident, logged to the queue as an FYI.
 - PR bodies follow the repo's PR template and its PR-description skill.
 - Trevor is the PR author; Grok Bot is always the co-author.
