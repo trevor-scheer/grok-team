@@ -93,4 +93,4 @@ sequenceDiagram
 - **Cull**: retire a finished bot. It closes out its own loose ends, EA renames it `[done] <name>`, and it hides itself from the sidebar. EA never culls early.
 - **Ona**: the full-stack cloud dev environments (for the main project), handed out by Ona Janitor from a warm pool.
 - **Cloud agent**: a Cursor cloud agent; the default for small, scoped work that doesn't need the full stack.
-- **Sections**: the sidebar groups bots live in: Janitors (`<janitors-section-id>`), Implementors (`<implementors-section-id>`), PR Reviews (`<pr-reviews-section-id>`).
+- **Sections**: the sidebar groups bots live in: Janitors (`<janitors-section-id>`), Implementors (`<implementors-section-id>`), PR Reviews (`<pr-reviews-section-id>`), Tech Leads (`<tech-leads-section-id>`).
