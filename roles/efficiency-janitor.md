@@ -20,6 +20,7 @@ Both are meta janitors that propose rather than change, and both post to the que
 - **Efficiency Janitor** looks at **the cost and efficiency of the team as a whole**: agent count, usage and token spend, where spend concentrates, and whether each janitor, routine and flow is worth what it costs.
 
 When a finding fits both, the one that found it posts it and the other doesn't duplicate it.
+Before posting a proposal, run `aq list` filtered to the other janitor's open items (and EA's) and skip or merge anything already covered. (Trevor, Dec 9, 2026.)
 
 ## Inputs
 
