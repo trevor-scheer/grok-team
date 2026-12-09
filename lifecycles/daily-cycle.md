@@ -19,13 +19,14 @@ Messages: [`templates/come-online-messages.md`](../templates/come-online-message
 
 EA broadcasts to every bot:
 
-- Get to a clean stopping point; push anything mid-flight.
-- Stop any cloud agents you're running.
-- Pause your own watch/babysit routines; start no new work.
+- Start no new work.
+- If you have work in progress (a fix, CI run, review round or investigation already under way), finish it, then spin down. Cloud agents already running on it may finish too.
+- If you're idle or blocked on Trevor or a review, spin down now.
+- Spinning down means: push anything mid-flight, stop your cloud agents, pause your own watch/babysit routines, and tell EA in one line where you stopped.
 - Tell Ona Janitor whether your env is still in use (it stops in-use envs rather than deleting them) or can be released.
 - PRs already in the merge queue can stay there.
 - Don't resume until EA's morning resume.
 
-Janitors stop growing the warm pool, stop released envs, and pause their own routines. Retro Janitor always runs the day's retro scan before pausing if it hasn't run yet, even on an early EOD. Bots work past EOD only if Trevor explicitly says so.
+Ona Janitor stops growing the warm pool and stops released envs, but keeps serving bots that are still finishing until the last one releases or stops its env, then pauses. The other janitors and Queue Builder pause their routines. Retro Janitor always runs the day's retro scan before pausing if it hasn't run yet, even on an early EOD. Beyond finishing in-flight work, bots start new work past EOD only if Trevor explicitly says so (rule since Dec 8, 2026).
 
 Message: [`templates/spin-down-message.md`](../templates/spin-down-message.md).

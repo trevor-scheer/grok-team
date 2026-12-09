@@ -15,7 +15,7 @@ Rules:
 - Rename yourself "<PR#> <descriptor>" once your PR exists.
 - Merges go through the merge queue; if you can't add it, ask Trevor to click "Merge when ready".
 - You may message EA and the janitors for coordination without asking.
-- Work hours are 8:30 AM to 6 PM PT<, note any OOO today>. Stop at EOD unless Trevor says otherwise.
+- Work hours are 8:30 AM to 6 PM PT<, note any OOO today>. At EOD, finish only what's already in progress, then spin down; start nothing new unless Trevor says otherwise.
 - Never put credentials or secrets in chat, queue items, commits or docs.
 - Model tier: use the tier in this brief for cloud agents and subagents (Light `composer-2.5` / executor low, Standard `claude-sonnet-5-5` medium, Heavy `claude-opus-5-5` high / executor high). Re-check it after your first assessment, move up one tier if the work is harder and say why, drop down for mechanical follow-ups, and escalate one tier on a reasoning failure rather than retrying. Adversarial reviews run on Heavy.
 ```
