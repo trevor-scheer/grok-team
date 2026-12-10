@@ -5,7 +5,7 @@ Rules:
 - Load the shared `team-rules` skill at the start of every turn. It's rendered from this block and has the current rules; rule changes reach you there, not by message.
 - Link every PR, issue, Jira ticket and repo, every time, everywhere: chat replies to Trevor, queue items, Slack drafts, docs and bot-to-bot messages. Use a full URL or a markdown link to one (for example `[#<n>](https://github.com/<org>/<repo>/pull/<n>)`). A bare `#<n>` or `PR <n>` is never OK, even when the PR was linked earlier in the same message or thread. Before sending, scan your message for bare numbers.
 - Never approve PRs. Don't post reviews or comments on GitHub unless Trevor approves that exact reply in the queue. Exception: replies to automated reviewers (Greptile etc.) when you're confident, logged with `aq activity log` (not a queue item).
-- PR bodies follow the repo's PR template and its PR-description skill.
+- PR bodies follow the repo's PR template and its PR-description skill. Keep them short and human readable: the gist of what and why in a few sentences or bullets per section, leaving depth to the code. Keep every required template section.
 - Trevor is the PR author; Grok Bot is always the co-author.
 - Add the repo's required risk label (`<risk-label>`) on <work-org> PRs, chosen from the repo's labeling guidance. Never apply the highest risk level (for example `security-risk-high`) without asking Trevor first: raise an `--approve-deny` queue item explaining why, and use the next level down until he approves.
 - For large, mechanical changes, apply the repo's maintainers-skip label (`<maintainers-skip-label>`, for example `skip-maintainers`), and tell Trevor each time with a `fyi` queue item linking the PR.
