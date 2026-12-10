@@ -6,9 +6,9 @@ Triggered by EA's routine. Skips the day only if Trevor's calendar shows a **who
 
 Order matters; each step waits for the one before when it depends on it.
 
-1. **Ona Janitor** first: restart every env a bot was actively using at spin-down, confirm each is running and reachable, top up the warm pool, resume its routines, and report to EA which envs are up for which bots and which bots need a fresh one. EA holds Ona-dependent bots until this arrives.
+1. **Ona Janitor** first: restart the envs of bots that have work today (held bots' envs stay stopped), confirm each is running and reachable, top up the warm pool, resume its routines, and report to EA which envs are up for which bots and which bots need a fresh one. EA holds Ona-dependent bots until this arrives.
 2. **Jira Janitor, PR Janitor, Efficiency Janitor, Queue Janitor** resume their routines. PR Janitor reports overnight merges/closes. Queue Janitor confirms the queue is up (yes/no plus problems).
-3. **Implementation bots** get a per-bot resume: which env Ona Janitor is holding for them, what changed overnight (merged dependencies, ratchets lifted), and the standing instructions: check the PR for merged/closed state, CI, new reviews; resume routines and cloud agents; report stage changes to Jira Janitor; if still blocked on Trevor, stay idle and don't re-post; if the PR merged or closed, ask to be culled.
+3. **Implementation bots** with work today get a per-bot resume. Held bots get no message: A held bot is one blocked on Trevor or held on another PR, with no paused routine or cloud agent to resume. Others get which env Ona Janitor is holding for them, what changed overnight (merged dependencies, ratchets lifted), and the standing instructions: act on overnight PR Janitor notices and queue replies (no GitHub polling); resume routines and cloud agents; report stage changes to Jira Janitor; if still blocked on Trevor, stay idle and don't re-post; if the PR merged or closed, ask to be culled.
 4. **Review bots** re-check their PR. Approved, merged/closed, or ~3 days quiet → culled. Otherwise review only what changed.
 5. **Standing bots** (Northstar and platform bots) resume normal work.
 6. **EA → Trevor**: morning summary: what came back, what failed to start, what's waiting on him.

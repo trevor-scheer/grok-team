@@ -32,8 +32,10 @@ Good morning, it's 8:30 AM PT and time to come online. Resume your routines and 
 
 ## Implementation bot (one per bot, after Ona Janitor replies)
 
+Skip held bots: they get no message and no env restart. A held bot is one blocked on Trevor or held on another PR, with no paused routine or cloud agent to resume. Trevor's queue answer or a PR Janitor notice wakes them when something changes.
+
 ```
-Good morning, it's 8:30 AM PT and time to come online. <Ona Janitor is holding your env <name> (<id>); ask it to hand it back. | You have no Ona env right now; ask Ona Janitor for a fresh one if you need it.> Check your PR <URL> on GitHub for merged/closed state, CI, and new reviews or comments, resume your paused routines and cloud agents, report a stage change to Jira Janitor if there is one, and continue. <Overnight changes that affect you, e.g. "<PR URL> merged, so your hold should lift; merge main in.">. If you're still blocked on Trevor, stay idle and don't re-post your queue item. If your PR merged or closed, message me to be culled.
+Good morning, it's 8:30 AM PT and time to come online. <Ona Janitor is holding your env <name> (<id>); ask it to hand it back. | You have no Ona env right now; ask Ona Janitor for a fresh one if you need it.> Act on any PR Janitor notices and queue replies that came in overnight (don't poll GitHub), resume your paused routines and cloud agents, report a stage change to Jira Janitor if there is one, and continue. <Overnight changes that affect you, e.g. "<PR URL> merged, so your hold should lift; merge main in.">. If you're still blocked on Trevor, stay idle and don't re-post your queue item. If your PR merged or closed, message me to be culled.
 ```
 
 ## Review bot
