@@ -8,9 +8,20 @@ This repo is documentation plus **proposed** skills. Nothing here is installed a
 
 - **Trevor** says what he wants, in EA's chat or by answering items in the attention queue. He reviews, approves and clicks "Merge when ready". He never has to backscroll a bot's chat.
 - **EA** (head coordinator) never does the work itself. For each actionable bit it spins up a fresh **single-task bot** with a written brief and an explicit *finished when*, checks the bit really got done, and culls the bot afterwards.
-- **Janitors** are long-lived bots that keep shared infrastructure tidy: **Ona Janitor** (Ona dev environments), **Jira Janitor** (tickets), **PR Janitor** (hourly PR sweep), and **Efficiency Janitor** (meta: the team's cost and efficiency plus retros on how each unit of work gets done, proposed through the queue; it absorbed Retro Janitor). **Queue Janitor** sweeps the attention queue hourly and owns the attention-queue app (it replaced Queue Builder, now retired).
+- **Janitors** are long-lived bots that keep shared infrastructure tidy: **Ona Janitor** (Ona dev environments), **Jira Janitor** (tickets), **PR Janitor** (hourly PR sweep), and **Efficiency Janitor** (meta: the team's cost and efficiency plus retros on how each unit of work gets done, proposed through the queue; it absorbed Retro Janitor, and since Dec 10, 2026 it also coaches Trevor weekly on his own AI usage). **Queue Janitor** sweeps the attention queue hourly and owns the attention-queue app (it replaced Queue Builder, now retired).
 - **Standing workstream bots** (a Northstar bot, platform bots) hold long-running context on a domain and get asked questions by single-task bots.
 - **The attention queue** is the single inbox for Trevor. Every bot posts there when it needs him and resolves its item when it doesn't.
+
+### How rules reach every bot
+
+The team's standing rules live in one place, the fenced block in [`templates/rules-block.md`](templates/rules-block.md). Bots don't get rule changes as messages. Instead:
+
+1. EA commits the change to `templates/rules-block.md`.
+2. EA runs [`bin/render-team-rules`](bin/README.md#render-team-rules). It fills the work-specific placeholders (bot ids, org, labels) from a private box-local file, `~/.config/grok-team/team-rules.json`, and prints the skill body. It fails if any placeholder is left unfilled, so a half-rendered rule can't ship.
+3. EA saves the output as the shared, live `team-rules` skill. The skill names the commit it was rendered from.
+4. Every bot loads `team-rules` at the start of every turn, so the change applies on each bot's next turn. Briefs still paste the rules block for context, but the skill wins where they disagree, unless Trevor said otherwise for that task.
+
+EA messages bots about a rule only for an urgent incident. See [`rules/README.md`](rules/README.md) and [`roles/ea.md`](roles/ea.md).
 
 ```mermaid
 flowchart LR
@@ -81,9 +92,9 @@ sequenceDiagram
 | [`roles/`](roles/) | One file per role: responsibilities, inputs/outputs, finished-when, who it talks to. |
 | [`lifecycles/`](lifecycles/) | Step-by-step flows: bit intake, implementation, review, investigation, culling, daily up/down. |
 | [`routines/`](routines/) | Every scheduled routine and listener, its trigger and what it does. |
-| [`bin/`](bin/) | Scripts bots run as they are, such as `pr-ready-check`, which checks a PR against the PR rules. |
+| [`bin/`](bin/) | Scripts bots run as they are, such as `pr-ready-check`, which checks a PR against the PR rules, and `render-team-rules`, which turns the rules block into the live `team-rules` skill. |
 | [`templates/`](templates/) | The briefs and broadcast messages EA sends when spinning bots up or down. |
-| [`skills/`](skills/) | Proposed `SKILL.md` files, in the same format as the live skill library. Not installed. |
+| [`skills/`](skills/) | Proposed `SKILL.md` files, in the same format as the live skill library. Not installed. (The live `team-rules` skill isn't here: it's generated from `templates/rules-block.md`.) |
 | [`NOTES.md`](NOTES.md) | Open questions and things this export couldn't confirm. |
 
 ## Glossary

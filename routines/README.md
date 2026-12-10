@@ -17,7 +17,8 @@ Every scheduled or event-driven thing the team runs. Times are Pacific. All rout
 | Queue Janitor | Token check | ~10 AM PT daily | Check whether the read-only GitHub token for PR-state chips is org-approved. |
 | Queue Janitor | Keep-alive watchdog | box process (not paused overnight) | Restart the queue server or its network if either drops. |
 | Efficiency Janitor | Weekday meta review (efficiency + retro) | ~4 PM PT, weekdays | Incremental efficiency review against the last saved one, plus a retro scan of units of work that moved that day. Checks replies on open items and posts up to 3 new evidence-backed proposals. Runs at spin-down on an early EOD if it hasn't run yet. |
-| Single-task bots | PR watch / babysit | Per bot, e.g. hourly or on main merge | Watch their own PR (CI, reviews, a dependency merging). Deleted at close-out. |
+| Efficiency Janitor | AI-usage coaching review | Fridays, part of the weekday review (first run Dec 10, 2026) | Places Trevor on the internal AI maturity ladder with evidence, names 2 or 3 small actions for the week, and checks whether last week's happened. Posted as one `ready_for_review` item. The review itself stays on the box only. [Role](../roles/efficiency-janitor.md) |
+| Single-task bots | (none for their own PRs) | — | Bots don't run PR watch routines anymore. PR Janitor sends each owner one notice per PR change. To follow someone else's PR, message PR Janitor `subscribe <PR URL>`. |
 
 ## Conventions for writing a routine
 

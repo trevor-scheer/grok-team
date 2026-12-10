@@ -2,6 +2,8 @@
 
 Drafts in the same format as the live skill library (`SKILL.md` with `name` and `description` front matter). **Not installed.** EA installs the ones Trevor approves.
 
+The shared `team-rules` skill is deliberately **not** in this folder. It's live, it's generated rather than hand-written, and every bot loads it each turn. Its source is the rules block in [`templates/rules-block.md`](../templates/rules-block.md), rendered by [`bin/render-team-rules`](../bin/README.md#render-team-rules). To change a rule, edit the block and re-render; don't edit the skill by hand.
+
 They're written generically: roles by name (the coordinator, Ona Janitor, Jira Janitor, PR Janitor), no bot ids. Ids and section ids live in [`roles/README.md`](../roles/README.md) and the briefs.
 
 | Skill | Who uses it | When |
