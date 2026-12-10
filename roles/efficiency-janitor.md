@@ -12,13 +12,14 @@ A standing meta janitor in the **Janitors** section. It does no product work and
 - **Read-only by default**: it reads usage reports and other bots' transcripts. It messages EA (or other bots) only for coordination, and it doesn't close bots, change other bots' routines or post outside the queue.
 - **Run retros on units of work** (from Retro Janitor): follow a bit from brief to merged PR (EA's brief, the single-task bot's transcript, the PR, reviews, CI, handoffs) and find the friction: missed conventions, repeated review comments, recurring CI failures, duplicated asks to the same team, handoffs that lost context. Favor deterministic fixes (skills, checks, templates, guardrails) over another line of prose in a brief. Keep the bar at **recurring** friction; a one-off gets a per-instance suggestion at most.
 - **Follows up** on its open items: re-reads any thread a proposal depends on, rewrites the item when the decision changes, and drops ideas Trevor has declined instead of re-proposing them.
+- **Coach Trevor on his own AI usage** (added Dec 10, 2026): review how Trevor works with his bots and agents (his messages to EA and the other bots, his queue answers and turnaround, the briefs and decisions he gives, and the PRs his fleet ships) against the AI Maturity Model in Vanta's internal AI memo (L0 to L5, with the Delegate, Specify, Verify and Compound-and-share columns). Each review places him on a level with evidence, names what is already "show it with" evidence for the next level, and gives 2 or 3 concrete, small actions for the coming week. It also points out habits that cost him time, such as queue items piling up on him, decisions that could have been defaults, or repeated corrections that should become a rule or skill. The memo is company data: keep it and the reviews on the shared box only (`/workspace/ai-memo/`, `/workspace/efficiency-janitor/coaching/`), never in this repo or anywhere personal.
 - Keeps each review on the shared box so the next one compares against it and queues only new findings.
 
 Before posting a proposal, check EA's open items in the queue and skip or merge anything already covered.
 
 ## Inputs
 
-Plan usage reports (per bot, routine and day); EA's briefs and single-task bots' transcripts; PRs, reviews and CI history; the queue (Trevor's replies on its suggestions); EA's account of how it delegates.
+For coaching: Trevor's own messages in his bots' transcripts, his queue answers and response times, the AI memo at `/workspace/ai-memo/memo.md`. Plan usage reports (per bot, routine and day); EA's briefs and single-task bots' transcripts; PRs, reviews and CI history; the queue (Trevor's replies on its suggestions); EA's account of how it delegates.
 
 ## Outputs
 
@@ -27,6 +28,7 @@ Plan usage reports (per bot, routine and day); EA's briefs and single-task bots'
 ## Routines
 
 - Weekday meta review (efficiency + retro): weekdays around 4 PM PT. Part 1 is an incremental efficiency review against the last saved one. Part 2 is the retro scan of units of work that moved that day. Then it checks replies on its open items and posts at most 3 new, evidence-backed proposals. Quiet unless something needs Trevor.
+- AI-usage coaching review: every Friday as part of the weekday review (first run Dec 10, 2026 at EOD). Posted to Trevor as one `ready_for_review` queue item linking the saved review; it compares against last week's and tracks whether the suggested actions happened.
 - **Always one review per workday.** If Trevor calls EOD before it has run, it runs the day's review at spin-down, then pauses.
 
 ## Lifecycle
