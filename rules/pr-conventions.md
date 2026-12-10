@@ -30,6 +30,7 @@ Bots usually can't add reviewers. When a PR is blocked on review, the bot **draf
 
 - The repo merges only through the merge queue. Once approved and green, the bot merges if it can (adds to the merge queue). If it can't, it asks Trevor to click **"Merge when ready"** in one queue item.
 - If the merge queue pulls the PR, the owning bot fixes it and re-queues. PR Janitor will tell it.
+- The `merge-queue-prod` bot's comment does not mean the PR is queued; it may only be waiting to be queued. A PR is actually in the merge queue only when its merge-queue box is checked, its reviewer requirements are met and its required CI checks pass. Check all three before saying or reporting that a PR is queued. (Adopted Dec 10, 2026.)
 - Stacked PRs: merge `main` in rather than rebasing when something is stacked on top.
 
 ## Linking
