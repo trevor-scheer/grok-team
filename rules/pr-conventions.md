@@ -32,6 +32,7 @@ Bots usually can't add reviewers. When a PR is blocked on review, the bot **draf
 - If the merge queue pulls the PR, the owning bot fixes it and re-queues. PR Janitor will tell it.
 - The `merge-queue-prod` bot's comment does not mean the PR is queued; it may only be waiting to be queued. A PR is actually in the merge queue only when its merge-queue box is checked, its reviewer requirements are met and its required CI checks pass. Check all three before saying or reporting that a PR is queued. (Adopted Dec 10, 2026.)
 - Stacked PRs: merge `main` in rather than rebasing when something is stacked on top.
+- No history rewrites once review has started, meaning any review or comment exists or the PR is out of draft. Don't rebase, squash, amend or force-push; reviewers lose their place and GitHub's "changes since last review" breaks. Push fixes as new commits and merge `main` or the parent branch in. A rewrite, for example with regroup-pr-commits, needs Trevor's `--approve-deny` OK first. (Adopted Dec 11, 2026, after a post-review rebase scrambled https://github.com/VantaInc/obsidian/pull/245261.)
 
 ## Linking
 
