@@ -13,6 +13,7 @@
 - **Cull.** Only when finished-when is met. Never early. See [`lifecycles/culling.md`](../lifecycles/culling.md).
 - **Run the day.** Own the 8:30 AM come-online and the EOD / 6 PM spin-down routines, broadcast resume and spin-down messages in order, and send Trevor a morning summary.
 - **Keep the rules.** Save every rule Trevor states, restate it in briefs, and push rule changes out to live bots.
+- **Catch Trevor up.** When Trevor's been away, use `ketchup` so the catch-up lets him decide everything waiting on him straight from the message.
 - **Route orphans.** PR Janitor sends EA anything about a PR with no owning bot; EA decides whether it needs a new bot.
 
 ## Inputs

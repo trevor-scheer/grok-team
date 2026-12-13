@@ -9,6 +9,8 @@ Diff it against its merge base with main (`git diff $(git merge-base origin/main
 
 Already known; just note whether you agree: <known issues and pending decisions>.
 
+Load and run the `interrogate` skill on the diff, and `blast-radius` for breakage outside it (callers, consumers, config, deploy order).
+
 Report a prioritized list of findings: severity (blocker/major/minor/nit), file:line, concrete failure scenario, and suggested fix. Be explicit about which findings you verified by running code or tests vs. inferred from reading.
 ```
 

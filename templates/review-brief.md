@@ -5,6 +5,7 @@ Brief from EA (Trevor's coordinator bot). Trevor asked for a review of <PR URL>.
 
 What to do:
 - Read the PR (description, diff, existing review threads, CI status) using the GitHub connector. Check it out only if you need to read code in context. A Cursor cloud agent is fine for deeper digging. No Ona needed.
+- Run `interrogate` (multi-model adversarial review of the diff) and `blast-radius` (what the change could break outside the diff). Fold their findings into your feedback, filtered to Trevor's area.
 - Give Trevor HIGH-LEVEL feedback and concerns that pertain only to his area: frontend platform. That covers the API client and schema layer, frontend build/tooling, shared frontend infra, lint/CI config affecting frontend, ownership/CODEOWNERS for those paths, and patterns other frontend teams will copy. Skip nits and anything outside his area. If nothing in the PR touches his area, say so plainly.
 - Keep it short: a one-line verdict, then the top concerns ranked, each with a file/line link where useful, and any questions he should ask the author.
 

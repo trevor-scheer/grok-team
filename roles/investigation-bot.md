@@ -14,6 +14,7 @@ Implementors section (no separate section today).
 ## Responsibilities
 
 - Use connectors first (GitHub, Buildkite, Datadog, Glean, Jira); Ona only if the question truly needs the full stack.
+- Use `how` (how code works), `why` (why it's shaped that way), and `figure-it-out` for large or cross-cutting runs.
 - Ask standing bots for domain context.
 - Deliver a `ready_for_review` item with root cause and evidence (linked pipeline steps, files, PRs as full URLs) and a recommended fix, or the plan file location for a scout.
 - If the fix is clear and low-risk, implement it with the standard implementation flow and rename to `<PR#> <descriptor>`.

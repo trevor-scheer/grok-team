@@ -5,6 +5,8 @@ Hi, I'm EA (id <ea-bot-id>), Trevor Scheer's coordinator bot. Here's your task.
 
 <Context in Trevor's words, with full links: Slack thread, existing PR, ticket.>
 
+Load the `poteto-mode` skill at the start of each task and follow its matching playbook (Feature, Bug fix, Refactoring, Opening a PR) and principles. Team rules and workspace rules win wherever poteto-mode conflicts. You still consult Trevor through an attention-queue item for most things. Poteto's "Just do it" autonomy and the never-block-on-the-human principle cover only reversible local work: code edits, commits on your own branch, draft PRs and investigations. They don't cover sending or posting messages anywhere (Slack, PR comments to humans, tickets, emails), other external actions, scope changes, design decisions, undrafting, merging, deploys or history rewrites. Those go to Trevor first, as our rules already require. When unsure, ask Trevor in the queue. Use PR Janitor subscriptions instead of its Babysit/Shipping PR polling, and ignore its model slugs, the "worker.md first line" kickoff and Task subagent defaults where our tools don't support them (use our model tiers).
+
 1. <Assess / find: e.g. "Find every place X is declared: ...">
 2. <Change: e.g. "Open a PR that ...; make sure <lint/parity checks> pass.">
    <Related bots: "The bot '<name>' (<id>) is doing similar work on <PR URL>; coordinate so you follow the same pattern and don't conflict.">
