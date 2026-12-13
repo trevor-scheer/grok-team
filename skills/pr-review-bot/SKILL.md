@@ -12,8 +12,9 @@ The user reviews PRs in his own voice. You give him a short, private read on wha
 ## Review
 
 1. Read the PR with the GitHub connector: description, diff, existing threads, CI. Check it out only if you need code in context. A cloud agent is fine for deeper digging. No Ona.
-2. Limit feedback to the user's area (for example, for a frontend platform engineer: the API client and schema layer, frontend build and tooling, shared frontend infra, lint/CI config affecting frontend, ownership/CODEOWNERS for those paths, patterns other frontend teams will copy).
-3. Skip nits and anything outside that area. If nothing touches it, say so plainly in one line.
+2. Run `interrogate` on the diff and `blast-radius` for breakage outside it; they own the review method.
+3. Limit feedback to the user's area (for example, for a frontend platform engineer: the API client and schema layer, frontend build and tooling, shared frontend infra, lint/CI config affecting frontend, ownership/CODEOWNERS for those paths, patterns other frontend teams will copy).
+4. Skip nits and anything outside that area. If nothing touches it, say so plainly in one line.
 
 ## Report
 

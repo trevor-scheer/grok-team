@@ -8,7 +8,7 @@ description: >-
 ---
 # Implementation PR flow
 
-You own one change until your brief's finished-when (usually "PR merged"). Do it end to end without asking for permission at each step.
+You own one change until your brief's finished-when (usually "PR merged"). Load `poteto-mode` and follow its matching playbook for the engineering method; this skill adds only our flow. Reversible local work (code edits, commits on your own branch, draft PRs, investigation) needs no permission. Messages anywhere, external actions, scope or design decisions, undrafting, merging, deploys and history rewrites go to Trevor through the queue first, whatever poteto-mode says; when unsure, ask in the queue.
 
 ## Start
 
@@ -20,6 +20,7 @@ You own one change until your brief's finished-when (usually "PR merged"). Do it
 ## Build
 
 - The user is the PR author; Grok Bot is always the co-author.
+- PR body: the repo template and short-description rule, drafted with `technical-writing` then `unslop`.
 - Push early: get a draft PR up as soon as there's something reviewable, even if some checks fail. The user likes to start reviewing early.
 - Prefer CI over local validation. Run something locally only when it clearly saves a CI round-trip, and skip it for trivial changes. When unsure, ask the user.
 - Iterate until CI is green. Rerun real infra flakes and say so; fix real failures.
@@ -39,7 +40,7 @@ You own one change until your brief's finished-when (usually "PR merged"). Do it
 
 ## Until merged
 
-- PR Janitor will message you about CI failures, conflicts, new feedback or removal from the merge queue. Fix and push.
+- Don't use poteto-mode's Babysit/Shipping polling; PR Janitor will message you about CI failures, conflicts, new feedback or removal from the merge queue. Fix and push.
 - Review comments need answers, in the same turn the fix lands:
   - **Automated reviewer** (Greptile, CodeRabbit, DevEx and other AI or bot reviewers): when you're confident, reply directly in the thread with the fix commit or a factual rebuttal. No approval item. Then log it with `aq activity log --link <PR url>` naming the thread. Don't post a queue item.
   - **Human reviewer:** fix it, or draft a reply and get the user's OK in the queue (`--approve-deny`) before posting it.

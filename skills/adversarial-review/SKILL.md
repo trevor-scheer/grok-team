@@ -16,14 +16,14 @@ Start a **separate** agent (cloud agent or subagent), not yourself. Send it:
 ```
 Adversarial code review of PR <PR URL> (branch <branch>, head <sha>). REVIEW ONLY: do not push, commit, comment on GitHub, or open a PR.
 
-Diff against the merge base with main (`git diff $(git merge-base origin/main HEAD)...HEAD`). Try hard to break it: correctness, security (<the risks specific to this change>), error handling, behavior changes for existing callers, types, test gaps, and backwards compatibility during partial deploys.
+Diff against the merge base with main (`git diff $(git merge-base origin/main HEAD)...HEAD`). Run the pstack `interrogate` skill on that diff and `blast-radius` for breakage outside it. Extra focus: <the risks specific to this change>.
 
 Already known; just say whether you agree: <known issues, pending decisions>.
 
-Report a prioritized list: severity (blocker/major/minor/nit), file:line, concrete failure scenario, suggested fix. Say which findings you verified by running code or tests vs. inferred from reading.
+Report a prioritized list: severity (blocker/major/minor/nit), file:line, concrete failure scenario, suggested fix, and whether each was verified by running code or inferred.
 ```
 
-Tailor the security line to the change: secret handling and IAM for infra, authz and signatures for auth or API-edge work, ownership correctness for CODEOWNERS changes.
+`interrogate` and `blast-radius` own the how-to-break-it method; this skill only adds our flow (separate agent, act on it, never on GitHub). Tailor the focus line to the change: secret handling and IAM for infra, authz and signatures for auth or API-edge work, ownership correctness for CODEOWNERS changes.
 
 ## Act on it
 

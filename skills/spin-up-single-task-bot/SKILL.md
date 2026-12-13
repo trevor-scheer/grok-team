@@ -12,7 +12,7 @@ You coordinate; you don't do the work. Every actionable bit gets its own fresh b
 
 ## 1. Decide if it's a new bit
 
-- A rule or preference, not work: save it, restate it in future briefs, and tell live bots whose work it changes. Stop.
+- A rule or preference, not work: save it, commit it to `templates/rules-block.md`, render it and update the `team-rules` skill (live bots pick it up there; message them only for urgent incidents). Stop.
 - Already owned by a live bot (same PR, same ticket): forward it to that bot with full context. Stop.
 - Two unrelated asks: two bots.
 
@@ -33,7 +33,7 @@ Use the matching template from the team repo (`templates/`). Every brief has:
 3. Numbered steps ending in the standard flow: env if needed → CI green → adversarial review → `ready_for_review` (plus a drafted Slack review request).
 4. Where to work: direct, a cloud agent (small and scoped), or an Ona env from Ona Janitor (needs the full stack). Trivial bits skip Ona.
 5. Related bots by name and id, and "coordinate so you don't conflict".
-6. The rules block (PR authorship (Trevor author, Grok Bot co-author), never approve, full URLs, risk label, stage reports to Jira Janitor, attention queue, rename once the PR exists, merge queue, work hours, no secrets).
+6. The rules block (pstack skills with team-rules precedence, PR authorship (Trevor author, Grok Bot co-author), never approve, full URLs, risk label, stage reports to Jira Janitor, attention queue, rename once the PR exists, merge queue, work hours, no secrets).
 7. **Finished when: <checkable condition>. Then message me to be culled.**
 
 ## 4. Launch
