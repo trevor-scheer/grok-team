@@ -29,6 +29,6 @@ A bot can't pick its own chat model (creating a bot has no model setting). The l
 
 ## When a model id stops working
 
-Model ids change. If a launch rejects an id, list the available models, use the closest equivalent in the same tier, and tell Efficiency Janitor so this file gets updated.
+Model ids change. If a launch rejects an id, list the available models, use the closest equivalent in the same tier, and tell EA so this file gets updated.
 
-Efficiency Janitor tracks spend by tier in its reviews and proposes changes to these defaults through Trevor's queue.
+dr eggbot's routine healthcheck tracks spend and proposes changes to these defaults through Trevor's queue.

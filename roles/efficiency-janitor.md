@@ -1,4 +1,6 @@
-# Efficiency Janitor (meta)
+# Efficiency Janitor (retired)
+
+> **Retired Dec 13, 2026.** Trevor approved culling it after a handoff. Its efficiency scan, retro, rules audit and follow-ups moved to [dr eggbot](dr-eggbot.md)'s two healthchecks, which post to the attention queue (at most 3 items per run). The Friday AI-usage coaching was dropped, not moved. Its reviews stay on the box in `/workspace/efficiency-janitor/` as dr eggbot's baseline. This page is kept as history.
 
 **One line:** watches what the bot team costs and how efficiently it runs, runs retros on how each unit of work gets done, and proposes fixes to Trevor through the attention queue. It absorbed [Retro Janitor](retro-janitor.md) on Dec 9, 2026.
 

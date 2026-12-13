@@ -1,6 +1,6 @@
 # Retro Janitor (retired)
 
-> **Retired Dec 9, 2026.** Trevor approved folding it into [Efficiency Janitor](efficiency-janitor.md), which now runs the daily retro scan as part of its weekday review. Retro's notes and method are at `/workspace/retro-janitor/` on the box. This page is kept as history.
+> **Retired Dec 9, 2026.** Trevor approved folding it into [Efficiency Janitor](efficiency-janitor.md), which now runs the daily retro scan as part of its weekday review. Retro's notes and method are at `/workspace/retro-janitor/` on the box. This page is kept as history. Efficiency Janitor was itself retired on Dec 13, 2026; see [dr eggbot](dr-eggbot.md).
 
 **One line:** studies how each unit of work gets done end to end and proposes process fixes to Trevor through the attention queue.
 

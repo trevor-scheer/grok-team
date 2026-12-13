@@ -16,7 +16,7 @@ Long-lived bots that own a domain rather than a single PR. They hold context, ow
 
 ## Janitors
 
-The standing janitors (Ona, Jira, PR, Queue, Efficiency and [Zoom](zoom-janitor.md) Janitor) have their own role pages; see [`README.md`](README.md). [Queue Janitor](queue-janitor.md) replaced Queue Builder, and [Efficiency Janitor](efficiency-janitor.md) absorbed Retro Janitor; both predecessors are retired.
+The standing janitors (Ona, Jira, PR, Queue and [Zoom](zoom-janitor.md) Janitor) have their own role pages; see [`README.md`](README.md). [Queue Janitor](queue-janitor.md) replaced Queue Builder. Retro Janitor and then [Efficiency Janitor](efficiency-janitor.md) are retired; their meta duties now belong to [dr eggbot](dr-eggbot.md)'s healthchecks.
 
 ## Finished when
 

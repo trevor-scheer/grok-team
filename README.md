@@ -8,7 +8,8 @@ This repo is documentation plus **proposed** skills. Nothing here is installed a
 
 - **Trevor** says what he wants, in EA's chat or by answering items in the attention queue. He reviews, approves and clicks "Merge when ready". He never has to backscroll a bot's chat.
 - **EA** (head coordinator) never does the work itself. For each actionable bit it spins up a fresh **single-task bot** with a written brief and an explicit *finished when*, checks the bit really got done, and culls the bot afterwards.
-- **Janitors** are long-lived bots that keep shared infrastructure tidy: **Ona Janitor** (Ona dev environments), **Jira Janitor** (tickets), **PR Janitor** (hourly PR sweep), and **Efficiency Janitor** (meta: the team's cost and efficiency plus retros on how each unit of work gets done, proposed through the queue; it absorbed Retro Janitor, and since Dec 10, 2026 it also coaches Trevor weekly on his own AI usage). **Queue Janitor** sweeps the attention queue hourly and owns the attention-queue app (it replaced Queue Builder, now retired). **Zoom Janitor** turns Trevor's Zoom meetings into short summaries and queue items for the action items he owns.
+- **Janitors** are long-lived bots that keep shared infrastructure tidy: **Ona Janitor** (Ona dev environments), **Jira Janitor** (tickets), **PR Janitor** (hourly PR sweep). **Queue Janitor** sweeps the attention queue hourly and owns the attention-queue app (it replaced Queue Builder, now retired). **Zoom Janitor** turns Trevor's Zoom meetings into short summaries and queue items for the action items he owns.
+- **dr eggbot** reviews bot design and fleet health. Its two healthchecks (transcripts on weekdays, routines and spend on Mondays) post proposals to the queue, at most 3 per run. It replaced Efficiency Janitor on Dec 13, 2026.
 - **Standing workstream bots** (a Northstar bot, platform bots) hold long-running context on a domain and get asked questions by single-task bots.
 - **The attention queue** is the single inbox for Trevor. Every bot posts there when it needs him and resolves its item when it doesn't.
 
@@ -34,7 +35,7 @@ flowchart LR
   AQ -- "reply / approve / choose" --> B
   T -- "works the queue" --> AQ
   QJ[Queue Janitor] -. "runs, sweeps + relays answers" .-> AQ
-  EJ[Efficiency Janitor] -. "team cost + efficiency suggestions" .-> AQ
+  DE[dr eggbot] -. "healthcheck proposals, max 3 per run" .-> AQ
   B -- "done, please cull" --> EA
   EA -- "rename [done], hide" --> B
 ```
@@ -65,7 +66,7 @@ sequenceDiagram
   autonumber
   participant R as EA routine (8:30 AM)
   participant OJ as Ona Janitor
-  participant J as Jira / PR / Efficiency / Queue Janitor
+  participant J as Jira / PR / Queue Janitor
   participant I as Implementation bots
   participant V as Review bots
   participant S as Standing bots

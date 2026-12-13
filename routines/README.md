@@ -16,8 +16,8 @@ Every scheduled or event-driven thing the team runs. Times are Pacific. All rout
 | Queue Janitor | Answer relay | Webhook (queue `reply.created`) | Pass Trevor's queue answers to the posting bot with priority; ignore `agent_reply.created`. |
 | Queue Janitor | Token check | ~10 AM PT daily | Check whether the read-only GitHub token for PR-state chips is org-approved. |
 | Queue Janitor | Keep-alive watchdog | box process (not paused overnight) | Restart the queue server or its network if either drops. |
-| Efficiency Janitor | Weekday meta review (efficiency + retro) | ~4 PM PT, weekdays | Incremental efficiency review against the last saved one, plus a retro scan of units of work that moved that day. Checks replies on open items and posts up to 3 new evidence-backed proposals. Runs at spin-down on an early EOD if it hasn't run yet. |
-| Efficiency Janitor | AI-usage coaching review | Fridays, part of the weekday review (first run Dec 10, 2026) | Places Trevor on the internal AI maturity ladder with evidence, names 2 or 3 small actions for the week, and checks whether last week's happened. Posted as one `ready_for_review` item. The review itself stays on the box only. [Role](../roles/efficiency-janitor.md) |
+| dr eggbot | Transcript healthcheck | ~8:44 AM PT, weekdays | Scans bots' transcripts, the queue and PRs for recurring friction and proposes a rule, skill, template or check. Posts to the attention queue, at most 3 items per run; quiet when there's nothing to say. Replaces Efficiency Janitor's daily retro. [Role](../roles/dr-eggbot.md) |
+| dr eggbot | Routine healthcheck | ~8:49 AM PT, Mondays | Audits routines and spend from the usage report by bot and routine, dead routines and janitor overlap. Same queue limits. Replaces Efficiency Janitor's efficiency scan. |
 | Single-task bots | (none for their own PRs) | — | Bots don't run PR watch routines anymore. PR Janitor sends each owner one notice per PR change. To follow someone else's PR, message PR Janitor `subscribe <PR URL>`. |
 
 ## Conventions for writing a routine
