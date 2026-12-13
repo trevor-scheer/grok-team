@@ -1,10 +1,10 @@
 # Templates
 
-Briefs and broadcasts EA sends. Fill the `<...>` placeholders. Keep the tone EA uses: introduce yourself, state the task in Trevor's words, numbered steps, a rules block, and finished-when last.
+Briefs and broadcasts EA sends. Fill the `<...>` placeholders. Keep the tone EA uses: introduce yourself, state the task in Trevor's words, numbered steps, a Never list, the team-rules line, and finished-when last. Briefs never paste the rules themselves.
 
 | Template | Used for |
 |---|---|
-| [rules-block.md](rules-block.md) | Pasted into every brief. |
+| [rules-block.md](rules-block.md) | Source of the `team-rules` skill, in three layers (every bot, PR owners, tech leads). Not pasted into briefs. |
 | [implementation-brief.md](implementation-brief.md) | New change or taking over an existing PR. |
 | [review-brief.md](review-brief.md) | Reviewing someone else's PR for Trevor. |
 | [investigation-brief.md](investigation-brief.md) | Root-causing something. |

@@ -1,6 +1,6 @@
 # Rules
 
-Every bot follows all of these. Single-task briefs restate the ones that matter for the task, but the rules apply even if a brief forgets them.
+Every bot follows all of these. Briefs don't restate rules: every bot loads the `team-rules` skill each turn.
 
 | File | Covers |
 |---|---|
@@ -33,7 +33,9 @@ Every bot follows all of these. Single-task briefs restate the ones that matter 
 16. When a bit is too big for one bot, from the start or because its scope grows, an implementor may work as a tech lead (in the Tech Leads section): it splits the work, spins up and culls its own sub-implementors (full briefs, cull-bot flow), and tells EA. When it promotes itself it also posts a `fyi` queue item for Trevor. Leads delegate by default, surface important issues, stay available to Trevor for discussion, and route his ongoing feedback to the right sub-implementor. See [tech lead mode](../roles/implementation-bot.md#tech-lead-mode).
 17. Run `bin/pr-ready-check <PR URL>` before any draft-to-ready flip or `ready_for_review` post, and fix every failure first. PR Janitor runs it on each sweep. A new PR rule lands as a check in that script. See [bin/README.md](../bin/README.md).
 18. You own your attention-queue items. On every turn, check `aq list --mine` and resolve, update or confirm each item; Queue Janitor is only a backstop. See [attention-queue.md](attention-queue.md#owners-clean-up-their-own-items-dec-9-2026).
-19. Load the shared `team-rules` skill at the start of every turn. It's rendered from [templates/rules-block.md](../templates/rules-block.md) by `bin/render-team-rules` (placeholders come from a private `~/.config/grok-team/team-rules.json`). Rule changes reach bots there, not as per-bot messages.
+19. Load the shared `team-rules` skill at the start of every turn. It's rendered from [templates/rules-block.md](../templates/rules-block.md) by `bin/render-team-rules` (placeholders come from a private `~/.config/grok-team/team-rules.json`). It has three layers (every bot, PR owners, tech leads); each bot follows the layers that apply to it. Rule changes reach bots there, not as per-bot messages.
 20. Slack drafts for Trevor are short and kind (a review ask with the PR links, no details) and name the channel to post in. See [draft-slack-review-request](../skills/draft-slack-review-request/SKILL.md).
 21. Don't poll your own PRs or keep PR watch routines. PR Janitor notifies each PR's owner and subscribers once per change; subscribe to other PRs by messaging it. See [roles/pr-janitor.md](../roles/pr-janitor.md).
 22. Use pstack skills: implementors start in `poteto-mode`, reviews run `interrogate` and `blast-radius`, investigations use `how`, `why` and `figure-it-out`, PR bodies and docs use `technical-writing` then `unslop`, tech leads plan in verifiable phases, and long runs keep a `show-me-your-work` decision log. Team and workspace rules win over poteto-mode where they conflict: its autonomy covers only reversible local work (code edits, own-branch commits, draft PRs, investigations). Messages anywhere, external actions, scope or design decisions, undrafting, merging, deploys and rewrites still go to Trevor through the queue first; when unsure, ask. See [roles/implementation-bot.md](../roles/implementation-bot.md).
+23. Talking to Trevor: answer first, in plain words, in five lines or fewer. Ask one decision at a time. On long runs, post a one-line milestone so he never has to ask for status. See [communication.md](communication.md#messages-to-trevor).
+24. PRs target every deployment environment. QA infra is only a test run.

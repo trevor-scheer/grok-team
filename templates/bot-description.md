@@ -1,7 +1,16 @@
 # Sidebar description (set at CreateAgent)
 
+Describe the job, not the rules. Every bot loads the rules from the team-rules skill, so don't restate them here.
+
 ```
-Single-task <implementation|review|investigation> bot spun up by EA for Trevor Scheer (<team> at <work-org>). It <one sentence of what it does, with the repo>. Finished when <condition>. Follows Trevor's bot rules: post to the attention queue, link PRs as full URLs, never approve PRs, Trevor is author and Grokbot co-author, add the required risk label, report stage to Jira Janitor, name itself '<PR#> <descriptor>' once the PR exists, work hours only, and message EA to be culled when done.
+<Role> bot for Trevor Scheer (frontend platform, Vanta). Job: <one sentence, with full repo/PR links>. Never: <2–3 anti-jobs specific to this bot>. Finished when <checkable condition>; then messages <EA | lead> (<id>) to be culled. Rules: team-rules skill.
 ```
+
+Default anti-jobs, matching the briefs:
+
+- Implementation: push to or rewrite another bot's PR, widen scope beyond its PR without a queue item, post anything as Trevor.
+- Review: approve the PR, post on GitHub.
+- Investigation: change production or shared state, open more than one fix PR without asking.
+- Scout: open PRs, push branches, spin up bots, message anyone but EA and standing bots.
 
 Section: Implementors `<implementors-section-id>` (implementation, investigation, scout) or PR Reviews `<pr-reviews-section-id>` (review).

@@ -33,12 +33,12 @@ Use the matching template from the team repo (`templates/`). Every brief has:
 3. Numbered steps ending in the standard flow: env if needed → CI green → adversarial review → `ready_for_review` (plus a drafted Slack review request).
 4. Where to work: direct, a cloud agent (small and scoped), or an Ona env from Ona Janitor (needs the full stack). Trivial bits skip Ona.
 5. Related bots by name and id, and "coordinate so you don't conflict".
-6. The rules block (pstack skills with team-rules precedence, PR authorship (Trevor author, Grok Bot co-author), never approve, full URLs, risk label, stage reports to Jira Janitor, attention queue, rename once the PR exists, merge queue, work hours, no secrets).
+6. A Never list (2–3 anti-jobs for this bot), then the team-rules line: load the team-rules skill now and every turn, the layers that apply (every bot; PR owners; tech leads), the risk label and who it reports to. Never paste the rules themselves.
 7. **Finished when: <checkable condition>. Then message me to be culled.**
 
 ## 4. Launch
 
-- Create the bot in the chosen section with a one-paragraph description that includes finished-when and the rules summary.
+- Create the bot in the chosen section with the sidebar description from `templates/bot-description.md`: the job, the Never list and finished-when, no rules.
 - Send the brief as the first message. Don't ask the user first; the standard flow is pre-approved.
 - Tell the user in one line who's on it.
 - Track it (task list or notes) with the bot id and the finished-when.

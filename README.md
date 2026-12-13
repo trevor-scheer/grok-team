@@ -14,12 +14,12 @@ This repo is documentation plus **proposed** skills. Nothing here is installed a
 
 ### How rules reach every bot
 
-The team's standing rules live in one place, the fenced block in [`templates/rules-block.md`](templates/rules-block.md). Bots don't get rule changes as messages. Instead:
+The team's standing rules live in one place, [`templates/rules-block.md`](templates/rules-block.md), in three layers: every bot, PR owners and tech leads. Bots don't get rule changes as messages. Instead:
 
 1. EA commits the change to `templates/rules-block.md`.
 2. EA runs [`bin/render-team-rules`](bin/README.md#render-team-rules). It fills the work-specific placeholders (bot ids, org, labels) from a private box-local file, `~/.config/grok-team/team-rules.json`, and prints the skill body. It fails if any placeholder is left unfilled, so a half-rendered rule can't ship.
 3. EA saves the output as the shared, live `team-rules` skill. The skill names the commit it was rendered from.
-4. Every bot loads `team-rules` at the start of every turn, so the change applies on each bot's next turn. Briefs still paste the rules block for context, but the skill wins where they disagree, unless Trevor said otherwise for that task.
+4. Every bot loads `team-rules` at the start of every turn, so the change applies on each bot's next turn. Briefs don't carry the rules. They carry one line telling the bot to load `team-rules` and which layers apply to it.
 
 EA messages bots about a rule only for an urgent incident. See [`rules/README.md`](rules/README.md) and [`roles/ea.md`](roles/ea.md).
 

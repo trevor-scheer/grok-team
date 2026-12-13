@@ -9,6 +9,8 @@ description: >-
 ---
 # Deploy a VantaInc/obsidian branch to QA infra
 
+QA infra is a test run, never the target. Code and config in the PR must work for every deployment environment; nothing in it may be QA-infra-only.
+
 ## Which deploy do you need? (decide first)
 - **App deploy only** (Buildkite `qa-infra-deploy`, sections 3–5): the branch changes only app code, images or task env for services that already exist in QA infra.
 - **Infra deploy, then app deploy** (GitHub Actions `core-platform-qa-infra-infra-deploy-core.yml` dispatch, or Buildkite `qa-infra-infra-deploy-core` with `DEPLOY_ACTION=apply` if you're on core-platform; then `qa-infra-deploy`; section 9): the branch touches `infra/**` or `services.yml`, e.g. a new service, a new ECR repo, IAM, KMS, target groups or SSM parameters. Infra goes first, then the app deploy of the same SHA.

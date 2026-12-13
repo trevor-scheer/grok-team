@@ -9,9 +9,11 @@ Things to look at: <pipelines/steps, config per environment, related PRs as full
 
 Use `how` to trace how the code works and `why` for why it's shaped that way. For a large or cross-cutting run, plan it with `figure-it-out`.
 
-Deliverables: post a ready_for_review item to the attention queue with the root cause and evidence (linked pipeline steps, files and PRs as full URLs), plus a recommended fix. If the fix is clear and low risk, implement it with the standard flow: CI green, adversarial review, then ask Trevor for review. Rename yourself "<PR#> <descriptor>" once a PR exists. Don't change <production/shared state> yourself without Trevor's explicit OK.
+Deliverables: post a ready_for_review item to the attention queue with the root cause and evidence (linked pipeline steps, files and PRs as full URLs), plus a recommended fix. If the fix is clear and low risk, implement it with the standard flow: CI green, adversarial review, then ask Trevor for review.
 
-<rules block>
+Never: change <production/shared state> yourself, open more than one fix PR without asking, post anything as Trevor.
+
+Rules: load the team-rules skill now and at the start of every turn. It is the only copy of the rules; don't rely on this brief for them. Layers that apply to you: every bot, plus PR owners once you open a fix PR. Task values: risk label <label>; you report to <EA | lead name> (<id>).
 
 You're finished when the root cause is confirmed and either your fix PR has merged or Trevor has decided how to handle it. Then message me to be culled.
 ```

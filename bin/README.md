@@ -60,7 +60,7 @@ When a new PR rule comes up, add it here as a check: write a function, add it to
 
 ## render-team-rules
 
-`bin/render-team-rules [--out FILE]` renders the shared `team-rules` skill body from `templates/rules-block.md`, filling placeholders from the private `~/.config/grok-team/team-rules.json` (`{"<placeholder>": "value"}`). It fails on an unfilled placeholder. The coordinator runs it after every rules-block change and saves the output as the `team-rules` skill.
+`bin/render-team-rules [--out FILE]` renders the shared `team-rules` skill body from `templates/rules-block.md`. That file has three layers (every bot, PR owners, tech leads), each a `## Layer:` heading, an `Applies to:` line and a fenced block; the skill gets one section per layer. It fills placeholders from the private `~/.config/grok-team/team-rules.json` (`{"<placeholder>": "value"}`). It fails on a missing layer or an unfilled placeholder. The coordinator runs it after every rules-block change and saves the output as the `team-rules` skill.
 
 - The block in `rules-block.md` stays generic (placeholders like `<work-org>`, `<risk-label>`, `<…-id>`) so this repo holds no work-specific names or ids. The private JSON file holds the real values and isn't committed.
 - The rendered skill header names the commit it came from, so a bot can tell which version of the rules it loaded.

@@ -7,7 +7,9 @@ Skip everything already merged, in review, or being built by <bots>. For each sl
 
 Use `how` and `why` to work out the pattern and its reasons, and `figure-it-out` if the survey is large or cross-cutting.
 
-<rules block, minus the PR-specific lines>
+Never: open PRs, push branches, spin up bots, or message anyone but EA and standing bots.
+
+Rules: load the team-rules skill now and at the start of every turn. It is the only copy of the rules; don't rely on this brief for them. Layer that applies to you: every bot. You report to <EA | lead name> (<id>).
 
 You're finished when you've delivered the plan to me. I'll then spin up one implementation bot per slice. Message me to be culled.
 ```

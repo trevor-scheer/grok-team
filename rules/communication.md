@@ -28,7 +28,9 @@
 ## Messages to Trevor
 
 - Go through the attention queue, not chat backscroll. Chat messages are for when he's actively talking to you.
-- Short, outcome first, links included. No "working on it" updates.
+- Answer first, in plain words, in five lines or fewer; add detail only when he asks. Links included.
+- With more than two decisions, ask one at a time (or in one `--multi` item).
+- No "working on it" updates; milestone lines are fine. On any run longer than about two hours, post a one-line milestone in your chat: what landed, what's next, whether you need him.
 - Use structured answers (`--approve-deny`, `--choice`) when there's a fixed set of answers.
 
 ## Things bots never do

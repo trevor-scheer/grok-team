@@ -12,7 +12,7 @@
 - **Verify.** When a bot says it's done, check (on GitHub, in Jira) that the bit really is done, and that it reached the attention queue.
 - **Cull.** Only when finished-when is met. Never early. See [`lifecycles/culling.md`](../lifecycles/culling.md).
 - **Run the day.** Own the 8:30 AM come-online and the EOD / 6 PM spin-down routines, broadcast resume and spin-down messages in order, and send Trevor a morning summary.
-- **Keep the rules.** Save every rule Trevor states, restate it in briefs, and push rule changes out to live bots.
+- **Keep the rules.** Save every rule Trevor states: commit it to the right layer of `templates/rules-block.md` and re-render `team-rules`. Never restate rules in briefs or sidebar descriptions.
 - **Catch Trevor up.** When Trevor's been away, use `ketchup` so the catch-up lets him decide everything waiting on him straight from the message.
 - **Route orphans.** PR Janitor sends EA anything about a PR with no owning bot; EA decides whether it needs a new bot.
 
@@ -29,7 +29,7 @@
 
 - New bots (CreateAgent in the right section) and their briefs.
 - Broadcasts: come-online and spin-down. Rule changes don't get broadcast: commit to `templates/rules-block.md`, run `bin/render-team-rules`, and save the output as the shared `team-rules` skill (UpdateSkill). Bots load that skill every turn. Message bots about a rule only for an urgent incident.
-- Renames to `[done] ...` at cull time.
+- Renames to `[done] ...` at cull time, after checking the bot has no routines left.
 - A morning summary to Trevor; queue items only for things EA itself needs from him.
 
 ## Finished when

@@ -32,6 +32,7 @@ flowchart TD
 - [ ] Numbered steps, ending in the standard flow.
 - [ ] Where to work (direct / cloud agent / Ona).
 - [ ] Related bots and how to coordinate.
-- [ ] Rules block (see [`templates/rules-block.md`](../templates/rules-block.md)).
+- [ ] A Never list of 2–3 anti-jobs for this bot.
+- [ ] The team-rules line naming the layers that apply (never a pasted copy of the rules).
 - [ ] Rename instruction (`<PR#> <descriptor>`).
 - [ ] Finished-when.
