@@ -18,7 +18,7 @@ Every scheduled or event-driven thing the team runs. Times are Pacific. All rout
 | Queue Janitor | Keep-alive watchdog | box process (not paused overnight) | Restart the queue server or its network if either drops. |
 | dr eggbot | Transcript healthcheck | ~8:44 AM PT, weekdays | Scans bots' transcripts, the queue and PRs for recurring friction and proposes a rule, skill, template or check. Posts to the attention queue, at most 3 items per run; quiet when there's nothing to say. Replaces Efficiency Janitor's daily retro. [Role](../roles/dr-eggbot.md) |
 | dr eggbot | Routine healthcheck | ~8:49 AM PT, Mondays | Audits routines and spend from the usage report by bot and routine, dead routines and janitor overlap. Same queue limits. Replaces Efficiency Janitor's efficiency scan. |
-| Single-task bots | (none for their own PRs) | — | Bots don't run PR watch routines anymore. PR Janitor sends each owner one notice per PR change. To follow someone else's PR, message PR Janitor `subscribe <PR URL>`. |
+| Single-task bots | (none for their own PRs, except a merge-queue babysit) | — | Bots don't run PR watch routines anymore. The one exception is the bounded requeue watcher in [merge-queue-babysit](../skills/merge-queue-babysit/SKILL.md), only when Trevor asked for requeueing, deleted once the PR is queued. PR Janitor sends each owner one notice per PR change. To follow someone else's PR, message PR Janitor `subscribe <PR URL>`. |
 
 ## Conventions for writing a routine
 
