@@ -7,6 +7,7 @@ Briefs and broadcasts EA sends. Fill the `<...>` placeholders. Keep the tone EA 
 | [rules-block.md](rules-block.md) | Source of the `team-rules` skill, in three layers (every bot, PR owners, tech leads). Not pasted into briefs. |
 | [implementation-brief.md](implementation-brief.md) | New change or taking over an existing PR. |
 | [review-brief.md](review-brief.md) | Reviewing someone else's PR for Trevor. |
+| [staff-engineer-brief.md](staff-engineer-brief.md) | Deep `interrogate` review of one large body of work by a Staff Engineer. |
 | [investigation-brief.md](investigation-brief.md) | Root-causing something. |
 | [scout-brief.md](scout-brief.md) | Surveying and planning a batch of follow-up work. |
 | [adversarial-review-prompt.md](adversarial-review-prompt.md) | What a bot sends its adversarial-review agent. |

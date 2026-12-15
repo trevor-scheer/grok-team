@@ -14,6 +14,7 @@
 | Standing workstream bots (a Northstar bot, platform bots) | Long-lived domain experts | (own) | [standing-bots.md](standing-bots.md) |
 | Implementation bot | Single-task | Implementors | [implementation-bot.md](implementation-bot.md) |
 | Review bot | Single-task | PR Reviews | [review-bot.md](review-bot.md) |
+| Staff Engineer | Single-task, one per body of work | PR Reviews | [staff-engineer.md](staff-engineer.md) |
 | Investigation / scout bot | Single-task | Implementors | [investigation-bot.md](investigation-bot.md) |
 
 Bot ids and sidebar section ids are deliberately not in this repo. EA keeps them in its own notes and puts them in each brief, so bots can message each other by id.

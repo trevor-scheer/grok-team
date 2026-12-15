@@ -27,4 +27,6 @@ The review is posted to the queue. It then stays available for follow-ups and is
 
 Trevor (queue), EA (review posted, with item id).
 
+For a deep review of a large body of work, which also posts on the PR when Trevor authored it, see [staff-engineer.md](staff-engineer.md).
+
 See [`lifecycles/review.md`](../lifecycles/review.md).
