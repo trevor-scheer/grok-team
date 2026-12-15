@@ -20,7 +20,7 @@ QA infra's GitHub Actions infra workflows moved to Buildkite (Francis Tian, #eng
 - **Core infra, then app deploy** (Buildkite `qa-infra-infra-deploy-core` with `DEPLOY_ACTION=apply`, then `qa-infra-deploy`; sections 9–10): the branch touches `infra/**` (core aws/ecr/cloudflare projects) or `services.yml`, e.g. a new service, ECR repo, IAM, KMS, target groups or SSM parameters. Infra first, then the app deploy of the same SHA. The GitHub Actions workflow `core-platform-qa-infra-infra-deploy-core.yml` is **deleted** (https://github.com/VantaInc/obsidian/pull/250756, merged Dec 11); don't look for it.
 - **Crypto-service infra**: Buildkite `qa-infra-infra-deploy-crypto-service` (`DEPLOY_ACTION=apply`, lock key `qa-infra-infra-deploy-crypto-service`). Same model as core: plan by default, lock outlives a manual apply.
 - **Service-bundle infra**: Buildkite `qa-infra-deploy-service-bundle` with `SERVICE_BUNDLES=<names>` (comma/space separated, or `all`; e.g. `ctm`, `hello-world`, `s2s-auth`) and `DEPLOY_ACTION=apply` (default `plan`; any other value fails). Lock key `qa-infra-deploy-service-bundle`.
-- **Frontend QA deploy**: Buildkite `frontend-release`. A UI build shows the input step "Configure QA frontend deployment" with `input_dry_run`: `true` = build artifacts only, `false` = deploy to QA. The input step has `if: build.source == "ui"`, so an API-created build does not get it (see open questions before using it).
+- **Frontend QA deploy**: Buildkite `frontend-release`. A UI build shows the input step "Configure QA frontend deployment" with `input_dry_run`: `true` = build artifacts only, `false` = deploy to QA infra (the only QA environment; Trevor, Dec 14). The input step has `if: build.source == "ui"`, so an API-created build does not get it; what such a build does instead is [unverified], so check its steps before relying on it.
 - When unsure, diff the branch against `main` for `infra/**` and `services.yml`; any change there means infra first.
 - **Always plan first.** A build of any infra pipeline without `DEPLOY_ACTION=apply` only plans and takes no lock. Review the plan, then start a separate apply build.
 - Claim what you'll run in `#eng-qa-infra-ops`: "taking app deploys", or "taking app and infra deploys". An infra claim covers holding the infra deploy lock for the test window (it replaces pausing the GitHub Actions Terraform workflow, which Trevor said needs no separate announcement, Dec 7).
@@ -59,7 +59,7 @@ What I actually used:
    - Datadog: `env:qa-infra service:web` shows which `version` (SHA) is running now.
    - Recent builds of `qa-infra-deploy`, and runs of GitHub Actions `core-platform-qa-infra-deploy.yml`, show who deployed what.
 3. **Other people's claims, by age** (Trevor, Dec 9, replacing the Dec 7 "ask first" policy). Measure from the claim's post time (and their last deploy run) to now:
-   - **More than a few hours old (3h or more):** it's stale, even with no ✅. Take it without messaging the holder. Post your own claim as usual (step 5). Their workflow lock gets re-enabled at your release anyway.
+   - **More than a few hours old (3h or more):** it's stale, even with no ✅, unless the claim deliberately says they need it for an extended period (then ask in its thread). Take it without messaging the holder. Post your own claim as usual (step 5). Their workflow lock gets re-enabled at your release anyway.
    - **Within the last few hours (under 3h):** ask the holder in their claim's thread, as the human (Trevor allowed this, Dec 9; no extra ask), whether they're done (e.g. "Hey <name>, are you done with qa-infra app deploys? I'd like to take it for a validation deploy of <PR URL> when you're finished."). Wait for their answer or ✅ before claiming. If they don't answer, recheck once the claim passes 3h old.
    - **Their deploy is still running:** wait for it to finish, whatever the claim's age.
 4. **Check claims right before posting.** Read the last ~48 hours of top-level messages in `#eng-qa-infra-ops`, plus any older claim still without a ✅/`:done:` reaction, and apply step 3 to each one held by someone else. Also check for anyone else's `qa-infra-deploy` build, GitHub Actions app deploy, or infra pipeline build that is running or finished recently, and date it. For infra deploys, run the lock check (2a). Re-check right before posting, even if you checked earlier. When you take over a stale claim, note in your report whose claim it was and how old.
@@ -85,7 +85,7 @@ How it behaves:
 
 **If someone else holds it:**
 - Holder build still running: wait for it.
-- Holder build finished: treat it as that person's claim and apply the age rule in step 3 below. Under 3h, ask them in their claim's thread first (Geet Kumar did exactly this with Trevor before unlocking, Dec 14). Stale, or they said go: `unlock` it, note whose build held it and how old it was, then take it with your own apply build.
+- Holder build finished: treat it as that person's claim and apply the age rule in step 3 below (Trevor confirmed this for locks, Dec 14). Under 3h, ask them in their claim's thread first (Geet Kumar did exactly this with Trevor before unlocking, Dec 14). If a claim in `#eng-qa-infra-ops` deliberately says they need it for an extended period, it isn't stale at any age: ask in that thread. Otherwise, once stale, or they said go: `unlock` it, note whose build held it and how old it was, then take it with your own apply build.
 - Never `unlock` a key whose holder you haven't identified. `unlock` frees it regardless of who holds it.
 
 **Unlock** your own key: same pipeline, `input_mode=unlock`, same key. Run `check` first and confirm the holder is your build. Name the build message after what it releases, e.g. `unlock qa-infra-infra-deploy-core (held by our build 41, <reason>)`.
@@ -197,6 +197,7 @@ Researched in the repo Dec 7; infra steps moved to Buildkite Dec 11. Steps not r
 ### (c) Main CD and your branch's infra [verified in code]
 - A push to `main` that changes infra paths applies main's Terraform (assert_moving_forward is skipped on main), which would undo your branch's infra. While your key is held, those push builds wait at the lock, then fail after an hour; the next push after you unlock deploys main's changes (its pre step compares against the deployed commit).
 - So hold the key for the test window and unlock promptly; a long hold makes main's infra builds fail for everyone.
+- Unresolved: the Buildkite API reports `qa-infra-infra-deploy-core` trigger mode `none`, while its doc says pushes to `main` build. Nobody has confirmed which is true (Trevor doesn't know either, Dec 14), so assume main's CD can run and keep the key held during your test window.
 
 ### (d) Order of steps [order inferred from these dependencies]
 1. Claim in `#eng-qa-infra-ops` for **app and infra** deploys.
