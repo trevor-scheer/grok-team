@@ -2,45 +2,54 @@
 name: qa-infra-deploy
 description: >-
   Use when a VantaInc/obsidian branch or PR needs a manual deploy to QA infra
-  (app deploy, infra/Terraform deploy, or both for a new service), or when a
-  test service must be torn down and QA infra returned to main: choosing which
-  deploy, claiming, triggering, watching, verifying, collecting evidence,
-  tearing down, releasing.
+  (app deploy, Buildkite infra/Terraform deploy for core, crypto-service or
+  service bundles, or infra then app for a new service), or when a test
+  service must be torn down and QA infra returned to main: choosing which
+  pipeline, checking claims and deploy locks (take stale ones, ask in thread on
+  fresh ones), claiming, triggering, watching, verifying, collecting evidence,
+  tearing down, releasing (unlock the key, re-enable the app workflow, ✅ on
+  the claim).
 ---
 # Deploy a VantaInc/obsidian branch to QA infra
 
 QA infra is a test run, never the target. Code and config in the PR must work for every deployment environment; nothing in it may be QA-infra-only.
 
 ## Which deploy do you need? (decide first)
+QA infra's GitHub Actions infra workflows moved to Buildkite (Francis Tian, #eng-qa-infra-ops, Dec 11: https://vantahq.enterprise.slack.com/archives/C08G790PSQY/p1797037217833369). All QA pipelines: https://buildkite.com/VantaInc?filter=qa
 - **App deploy only** (Buildkite `qa-infra-deploy`, sections 3–5): the branch changes only app code, images or task env for services that already exist in QA infra.
-- **Infra deploy, then app deploy** (GitHub Actions `core-platform-qa-infra-infra-deploy-core.yml` dispatch, or Buildkite `qa-infra-infra-deploy-core` with `DEPLOY_ACTION=apply` if you're on core-platform; then `qa-infra-deploy`; section 9): the branch touches `infra/**` or `services.yml`, e.g. a new service, a new ECR repo, IAM, KMS, target groups or SSM parameters. Infra goes first, then the app deploy of the same SHA.
+- **Core infra, then app deploy** (Buildkite `qa-infra-infra-deploy-core` with `DEPLOY_ACTION=apply`, then `qa-infra-deploy`; sections 9–10): the branch touches `infra/**` (core aws/ecr/cloudflare projects) or `services.yml`, e.g. a new service, ECR repo, IAM, KMS, target groups or SSM parameters. Infra first, then the app deploy of the same SHA. The GitHub Actions workflow `core-platform-qa-infra-infra-deploy-core.yml` is **deleted** (https://github.com/VantaInc/obsidian/pull/250756, merged Dec 11); don't look for it.
+- **Crypto-service infra**: Buildkite `qa-infra-infra-deploy-crypto-service` (`DEPLOY_ACTION=apply`, lock key `qa-infra-infra-deploy-crypto-service`). Same model as core: plan by default, lock outlives a manual apply.
+- **Service-bundle infra**: Buildkite `qa-infra-deploy-service-bundle` with `SERVICE_BUNDLES=<names>` (comma/space separated, or `all`; e.g. `ctm`, `hello-world`, `s2s-auth`) and `DEPLOY_ACTION=apply` (default `plan`; any other value fails). Lock key `qa-infra-deploy-service-bundle`.
+- **Frontend QA deploy**: Buildkite `frontend-release`. A UI build shows the input step "Configure QA frontend deployment" with `input_dry_run`: `true` = build artifacts only, `false` = deploy to QA. The input step has `if: build.source == "ui"`, so an API-created build does not get it (see open questions before using it).
 - When unsure, diff the branch against `main` for `infra/**` and `services.yml`; any change there means infra first.
-- Claim what you'll run in `#eng-qa-infra-ops`: "taking app deploys", or "taking app and infra deploys". Pausing the QA infra Terraform workflow during the test is assumed by an infra claim and needs no separate announcement (Trevor, Dec 7).
+- **Always plan first.** A build of any infra pipeline without `DEPLOY_ACTION=apply` only plans and takes no lock. Review the plan, then start a separate apply build.
+- Claim what you'll run in `#eng-qa-infra-ops`: "taking app deploys", or "taking app and infra deploys". An infra claim covers holding the infra deploy lock for the test window (it replaces pausing the GitHub Actions Terraform workflow, which Trevor said needs no separate announcement, Dec 7).
 - **Tearing a test service back down** is its own flow: section 10. Plan for it before you deploy a new service, because `main` cannot remove it.
 
 ## Human gates
-The human (Trevor) owns the claim and done messages in Slack, taking over stale claims, disabling or re-enabling shared CD workflows, and whether to resume app CD afterwards. Prepare these and ask through the attention queue; never post to Slack or toggle shared workflows on your own.
+The human (Trevor) owns posting the claim in Slack (or approving you posting it as him) and disabling shared CD workflows. Once he has approved the claim post, taking over another person's claim (and releasing their deploy lock) follows the age rule in section 2 step 3 and needs no extra ask. Prepare these and ask through the attention queue. Never post a claim or disable a shared workflow on your own.
+Taking and releasing the infra deploy lock with your own builds is part of an approved infra claim. Release is part of the job and needs no extra ask (Trevor, Dec 9): when you're done, unlock your keys, re-enable the app workflow (section 6) and add a ✅ reaction to your own claim. No done note in the thread.
 
 ## Before an infra apply from a branch
-`assert_moving_forward.sh` blocks branches that are behind or diverged from the last `qa-infra-infra-aws` deployment, with no skip flag. Merge latest `main` into the branch (plain merge, never force-push) right before applying, and re-merge if another `main` infra deploy lands first. The lock key for `manually-lock-or-unlock-key` is `qa-infra-infra-deploy-core` (not the production default); run `check` before `unlock`.
+`assert_moving_forward.sh` blocks branches that are behind or diverged from the last deployment (`qa-infra-infra-aws` for core), with no skip flag. Merge latest `main` into the branch (plain merge, never force-push) right before applying, and re-merge if another `main` infra deploy lands first. Check the lock (section 2a) right before you start the apply build.
 
 ---
 
-Based on `qa-infra-deploy` #54 (PR #240562, `b852932`, Dec 7 2026) and the repo files named below.
+Based on `qa-infra-deploy` #54 (PR #240562, `b852932`, Dec 7 2026), Trevor's Router RFC spike builds (Dec 13–14: `qa-infra-infra-deploy-core` #36–#45, `manually-lock-or-unlock-key` #87–#96), the Dec 11 Slack thread above, and the repo files named below.
 Labels: **[verified]** = read in the repo or seen in a real run; **[unverified]** = inferred, not tested.
 
 ## 0. Facts about the environment
 - QA infra is a single AWS account, `443370698712`, in one region, `us-east-1`. Its ECS cluster is `main-cluster`, and other clusters such as `hello-world-cluster` and `sandbox-cluster` are also stabilized. [verified]
 - Datadog tags it as `env:qa-infra`, and log `version` is the full git SHA. [verified]
-- Slack: `#eng-qa-infra-ops` (`C08G790PSQY`) is for claims. `#build-qa-infra` (`C08FHJNN4DP`) is where the GitHub Actions deploy posts. [verified]
+- Slack: `#eng-qa-infra-ops` (`C08G790PSQY`) is for claims and pipeline announcements. `#build-qa-infra` (`C08FHJNN4DP`) gets GitHub Actions app-deploy posts, Buildkite infra failure posts, and manual-lock reminders (only where the pipeline has a Slack token). [verified]
 - A deploy goes to every QA infra service. No option deploys just some services. [verified: `generate-qa-infra-deploy.sh` passes empty include/exclude bundles]
 
 ## 1. Prerequisites
 What I actually used:
-- **Buildkite**: a connector (MCP) authenticated as the human (Trevor), so builds show that person as creator and unblocker. It needs permission to create builds and unblock jobs on `VantaInc/qa-infra-deploy`. `bk` CLI with an API token would also work [unverified]. The tools used were `create_build`, `list_jobs`, `unblock_job`, `get_build`, `list_builds`, `search_logs`, `read_logs` and `tail_logs`.
+- **Buildkite**: a connector (MCP) authenticated as the human (Trevor), so builds show that person as creator and unblocker. It needs permission to create builds and unblock jobs on `VantaInc/qa-infra-deploy`, `qa-infra-infra-deploy-core` and `manually-lock-or-unlock-key`. Since Dec 13, the QA infra pipelines from the Slack thread are open to all of Eng (full access), and `manually-lock-or-unlock-key` is build-only (David Wasser, in the thread); Trevor's builds on both passed afterwards [verified]. `bk` CLI with an API token would also work [unverified]. The tools used were `create_build`, `list_jobs`, `unblock_job`, `get_build`, `list_builds`, `search_logs`, `read_logs` and `tail_logs`.
 - **GitHub**: `gh` CLI (REST works with `repo` scope), used for PR head and status, check-run annotations, and the PR body. Note that `gh pr edit` failed because the token lacked `read:org`. I used the GitHub connector `update_pull_request` instead.
 - **Slack**: read access to `#eng-qa-infra-ops`. The human posts the claim and done messages, or approves them.
-- **Datadog**: log search and analytics (MCP `search_datadog_logs` / `analyze_datadog_logs`).
+- **Datadog**: log search and analytics with the `pup` CLI (team rule, Dec 14: prefer pup over the Datadog connector; `--no-agent`, read-only env `PUP_READ_ONLY=1 DD_READ_ONLY=1`).
 - **Not needed**: VPN, local AWS credentials, or a local repo checkout. The box had no AWS CLI or creds, so `aws ecs describe-task-definition` was **not** available (see Gotchas).
 - **Before deploying**: the commit must be pushed to the branch, and PR CI on it should be green (`gh api repos/VantaInc/obsidian/commits/<sha>/status`).
 
@@ -49,8 +58,40 @@ What I actually used:
 2. An app-deploy claim with no reaction and no closing reply is **still held**. Cross-check it:
    - Datadog: `env:qa-infra service:web` shows which `version` (SHA) is running now.
    - Recent builds of `qa-infra-deploy`, and runs of GitHub Actions `core-platform-qa-infra-deploy.yml`, show who deployed what.
-3. **Stale claims**: on Dec 7, Trevor's policy was "nobody's allowed to hold it that long". He took over a 3-day-old claim. Whether to take over is the human's call. Previous holders sometimes hand over in the thread.
-4. Post the claim as the human, e.g. `taking app deploys`. App deploys and infra deploys are claimed separately. Record the message ts so the done note can go in its thread. Example: Dec 7, ts `1796654585.623129`.
+3. **Other people's claims, by age** (Trevor, Dec 9, replacing the Dec 7 "ask first" policy). Measure from the claim's post time (and their last deploy run) to now:
+   - **More than a few hours old (3h or more):** it's stale, even with no ✅. Take it without messaging the holder. Post your own claim as usual (step 5). Their workflow lock gets re-enabled at your release anyway.
+   - **Within the last few hours (under 3h):** ask the holder in their claim's thread, as the human (Trevor allowed this, Dec 9; no extra ask), whether they're done (e.g. "Hey <name>, are you done with qa-infra app deploys? I'd like to take it for a validation deploy of <PR URL> when you're finished."). Wait for their answer or ✅ before claiming. If they don't answer, recheck once the claim passes 3h old.
+   - **Their deploy is still running:** wait for it to finish, whatever the claim's age.
+4. **Check claims right before posting.** Read the last ~48 hours of top-level messages in `#eng-qa-infra-ops`, plus any older claim still without a ✅/`:done:` reaction, and apply step 3 to each one held by someone else. Also check for anyone else's `qa-infra-deploy` build, GitHub Actions app deploy, or infra pipeline build that is running or finished recently, and date it. For infra deploys, run the lock check (2a). Re-check right before posting, even if you checked earlier. When you take over a stale claim, note in your report whose claim it was and how old.
+5. Post the claim as the human, e.g. `taking app deploys`. App deploys and infra deploys are claimed separately. Record the message ts so you can add the ✅ to it at release. Example: Dec 7, ts `1796654585.623129`.
+
+
+### 2a. Check the deploy lock (infra deploys)
+Each Buildkite infra pipeline guards its Terraform state with a prod-lock key [verified in code and runs]:
+
+| Pipeline | Lock key |
+|---|---|
+| `qa-infra-infra-deploy-core` | `qa-infra-infra-deploy-core` |
+| `qa-infra-infra-deploy-crypto-service` | `qa-infra-infra-deploy-crypto-service` |
+| `qa-infra-deploy-service-bundle` | `qa-infra-deploy-service-bundle` |
+
+How it behaves:
+- A manual apply build (`DEPLOY_ACTION=apply`) takes the key at its lock step (`lock-core` for core) and **keeps it after the build ends**, so you can test. Nothing releases it but `manually-lock-or-unlock-key` `unlock`.
+- A `main` push build takes the key and releases it in its last step (`release-core-lock`), however the deploy ended.
+- While the key is held, any other apply build, including main's infra CD, **waits at its lock step for up to 60 minutes, then fails**. Holding the key is what stops `main` from re-applying over your branch, and also what blocks everyone else.
+- The lock step can't be retried by hand. If it failed, release the key (if it's yours to release) and start a new build.
+
+**Check** (read-only): create a build of `manually-lock-or-unlock-key` on `main` (`create_build {org_slug: VantaInc, pipeline_slug: manually-lock-or-unlock-key, branch: main, commit: HEAD, message: "check <key> (<reason>)"}`), then `unblock_job` the `lock-input` step with `input_mode=check` and `input_lock_key=<key>`. The default key is `production-lock`; never leave it. Read the `:closed_lock_with_key: run` job log (`search_logs` pattern `locked`): it prints `{"locked":true,"holder":"https://buildkite.com/VantaInc/<pipeline>/builds/<n>"}` or `locked:false`. Open the holder build for its creator and time.
+
+**If someone else holds it:**
+- Holder build still running: wait for it.
+- Holder build finished: treat it as that person's claim and apply the age rule in step 3 below. Under 3h, ask them in their claim's thread first (Geet Kumar did exactly this with Trevor before unlocking, Dec 14). Stale, or they said go: `unlock` it, note whose build held it and how old it was, then take it with your own apply build.
+- Never `unlock` a key whose holder you haven't identified. `unlock` frees it regardless of who holds it.
+
+**Unlock** your own key: same pipeline, `input_mode=unlock`, same key. Run `check` first and confirm the holder is your build. Name the build message after what it releases, e.g. `unlock qa-infra-infra-deploy-core (held by our build 41, <reason>)`.
+- Unlock when testing is done (section 6), or right after the apply if the test doesn't need main's CD kept off your infra.
+- Unlock before re-applying from your own branch: your next apply build would otherwise wait on your own key. In practice: check → unlock → new apply build (Trevor's runs #90–#92, Dec 13).
+- `lock` mode also exists (takes the key without a deploy). I haven't seen it used; don't use it without a reason the human agreed to [unverified].
 
 ## 3. Trigger the deploy (Buildkite `qa-infra-deploy`)
 - Pipeline: https://buildkite.com/VantaInc/qa-infra-deploy ("Deploys a selected Git revision to QA Infra"). [verified]
@@ -69,7 +110,7 @@ What I actually used:
 | `input_dry_run` | `false` | `true` builds no images, skips stabilization, library syncs and subgraph publish, and passes dry-run to the children |
 
   - The step is skipped only when the build is started by another build's trigger step. An API-created build still blocks. [verified]
-- **QA infra has no deploy lock.** `verify-deployment-lock.sh` returns early for any environment that isn't prod. [verified]
+- **The app deploy takes no lock.** `verify-deployment-lock.sh` returns early for any environment that isn't prod. [verified] Only the infra pipelines lock (2a).
 
 ## 4. What runs, and how to watch it
 In order (#54 took about 70 minutes in total, 6:46 to 7:56 AM PT):
@@ -104,23 +145,26 @@ Use the time window from the ECS registration time to now (Datadog, `env:qa-infr
 - Put the evidence (build URLs, task-def revisions, timestamps in PT, queries and Datadog links) in the PR description if it's asked for.
 
 ## 6. Release the environment / roll back
-- **Release** [verified convention]: post a done note in the claim's thread (e.g. "done, thanks! #<pr> validated in qa-infra") and/or add `:done:` to the claim.
+- **Release** (Trevor, Dec 9). When testing is done (and QA infra is back on `main` if that was part of the job):
+  1. **Unlock every infra key your builds hold** (2a): `check`, confirm the holder is your build, then `unlock`. Main's infra CD resumes on the next push.
+  2. **Re-enable the app workflow:** `gh workflow enable core-platform-qa-infra-deploy.yml -R VantaInc/obsidian`, so main app CD resumes, then confirm with `gh api repos/VantaInc/obsidian/actions/workflows/core-platform-qa-infra-deploy.yml -q .state` that it's `active`.
+  3. **Add a ✅ (`white_check_mark`) reaction to your own claim message.** Don't post a done note or thread reply.
 - **Roll back / reset** [unverified]: QA infra does not reset itself after a branch deploy. Options:
   - Deploy the latest `main` SHA through `qa-infra-deploy` (branch `main`).
-  - Re-enable GitHub Actions `core-platform-qa-infra-deploy.yml` so main CD resumes. Re-enabling is the human's call. Other people's branch deploys may have disabled it on purpose.
+  - Re-enable the GitHub Actions app workflow so main CD resumes (part of release).
   - By convention, the next claimant just deploys over it.
 
 ## 7. Buildkite vs GitHub Actions
-- GitHub Actions: **"QA-Infra Application Deploy"**, `.github/workflows/core-platform-qa-infra-deploy.yml`, `workflow_dispatch` with inputs `actor`, `build-and-push` (bool) and `fetch-depth-override`. It uses `concurrency: terraform-qa-infra`. [verified]
-  - Main QA CD runs through it as `developer-experience-ci-cd-app[bot]`.
-  - **Do not enable it** as part of a branch test or teardown; leave its state alone.
-  - It posts start and finish messages to `#build-qa-infra` (`C08FHJNN4DP`).
-  - When `build-and-push` is set, its `disable-qa-infra-deploy` job **disables the workflow itself** (`gh api .../workflows/<file>/disable`) and posts a "please re-enable" reminder to `#build-qa-infra`, so main can't overwrite a branch deploy.
-  - On Dec 7 it was `disabled_manually`, left that way by an earlier branch deploy (updated Dec 5, 5:27 PM PT).
-- Buildkite `qa-infra-deploy`: has **no** Slack post and **no** disabling of the GitHub Actions workflow [verified from `generate-qa-infra-deploy.sh`]. Check the workflow's state first; if it's enabled, a `main` push could deploy over your branch [unverified timing].
-- Do not confuse these with `qa-infra-deploy-service-bundle` / `qa-infra-infra-deploy-*`, which are Terraform/infra pipelines with their own `prod-lock` key.
+- GitHub Actions app deploy still exists: **"QA-Infra Application Deploy"**, `.github/workflows/core-platform-qa-infra-deploy.yml`, `workflow_dispatch` with inputs `actor`, `build-and-push` (bool) and `fetch-depth-override`, `concurrency: terraform-qa-infra`. [verified]
+  - Main QA CD runs through it as `developer-experience-ci-cd-app[bot]`. It posts to `#build-qa-infra`.
+  - With `build-and-push`, its `disable-qa-infra-deploy` job **disables the workflow itself** and posts a "please re-enable" reminder, so main can't overwrite a branch deploy. It was `disabled_manually` on Dec 14 (updated 8:42 AM PT).
+  - **Do not enable it** during a branch test or teardown; re-enable it only at release.
+- Buildkite `qa-infra-deploy` (app): **no** Slack post, **no** disabling of the GitHub Actions workflow [verified from `generate-qa-infra-deploy.sh`]. Check the workflow's state first; if it's enabled, a `main` push could deploy over your branch [unverified timing].
+- Infra (Terraform) is **Buildkite only** now for core, crypto-service and service bundles. Their GitHub Actions workflows are gone (core: https://github.com/VantaInc/obsidian/pull/250756; crypto-service: https://github.com/VantaInc/obsidian/pull/249790; service bundles replaced `service-bundle-qa-infra-infra-deploy.yml`). The deploy lock (2a) replaces disabling a GitHub Actions workflow.
 
 ## 8. Gotchas
+- **No Slack start/result posts for core infra.** Buildkite's Slack integration posts to `#build-qa-infra` only when the pre or an apply step fails. Watch the build yourself. [verified in the pipeline doc]
+- **Terraform versions can differ**: the apply steps use the CI base image's Terraform; PR plans pin a version. Check that they agree before applying (pipeline doc's known gap).
 - **Secrets must exist first.** If a change makes ECS resolve new SSM params (task-def `secrets`), create them before deploying. Otherwise tasks fail to start [unverified failure mode]. For Apollo (#240562): `masterconfig.auth.apollo.key_new` and `supergraph_key`, under KMS `alias/config-key`. Trevor created them himself before #54.
 - **Library syncs always fail on Buildkite QA deploys** [verified]. `trigger-library-syncs.sh` dispatches `sync-{control,document,policy}-library-qa-infra.yml` and `sync-variant-mappings-qa-infra.yml` on a tag `qa-infra-deployed-<sha>`.
   - Their `*-internal.yml` use the turbo cache `main` for every environment except staging. `run-setup-turbo-cache` then assumes `turborepo-cache-main-oidc` (account 891377194718).
@@ -135,103 +179,59 @@ Use the time window from the ECS registration time to now (Datadog, `env:qa-infr
 - **Branch moves during a deploy are safe.** The deploy is pinned to the SHA you unblocked with, and syncs use the deployed-SHA tag.
 
 ## 9. First-time service: a new ECS service in QA infra
-Researched in the repo on Dec 7, around 11:15 AM PT. I have **not** run this path; any step not read from a file is marked [unverified].
+Researched in the repo Dec 7; infra steps moved to Buildkite Dec 11. Steps not read from a file or seen in a run are marked [unverified].
 
 ### (a) ECR repo: Terraform creates it, from `services.yml` [verified in code]
-- `infra/ecr/locals.tf` reads `../../services.yml`.
-- `infra/ecr/ecr.tf` (`module "standard_repo"`, `for_each = local.standard_services_info`) creates one repo per service. A service qualifies only when it has:
-  - a `docker_image_name` that does **not** start with `lambda`,
-  - non-empty `team`, `workload` and `business-unit` fields.
-  - Without these, no repo is created and the image push fails [unverified failure mode].
-- QA infra's row in `.github/infra-matrix-qa-infra.yml` has `use_independent_ecr: true`, so the `ecr` Terraform project is applied for QA infra. That project is `apply-ecr-us-east-1` in Buildkite and the `ecr` job (role `ecr-deploy-oidc`) in GitHub Actions.
-- So you **don't create the repo by hand**. The infra apply creates it, and it must run **before** the image build and push.
-- The GitHub Actions push trigger skips changes limited to `infra/ecr/**`, but it does fire on `services.yml`.
+- `infra/ecr/locals.tf` reads `../../services.yml`; `infra/ecr/ecr.tf` (`module "standard_repo"`) creates one repo per service that has a `docker_image_name` not starting with `lambda` and non-empty `team`, `workload` and `business-unit`. Without these, no repo is created and the image push fails [unverified failure mode].
+- QA infra has `use_independent_ecr: true` (`.github/infra-matrix-qa-infra.yml`), so the core pipeline's `plan-ecr-us-east-1`/`apply-ecr-us-east-1` steps create the repo. Don't create it by hand; the infra apply must run **before** the image build.
 
-### (b) `qa-infra-infra-deploy-core` with `DEPLOY_ACTION=apply` from a branch [verified in code]
-- It applies only for UI/API builds with build env `DEPLOY_ACTION=apply`, from **any branch** (`.buildkite/pipelines/core-platform/qa-infra-infra-deploy-core.md`, apply guard).
-  - Example: `bk build create -p qa-infra-infra-deploy-core -b <branch> -c <sha> -e DEPLOY_ACTION=apply` [CLI form unverified].
-  - Via the connector: `create_build` with `environment: [{key: DEPLOY_ACTION, value: apply}]`.
-  - Any other value plans only, which is a good dry run.
-- `pre-core` runs `scripts/deployments/assert_moving_forward.sh <candidate> <last_deployed> qa-infra <branch>`:
-  - On `main` the check is skipped.
-  - With no previous deployment, it allows the deploy.
-  - Otherwise the candidate must be `ahead`/`identical` compared with the last deployed SHA of the GitHub Deployment `qa-infra-infra-aws`. `behind`/`diverged` fails with "rebase your branch to include <last_sha>, or deploy main branch first".
-- **There is no flag to skip it.** The way past is to make the candidate a descendant of the last deployed infra SHA. Merge latest `main` into the branch (a normal merge commit, no force-push) right before applying, or deploy `main` first.
-- **Live check, Dec 7 ~11:15 AM PT:**
-  - The last `qa-infra-infra-aws` deployment was `4780797245` at 11:10 AM PT, from main CD.
-  - Main CD applies QA infra on most `main` pushes, so the last deployed SHA keeps moving. Merge `main` in shortly before you apply. If a main infra deploy lands in between, merge again.
-- Apply steps time out after 70 minutes (aws), 30 (ecr) and 20 (cloudflare) and can't be retried by hand. Start a new build instead.
+### (b) `qa-infra-infra-deploy-core` [verified in code and runs]
+- Every build plans `aws`, `ecr` and `cloudflare`. It applies only for UI/API builds with build env `DEPLOY_ACTION=apply`, from **any branch** (apply guard in `.buildkite/pipelines/core-platform/qa-infra-infra-deploy-core.md`).
+  - Plan: `create_build {org_slug: VantaInc, pipeline_slug: qa-infra-infra-deploy-core, branch, commit, message}`.
+  - Apply: the same with `environment: [{key: DEPLOY_ACTION, value: apply}]`. CLI form [unverified]: `bk build create -p qa-infra-infra-deploy-core -b <branch> -c <sha> -e DEPLOY_ACTION=apply`.
+  - Trevor's spike ran plan then apply builds this way, about 10 minutes apart (#44 → #45, Dec 13).
+- Order inside an apply: `lock-core` (takes the key, 2a) → `pre-core` (records GitHub Deployment `qa-infra-infra-aws`, runs `assert_moving_forward.sh`) → `apply-aws-us-east-1` and `apply-ecr-us-east-1` → `apply-cloudflare-us-east-1` (after aws) → `post-core`. A manual build has no release step.
+- `assert_moving_forward.sh <candidate> <last_deployed> qa-infra <branch>`: skipped on `main`; candidate must be `ahead`/`identical` vs the last `qa-infra-infra-aws` deployment, else "rebase your branch to include <last_sha>, or deploy main branch first". No skip flag; merge `main` in (merge commit, no force-push) shortly before applying.
+- Apply steps time out after 70 (aws), 30 (ecr) and 20 (cloudflare) minutes and allow no manual retry. Start a new build (and unlock your own key first, 2a).
 
-### (c) Deploy lock [verified in code]
-- `lock-core` takes the prod-lock key **`qa-infra-infra-deploy-core`**. The key **outlives the build**, so the deployer can test, and a reminder goes to `#build-qa-infra` (C08FHJNN4DP).
-- If someone else already holds the key, `lock-core` fails, with no manual retry. Release the key, then start a new build.
-- To release, use the Buildkite pipeline **`manually-lock-or-unlock-key`** (https://buildkite.com/VantaInc/manually-lock-or-unlock-key, `.buildkite/pipelines/developer-experience/manually-lock-or-unlock-key.yml`).
-  - Create a build on `main` and unblock the `lock-input` step with `input_mode` = `check` | `lock` | `unlock` and `input_lock_key` = `qa-infra-infra-deploy-core` (the default is `production-lock`, which is wrong here).
-  - `unlock` releases the key no matter who holds it. Run `check` first.
-- When to unlock: after you've finished testing and are releasing the environment. Releasing it straight after the apply is fine if nobody else needs to be blocked [unverified convention].
-- **Gotcha [inferred from the docs]:** GitHub Actions `core-platform-qa-infra-infra-deploy-core.yml` does **not** honor this lock. Its file has no prod-lock step; the doc says "Apply only while the workflow above is idle, because both share the Terraform state".
+### (c) Main CD and your branch's infra [verified in code]
+- A push to `main` that changes infra paths applies main's Terraform (assert_moving_forward is skipped on main), which would undo your branch's infra. While your key is held, those push builds wait at the lock, then fail after an hour; the next push after you unlock deploys main's changes (its pre step compares against the deployed commit).
+- So hold the key for the test window and unlock promptly; a long hold makes main's infra builds fail for everyone.
 
-### (d) The workflows involved [verified in code]
-| What | Where | Triggers | Notes |
-|---|---|---|---|
-| Infra (Terraform aws/ecr/cloudflare) | GitHub Actions `.github/workflows/core-platform-qa-infra-infra-deploy-core.yml` ("QA-Infra Infra Deploy - Core") → `core-platform-internal-infra-deploy-core.yml` | `push` to `main` on `services.yml`, `infra/**` (excluding `infra/ecr/**`, `infra/datadog/**`, `infra/incident-io/**`) and some workflow files; also `workflow_dispatch` | The system of record until the Buildkite cutover. A **manual** dispatch also runs `disable-qa-infra-deploy`, which disables **this infra workflow** itself. It was `active` on Dec 7. |
-| Infra (Terraform) | Buildkite `qa-infra-infra-deploy-core` | manual only (trigger mode `none`) | Takes the `qa-infra-infra-deploy-core` lock. Does not disable either GitHub Actions workflow. |
-| App deploy | GitHub Actions `.github/workflows/core-platform-qa-infra-deploy.yml` ("QA-Infra Application Deploy") | `workflow_dispatch` only; main CD dispatches it as `developer-experience-ci-cd-app[bot]` | With `build-and-push`, disables **itself**. It was `disabled_manually` on Dec 7, and GitHub won't run a disabled workflow, so dispatching it fails until it's enabled again. |
-| App deploy | Buildkite `qa-infra-deploy` | manual | Sections 3–4. Doesn't disable anything and doesn't post to Slack. |
+### (d) Order of steps [order inferred from these dependencies]
+1. Claim in `#eng-qa-infra-ops` for **app and infra** deploys.
+2. Pre-check: lock `check` on `qa-infra-infra-deploy-core` (2a); any SSM params the new service reads exist in QA infra (443370698712, us-east-1).
+3. Merge latest `main` into the branch and push. Confirm it's `ahead` of the last deployment: `gh api 'repos/VantaInc/obsidian/deployments?environment=qa-infra-infra-aws&per_page=1'`, then `gh api repos/VantaInc/obsidian/compare/<last>...<new_head> -q .status`. Wait for PR CI.
+4. Plan build (no `DEPLOY_ACTION`). Review `plan-aws`/`plan-ecr` for the new service's resources only.
+5. Apply build with `DEPLOY_ACTION=apply`. Your build now holds the key.
+6. App deploy of the same SHA via Buildkite `qa-infra-deploy` (sections 3–4).
+7. Verify (section 5): the new service in the stabilization log, Datadog `env:qa-infra service:<new-service>` on `version:<sha>`. Expect the library-sync red checks.
+8. Release (section 6). Once main's CD runs again, it restores main's apps, but main's infra apply **cannot** remove the new ECS service (`prevent_destroy = true` on `aws_ecs_service`; the apply fails instead) [verified Dec 7]. Tear down with section 10.
 
-- `gh workflow enable <file> -R VantaInc/obsidian` re-enables only the workflow file you name.
-  - `core-platform-qa-infra-deploy.yml` turns **app** CD from `main` back on. The next `main` app deploy will replace your branch's app images.
-  - `core-platform-qa-infra-infra-deploy-core.yml` is only needed if a manual GitHub Actions infra run disabled it.
-- **Risk [inferred]:** while the branch's infra is applied, a `main` push touching `infra/**`/`services.yml` runs the active GitHub Actions infra workflow, applies `main`'s Terraform, and may remove the new service's resources (main skips assert_moving_forward).
-  - The GitHub Actions manual-dispatch path avoids this by disabling the infra workflow; the Buildkite path doesn't.
-  - Options: run `gh workflow disable core-platform-qa-infra-infra-deploy-core.yml` for the test window and re-enable it afterwards, or accept the reset.
-  - Either is the human's call. Disabling it pauses QA infra Terraform CD for everyone, so announce it in `#eng-qa-infra-ops`.
-
-### (e) Order of steps [order is inferred from these dependencies; untested]
-1. Claim in `#eng-qa-infra-ops` for **app and infra** deploys, e.g. "taking app and infra deploys".
-2. Pre-check:
-   - The GitHub Actions infra workflow is idle: `gh run list -R VantaInc/obsidian -w core-platform-qa-infra-infra-deploy-core.yml -L 3`.
-   - Lock state: `manually-lock-or-unlock-key`, mode `check`, key `qa-infra-infra-deploy-core`.
-   - Any SSM params the new service reads exist in QA infra (443370698712, us-east-1).
-3. Merge latest `main` into the branch and push. Confirm the result is `ahead` of the last `qa-infra-infra-aws` deployment: `gh api repos/VantaInc/obsidian/deployments?environment=qa-infra-infra-aws&per_page=1`, then `gh api repos/VantaInc/obsidian/compare/<last>...<new_head> -q .status`. Wait for PR CI.
-4. Optionally, guard against a main reset (see the risk above): `gh workflow disable core-platform-qa-infra-infra-deploy-core.yml`.
-5. Optionally, plan: a `qa-infra-infra-deploy-core` build with no `DEPLOY_ACTION`. Review the `plan-aws`/`plan-ecr` output for the new service's ECR repo and ECS resources only.
-6. Apply: a `qa-infra-infra-deploy-core` build on the branch with `DEPLOY_ACTION=apply`. This creates the ECR repo and the ECS service and related resources.
-7. App deploy of the same SHA:
-   - The Buildkite route (sections 3–4) works even while the GitHub Actions app workflow is disabled.
-   - The GitHub Actions route needs `gh workflow enable core-platform-qa-infra-deploy.yml` first; then `gh workflow run core-platform-qa-infra-deploy.yml -R VantaInc/obsidian --ref <branch> -f build-and-push=true`. It disables itself again on start.
-8. Verify (section 5): the new service in the stabilization log, with Datadog `env:qa-infra service:<new-service>` on `version:<sha>`. Expect the library-sync red checks (Gotchas).
-9. Release:
-   - unlock `qa-infra-infra-deploy-core` via `manually-lock-or-unlock-key`;
-   - re-enable whichever workflows you disabled (`gh workflow enable …`; it's the human's call whether app CD should resume now);
-   - post the done note or `:done:` on the claim.
-   - Once re-enabled, `main` app CD restores `main`'s apps, but `main`'s infra apply **cannot** remove the new ECS service: `aws_ecs_service` has `prevent_destroy = true`, so the apply fails instead [verified Dec 7]. Tear down with section 10.
-
-### (f) What actually worked, Dec 7 (feature-flagging, PR #241727) [verified]
-- Buildkite `qa-infra-infra-deploy-core` refused the build: only the core-platform team may run it. The GitHub Actions route worked: `gh workflow enable core-platform-qa-infra-infra-deploy-core.yml -R VantaInc/obsidian`, then `gh workflow run core-platform-qa-infra-infra-deploy-core.yml -R VantaInc/obsidian --ref <branch>`. The run disables the workflow again within about a minute.
-- The first `aws` apply failed and a `gh run rerun` ghost-queued (still "queued" hours later). A **fresh dispatch** passed. Never `gh run rerun` this workflow.
-- The plan for a new service was 13 to add, 0 to destroy, plus a couple of unrelated in-place drift changes.
+### (e) Notes from earlier runs
+- Dec 7 (feature-flagging, PR #241727): Buildkite refused `qa-infra-infra-deploy-core` to non-core-platform users then, so the GitHub Actions workflow was used. Both have changed: access is open to Eng (Dec 13) and the workflow is deleted. A new service planned as 13 to add, 0 to destroy, plus small unrelated drift.
+- Dec 13 (Router RFC spike): one apply raced a listener-rule priority and failed; a fresh apply build after check → unlock passed (#40 → #41).
 - To see gateway query plans in qa-infra, the branch exposed them with `exposeQueryPlans: Config.isDev || Config.isQaInfra`.
 
-## 10. Tear down a test service and return QA infra to `main` [verified Dec 7, feature-flagging]
+## 10. Tear down a test service and return QA infra to `main`
+Verified Dec 7 with the old GitHub Actions infra workflow; the Buildkite version of steps 3–6 below follows the pipeline docs and hasn't been run end to end [unverified].
 Why this is needed: `main`'s Terraform can't delete the branch's ECS service (`prevent_destroy = true` on the four `aws_ecs_service` blocks in `infra/aws/fargate/fargate.tf`), and if the branch was the last infra deploy, `assert_moving_forward` refuses a plain branch off `main`.
 
-1. **App deploy of `main`** through Buildkite `qa-infra-deploy` (branch `main`, `input_git_sha` = full main HEAD SHA, `input_build_and_push_images=true`, `input_dry_run=false`). This moves web and other callers off the test service. About 60 minutes; step 2 can run alongside it.
+1. **App deploy of `main`** through Buildkite `qa-infra-deploy` (branch `main`, `input_git_sha` = full main HEAD SHA, `input_build_and_push_images=true`, `input_dry_run=false`). This moves callers off the test service. About 60 minutes; step 2 can run alongside it.
 2. **Throwaway teardown branch** off `main` with ONE commit (human as author, Grokbot co-author trailer) setting `prevent_destroy = false` on all four `aws_ecs_service` blocks. Make it pass `assert_moving_forward`:
-   - Find the last deployment: `gh api 'repos/VantaInc/obsidian/deployments?environment=qa-infra-infra-aws&per_page=1'`.
-   - If `compare/<last>...main` is `diverged`, build the commit with tree = main + the one-file change and parents `[main HEAD, last deployed SHA]` (`git commit-tree` or the GitHub git-data API). It brings none of the old branch's code.
+   - Last deployment: `gh api 'repos/VantaInc/obsidian/deployments?environment=qa-infra-infra-aws&per_page=1'`.
+   - If `compare/<last>...main` is `diverged`, build the commit with tree = main + the one-file change and parents `[main HEAD, last deployed SHA]` (`git commit-tree` or the GitHub git-data API).
    - Check `compare/<last>...<new>` is `ahead` and `compare/main...<new>` touches only `fargate.tf`. Normal push only.
-3. **Get the plan before applying.** The GitHub Actions workflow applies with no plan mode. Open a **draft** PR from the throwaway branch only to get PR CI's "AWS Plan (qa-infra, us-east-1)" job (make sure you read the qa-infra job, not staging). Search its log for `will be destroyed`, `must be replaced` and `Plan:`. **Stop** if anything outside the test service would be destroyed or replaced. Expected for one service: about 13 destroys (service, task def, target group, listener rule, route53 record, IAM role/policy/attachments, s2s verify policy + attachment, log group, data protection policy, subscription filter), 0 adds, plus known drift.
-   - The ECR repo isn't in the AWS plan; the `ecr` project deletes it (`force_delete = true`, so images don't block it).
-4. **Apply:** check the infra workflow is idle (`gh run list -w core-platform-qa-infra-infra-deploy-core.yml -L 3`), `gh workflow enable`, `gh workflow run … --ref <throwaway branch>`. Confirm success, then that the service's tasks stopped (Datadog `env:qa-infra service:<svc>` "stopped… Scaling activity", and `aws.ecs.service.running{servicename:<svc>}` stops reporting).
-5. **Clean up:** close the draft PR (never mark it ready), delete the throwaway branch, run the lock `check` (`manually-lock-or-unlock-key`, key `qa-infra-infra-deploy-core`).
-6. **Infra deploy from `main`:** after the main app deploy's `deploy-backend-services` has passed, enable and dispatch the workflow on `main` (assert_moving_forward is skipped on main). It should succeed in about 13 minutes with almost nothing to change, and become the latest `qa-infra-infra-aws` deployment.
-7. **Finish:** `gh workflow enable core-platform-qa-infra-infra-deploy-core.yml` so normal main infra deploys resume. Leave `core-platform-qa-infra-deploy.yml` alone. Post the done note (human).
+3. **Plan before applying:** a `qa-infra-infra-deploy-core` build of the throwaway branch with no `DEPLOY_ACTION`. Search the `plan-aws-us-east-1` log for `will be destroyed`, `must be replaced` and `Plan:`. **Stop** if anything outside the test service would be destroyed or replaced. Expected for one service: about 13 destroys, 0 adds, plus known drift. The ECR repo is removed by the ecr project (`force_delete = true`).
+4. **Apply:** lock `check` (2a), unlock your own stale key if needed, then an apply build of the throwaway branch (`DEPLOY_ACTION=apply`). Confirm success, then that the service's tasks stopped (Datadog `env:qa-infra service:<svc>`, `aws.ecs.service.running{servicename:<svc>}` stops reporting).
+5. **Clean up:** delete the throwaway branch; `check` then `unlock` the key your apply build holds.
+6. **Infra deploy from `main`:** after the main app deploy's `deploy-backend-services` has passed, an apply build of `qa-infra-infra-deploy-core` on `main` (assert_moving_forward is skipped on main), then unlock its key. It should have almost nothing to change and become the latest `qa-infra-infra-aws` deployment.
+7. **Finish:** release (section 6).
 
-Dec 7 run: app #57 on `7277d8b9`; teardown run 47957631108 (13 destroyed, all feature-flagging); main infra run 47963949502 on `69e7e648`, success.
+Dec 7 run (GitHub Actions era): app #57 on `7277d8b9`; teardown run 47957631108 (13 destroyed); main infra run 47963949502 on `69e7e648`.
 
 ## 11. Collecting evidence in the qa-infra app
 - **Login:** `app.qa.infra.vanta.com` uses an emailed magic link. Request it for a shared test account; the email shows up in Slack `#qa-infra-login-link` as a Slackbot email file. Read it with the Slack connector (read channel, then read file), unescape `\/`, and take the `https://app.qa.infra.vanta.com/login/verify?code=…` URL. Single-use, expires in 30 minutes. Never paste it in chat.
 - **Ad-hoc GraphQL is blocked:** unsigned POSTs to `/graphql` get Cloudflare 403 "Access denied!", because the app only sends signed queries. The browser's own requests go to `/c/<org>/graphql?operation=…`; capture those in the network panel instead.
 - **GraphiQL doesn't work from a machine off Tailscale:** `/graphiql` returns 200 but renders blank, and `/c/<org>/graphiql` is "Page not found". Ask the human to grab GraphiQL screenshots from their own Tailscale-connected machine, or use Datadog APM traces (search spans for the subgraph's `POST /graphql`) as proof of routing.
-- **Datadog:** use the Datadog connector (spans, traces, metrics, logs). The box browser's Datadog SSO goes to Okta Verify enrollment; don't use it.
+- **Datadog:** use `pup` (spans, traces, metrics, logs). The box browser's Datadog SSO goes to Okta Verify enrollment; don't use it.
