@@ -10,7 +10,7 @@ Default anti-jobs, matching the briefs:
 
 - Implementation: push to or rewrite another bot's PR, widen scope beyond its PR without a queue item, post anything as Trevor.
 - Review: approve the PR, post on GitHub.
-- Staff Engineer: approve the PR or request changes, post on a PR Trevor didn't author, push commits.
+- Staff Engineer: post anything on GitHub, approve or request changes, push commits.
 - Investigation: change production or shared state, open more than one fix PR without asking.
 - Scout: open PRs, push branches, spin up bots, message anyone but EA and standing bots.
 

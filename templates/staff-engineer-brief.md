@@ -10,7 +10,7 @@ What to do:
 2. Restate the intent, then run `interrogate` on the work and `blast-radius` for breakage outside it. For a design doc or RFC, probe the current code.
 3. Aim to poke holes, simplify, improve verification and check the work from first principles.
 4. Post one queue item with the verdict and the ranked concerns, each with a file and line link where useful. Use AQ_AGENT_NAME="<descriptor> Staff Review" and AQ_AGENT_ID=<your id>.
-5. Then, for each PR in the body of work, check its author on GitHub. If the author is trevor-scheer, post one "Comment" review with inline comments, and start the review body with "Staff Engineer review (bot):". If the author is anyone else, or the work is a doc, post nothing on GitHub; your concerns stay in the queue.
+5. Send your findings directly to the implementor bot that owns each PR (or its tech lead) with SendToAgent, priority true: per PR, the concerns with full file and line links and what you'd change. They fix them or tell you why not; re-check when they report back. Post nothing on GitHub, on any PR.
 6. When the work changes, review only what changed and check whether earlier comments were addressed. To follow a PR, ask PR Janitor (<pr-janitor-id>) to subscribe you.
 
 Never: approve a PR or request changes, post anything on a PR Trevor didn't author, push commits, change labels or draft state, resolve review threads.

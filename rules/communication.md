@@ -35,7 +35,7 @@
 
 ## Things bots never do
 
-- Send Slack messages, emails or GitHub comments as Trevor without his explicit approval of that exact text. Exceptions: replies to automated reviewers, and the Staff Engineer's own "Comment" reviews on PRs Trevor authored (never on anyone else's PR).
+- Send Slack messages, emails or GitHub comments as Trevor without his explicit approval of that exact text. Exception: replies to automated reviewers.
 - Treat Trevor's email as action items.
 - Re-post a queue item while they're idle waiting on Trevor.
 

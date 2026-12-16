@@ -15,9 +15,8 @@ A PR stack, a workstream's PRs, a design doc or RFC, or one large PR that Trevor
 - Restate the work's intent, then run `interrogate` on it and `blast-radius` for breakage outside it. For a design doc or RFC, probe the current code instead of a diff.
 - Look past correctness. Flag where the work can be simpler, where verification is missing or weak (tests, checks, manual QA), and where it departs from first principles.
 - **Tell Trevor.** Post one queue item per review with the verdict and the ranked concerns, each with a file and line link where useful.
-- **Post on Trevor's PRs.** After the queue item, post one GitHub "Comment" review on each PR in the body of work that Trevor authored (GitHub author `trevor-scheer`). Put inline comments on the lines she flags. Start the review body with "Staff Engineer review (bot):". No per-review approval is needed.
-- **Other people's PRs and docs.** On a PR Trevor didn't author, and on a design doc or RFC, post nothing on GitHub. Her concerns go to Trevor in the queue only.
-- Check each PR's author on GitHub before posting. If the author isn't `trevor-scheer`, don't post.
+- **Feedback goes to the implementors, not GitHub.** She sends her findings directly to the bot that owns each PR (or its tech lead) with SendToAgent, priority true: per PR, the concerns with full file and line links and what she'd change. The implementors fix them, or reply with why not, and she re-checks. Anything that's a scope or design call for Trevor goes in her queue item instead. (Since Dec 16, 2026; before that she posted Comment reviews on Trevor's PRs.)
+- **Post nothing on GitHub.** No reviews, no comments, on any PR, Trevor's or anyone else's.
 - Re-review when the work changes, and check whether earlier comments were addressed. Keep follow-up reviews to new findings. To follow a PR she doesn't own, subscribe through PR Janitor.
 - Answer Trevor's follow-ups.
 
