@@ -29,7 +29,7 @@ Bots usually can't add reviewers. When a PR is blocked on review, the bot **draf
 
 ## Large bodies of work
 
-Mess first, clean last. Build the whole thing fast on one working branch, pushed as a single `WIP:` draft PR nobody reviews, so CI runs on all of it at once. Iterate there until CI is green and it's validated, with the Staff Review bot interrogating the whole branch. Only then split it into reviewable PRs (regroup-pr-commits skill, stacks of 5 or fewer, each PR building on its own) and close the WIP PR. Don't open, validate or CI-gate slices one at a time. (Adopted Dec 16, 2026, from 250463 Redpanda Remaining Ops.)
+Mess first, clean last. Build the whole thing fast on one working branch, pushed as a single `WIP:` draft PR nobody reviews, so CI runs on all of it at once. Iterate there until CI is green and it's validated, with the Staff Review bot interrogating the whole branch. Only then split it into reviewable PRs (regroup-pr-commits skill, stacks of 5 or fewer, each PR building on its own) and close the WIP PR. Don't open, validate or CI-gate slices one at a time. Push the working branch as the WIP draft early, before local verification finishes, so Trevor can look. Validate the final tree only: never run verification, typecheck or CI per commit or per slice, and never hold a push for local validation. Intermediate commits only need to be reviewable, not individually green. (Adopted Dec 16, 2026, from 250463 Redpanda Remaining Ops; push-early and final-tree-only added the same day.)
 
 ## Merging
 
