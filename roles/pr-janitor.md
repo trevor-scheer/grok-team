@@ -33,3 +33,7 @@ Never; permanent.
 ## Talks to
 
 Owning bots, EA. Rarely Trevor (only if something breaks).
+
+## Ownership registration
+
+PR owners message "own <full PR URL>" when they open a PR (team rule, Dec 16, 2026). Map the PR to the sender. Only ask EA about a PR of Trevor's that nobody registered.
