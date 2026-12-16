@@ -40,3 +40,4 @@ Every bot follows all of these. Briefs don't restate rules: every bot loads the 
 23. Talking to Trevor: answer first, in plain words, in five lines or fewer. Ask one decision at a time. On long runs, post a one-line milestone so he never has to ask for status. See [communication.md](communication.md#messages-to-trevor).
 24. PRs target every deployment environment. QA infra is only a test run.
 25. Native GitHub stacks hold at most 5 PRs; chunk larger work into several stacks. See [pr-conventions.md](pr-conventions.md#merging).
+26. Large work goes mess first, clean last: one WIP branch until green and reviewed, then split into PRs. See [pr-conventions.md](pr-conventions.md#large-bodies-of-work).

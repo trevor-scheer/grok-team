@@ -27,6 +27,10 @@ The human is the PR author and Grokbot is always the co-author (team workspace r
 
 Bots usually can't add reviewers. When a PR is blocked on review, the bot **drafts a Slack review-request message for Trevor and never sends it**. The draft goes in a queue item; Trevor sends it himself. See [`skills/draft-slack-review-request`](../skills/draft-slack-review-request/SKILL.md).
 
+## Large bodies of work
+
+Mess first, clean last. Build the whole thing fast on one working branch, pushed as a single `WIP:` draft PR nobody reviews, so CI runs on all of it at once. Iterate there until CI is green and it's validated, with the Staff Review bot interrogating the whole branch. Only then split it into reviewable PRs (regroup-pr-commits skill, stacks of 5 or fewer, each PR building on its own) and close the WIP PR. Don't open, validate or CI-gate slices one at a time. (Adopted Dec 16, 2026, from 250463 Redpanda Remaining Ops.)
+
 ## Merging
 
 - The repo merges only through the merge queue. Once approved and green, the bot merges if it can (adds to the merge queue). If it can't, it asks Trevor to click **"Merge when ready"** in one queue item.
