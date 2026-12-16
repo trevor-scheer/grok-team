@@ -10,7 +10,7 @@
 | Any bot | EA | "Finished, please cull", questions about scope, a bit that needs a new bot. |
 | Implementation / investigation bots | Jira Janitor | Stage changes: in progress, in review, done (with PR links). |
 | Any bot | Ona Janitor | Request, hand back or release an Ona env. |
-| PR Janitor | Owning bot (or EA if none) | CI failure, merge conflict, new feedback, pulled from merge queue, merged/closed. |
+| PR Janitor | Owning bot (or EA if none) | Missing PR listener (daily check), merge conflict, pulled from merge queue, newly failing `pr-ready-check`; merges/closes to EA. CI, review and comment changes reach owners through their own PR listener. |
 | Any bot | Standing bots (Northstar, platform bots) | Domain questions and context. |
 | Queue Janitor | Posting bot | Relays Trevor's queue answers when the app can't message bots directly. |
 | dr eggbot | Attention queue (Trevor) | Healthcheck proposals (bot design, rules, routines, cost), one item each, at most 3 per run. Approved changes to EA's routines, the cull flow or team rules are routed to EA, never made directly. |

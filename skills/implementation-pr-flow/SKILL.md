@@ -40,7 +40,7 @@ You own one change until your brief's finished-when (usually "PR merged"). Load 
 
 ## Until merged
 
-- Don't use poteto-mode's Babysit/Shipping polling; PR Janitor will message you about CI failures, conflicts, new feedback or removal from the merge queue. Fix and push.
+- Don't use poteto-mode's Babysit/Shipping polling; your per-PR GitHub listener wakes you on CI failures and new feedback, and PR Janitor still messages you about conflicts or removal from the merge queue. Fix and push.
 - Review comments need answers, in the same turn the fix lands:
   - **Automated reviewer** (Greptile, CodeRabbit, DevEx and other AI or bot reviewers): when you're confident, reply directly in the thread with the fix commit or a factual rebuttal. No approval item. Then log it with `aq activity log --link <PR url>` naming the thread. Don't post a queue item.
   - **Human reviewer:** fix it, or draft a reply and get the user's OK in the queue (`--approve-deny`) before posting it.

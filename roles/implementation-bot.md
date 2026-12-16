@@ -18,7 +18,7 @@ Implementors section (`<implementors-section-id>`). Renames itself `<PR#> <descr
 7. Run `bin/pr-ready-check <PR URL>` until it passes, then post **`ready_for_review`** to the queue; report **in review** to Jira Janitor.
    Bots never move a PR out of draft (to ready for review) without Trevor's approval: raise an `--approve-deny` queue item and flip it only on APPROVED. Spike PRs (for example ones meant only for a manual QA infra deploy) stay in draft.
 8. If blocked on review, draft a Slack review-request message (never sent) and put it in a queue item.
-9. Handle feedback and PR Janitor pings until approved; merge via the merge queue (or ask Trevor to click "Merge when ready").
+9. Handle feedback from your PR listener and PR Janitor pings until approved; merge via the merge queue (or ask Trevor to click "Merge when ready").
 10. When merged: close out and message EA to be culled.
 
 ## Tech lead mode
@@ -42,7 +42,7 @@ Long, weekend or unattended runs (any bot, not just implementors) keep a reviewa
 
 ## Inputs
 
-EA's brief; PR Janitor pings; Trevor's queue replies; reviewer comments; standing bots' context.
+EA's brief; its PR listener's wakes; PR Janitor pings (conflicts, merge queue, listener backstop); Trevor's queue replies; reviewer comments; standing bots' context.
 
 ## Outputs
 

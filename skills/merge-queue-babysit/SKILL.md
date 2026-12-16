@@ -16,7 +16,7 @@ Zippy removes a PR when a PR ahead of it in the queue touches the same files. A 
 - Post `./queue` only when the human asked you to keep requeueing this PR. It posts as their account.
 - **Never** `./jump` without the human's explicit go-ahead for that PR. It restarts every job in the queue. You can tell them it's an option; don't use it.
 - Never `./dequeue` and never comment on, or touch, any other PR (including the blocker).
-- This is the one sanctioned PR-watch routine. Run it only for the requeue job, and delete it as soon as the PR is queued, merged or closed. PR Janitor still handles every other PR notice.
+- Besides the owner's per-PR GitHub listener, this is the only sanctioned PR-watch routine. Run it only for the requeue job, and delete it as soon as the PR is queued, merged or closed.
 
 ## How Zippy reports state
 - The bot is `merge-queue-prod[bot]`. It keeps one comment per PR containing `<!-- merge-queue:v1 -->` and edits it in place. The first line is the headline: `**Merge queue:** ...`.

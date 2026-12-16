@@ -8,7 +8,7 @@ This repo is documentation plus **proposed** skills. Nothing here is installed a
 
 - **Trevor** says what he wants, in EA's chat or by answering items in the attention queue. He reviews, approves and clicks "Merge when ready". He never has to backscroll a bot's chat.
 - **EA** (head coordinator) never does the work itself. For each actionable bit it spins up a fresh **single-task bot** with a written brief and an explicit *finished when*, checks the bit really got done, and culls the bot afterwards.
-- **Janitors** are long-lived bots that keep shared infrastructure tidy: **Ona Janitor** (Ona dev environments), **Jira Janitor** (tickets), **PR Janitor** (hourly PR sweep). **Queue Janitor** sweeps the attention queue hourly and owns the attention-queue app (it replaced Queue Builder, now retired). **Zoom Janitor** turns Trevor's Zoom meetings into short summaries and queue items for the action items he owns.
+- **Janitors** are long-lived bots that keep shared infrastructure tidy: **Ona Janitor** (Ona dev environments), **Jira Janitor** (tickets), **PR Janitor** (hourly PR sweep: status board, superseded PRs, merges/closes, daily listener check). **Queue Janitor** sweeps the attention queue hourly and owns the attention-queue app (it replaced Queue Builder, now retired). **Zoom Janitor** turns Trevor's Zoom meetings into short summaries and queue items for the action items he owns.
 - **dr eggbot** reviews bot design and fleet health. Its two healthchecks (transcripts on weekdays, routines and spend on Mondays) post proposals to the queue, at most 3 per run. It replaced Efficiency Janitor on Dec 13, 2026.
 - **Standing workstream bots** (a Northstar bot, platform bots) hold long-running context on a domain and get asked questions by single-task bots.
 - **The attention queue** is the single inbox for Trevor. Every bot posts there when it needs him and resolves its item when it doesn't.
@@ -30,7 +30,7 @@ flowchart LR
   EA -- "brief + finished-when" --> B[Single-task bot]
   B -- "needs an env" --> OJ[Ona Janitor]
   B -- "stage: in progress / in review / done" --> JJ[Jira Janitor]
-  PJ[PR Janitor] -- "hourly: CI red, conflicts, feedback, merged" --> B
+  PJ[PR Janitor] -- "hourly: conflicts, merge queue, merged; daily: listener check" --> B
   B -- "ready_for_review / needs_input / blocked" --> AQ[(Attention queue)]
   AQ -- "reply / approve / choose" --> B
   T -- "works the queue" --> AQ
@@ -50,7 +50,7 @@ stateDiagram-v2
   Working --> SelfReview: adversarial-review agent
   SelfReview --> Working: address findings
   SelfReview --> InQueue: post ready_for_review (+ draft Slack review request)
-  InQueue --> Working: Trevor replies / reviewers comment / PR Janitor pings
+  InQueue --> Working: Trevor replies / reviewers comment (PR listener) / PR Janitor pings
   InQueue --> Idle: waiting on Trevor (no re-posting)
   Idle --> Working: reply arrives
   InQueue --> Finished: finished-when met (e.g. PR merged)

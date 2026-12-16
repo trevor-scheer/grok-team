@@ -26,7 +26,8 @@ sequenceDiagram
   B->>JJ: Stage: in review
   B->>B: Rename to "<PR#> <descriptor>"
   loop until approved
-    PJ->>B: CI red / conflict / feedback
+    B->>B: PR listener wakes it: CI red / feedback
+    PJ->>B: Conflict / pulled from merge queue
     T->>AQ: Reply / approve draft reply
     AQ-->>B: Reply
     B->>B: Fix, push
@@ -40,7 +41,7 @@ sequenceDiagram
 ## Details that come up a lot
 
 - **Merge, don't rebase** when another PR is stacked on yours.
-- **Pulled from the merge queue**: PR Janitor tells you; fix (merge main, regenerate generated files, get CI green) and re-queue.
+- **Pulled from the merge queue**: PR Janitor tells you (the listener doesn't report it); fix (merge main, regenerate generated files, get CI green) and re-queue.
 - **Flaky checks**: rerun genuine infra flakes and say so; don't paper over real failures.
 - **Review-bot findings** (AI code-review bots, etc.) need an answer: fix them, or draft a reply for Trevor to approve in the queue before posting.
 - **Draft PRs**: Bots never move a PR out of draft (to ready for review) without Trevor's approval: raise an `--approve-deny` queue item and flip it only on APPROVED. Spike PRs (for example ones meant only for a manual QA infra deploy) stay in draft.
