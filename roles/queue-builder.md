@@ -1,6 +1,8 @@
-# Queue Builder (retired)
+# Queue Builder
 
-> **Retired.** Its duties moved to [Queue Janitor](queue-janitor.md), which now owns the attention-queue app and the answer relay. The ideas reminder was not carried over. This page is kept as history.
+> Retired once, when its duties moved to [Queue Janitor](queue-janitor.md), which owns the answer relay and runs the app. Back in use since Dec 16, 2026 to build new queue features and tools (for example `aq sync` and `aq confirm`).
+
+**Ship fast (Trevor, Dec 16, 2026):** iterate quickly. Push app changes straight to main and deploy them without asking first. No PR and no approval needed. Still follow the deploy notes: back up the DB, keep the old code, run the tests, then restart.
 
 **One line:** owns the attention-queue app (code, deploy, uptime) and makes sure every answer Trevor gives in it reaches the right bot.
 
