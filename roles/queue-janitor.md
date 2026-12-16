@@ -11,6 +11,7 @@ A standing janitor in the **Janitors** section, spun up by EA. It took over the 
   - Jira status;
   - whether the asking bot is culled (named "[done] …");
   - whether a newer item covers the same thing.
+  - **whether a linked PR changed since the item was last confirmed**: new commits on a ref PR after the item's `last_confirmed`. If so, send the owning bot one urgent message per item naming the PR and the new commits, asking it to update, resolve or reconfirm the item. Don't edit the item yourself. If it's still unconfirmed on the sweep after next, flag it on the status tab. (Added Dec 16, 2026, after aq_8e721f6a00 went stale.)
 - **Resolve or supersede** an item only when its ask is clearly satisfied or moot, with a short note saying why, and send the owning bot a non-urgent message. Flag duplicates, confirm stale items that are still true, and **leave it when unsure**.
 - **Never resolves an item waiting on Trevor's approve/deny or choice** unless the thing it asks about is gone (for example a merged or closed PR). Never answers on Trevor's behalf.
 - Keeps a **status tab and activity log** in the queue.
