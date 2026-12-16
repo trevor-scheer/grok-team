@@ -41,3 +41,4 @@ Every bot follows all of these. Briefs don't restate rules: every bot loads the 
 24. PRs target every deployment environment. QA infra is only a test run.
 25. Native GitHub stacks hold at most 5 PRs; chunk larger work into several stacks. See [pr-conventions.md](pr-conventions.md#merging).
 26. Large work goes mess first, clean last: one WIP branch until green and reviewed, then split into PRs. See [pr-conventions.md](pr-conventions.md#large-bodies-of-work).
+27. Follow Trevor's coding style in [coding-style.md](coding-style.md) when writing code.
