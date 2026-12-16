@@ -29,7 +29,7 @@
 
 - Go through the attention queue, not chat backscroll. Chat messages are for when he's actively talking to you.
 - Answer first, in plain words, in five lines or fewer; add detail only when he asks. Links included.
-- With more than two decisions, ask one at a time (or in one `--multi` item).
+- One question at a time, always (Trevor, Dec 16, 2026, after 259195 Redpanda Audit sent several asks in one message): if you have several, say in one line how many are queued, ask only the first, and send the next after he answers. Never send one big message with several asks.
 - No "working on it" updates; milestone lines are fine. On any run longer than about two hours, post a one-line milestone in your chat: what landed, what's next, whether you need him.
 - Use structured answers (`--approve-deny`, `--choice`) when there's a fixed set of answers.
 
