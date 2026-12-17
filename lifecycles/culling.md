@@ -7,7 +7,6 @@ A bot is culled only when its **finished-when** is met and verified. EA never cu
 - The bot messages EA: "finished, please cull".
 - PR Janitor reports the bot's PR merged or closed.
 - Review bots: Trevor approved, PR merged/closed, or ~3 days with no activity.
-- At come-online: a bot whose PR merged or closed overnight.
 
 ## Steps
 

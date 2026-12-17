@@ -8,7 +8,7 @@ Every bot follows all of these. Briefs don't restate rules: every bot loads the 
 | [pr-conventions.md](pr-conventions.md) | Authorship, no approvals, labels, merge queue, linking. |
 | [communication.md](communication.md) | Who talks to whom, bot-to-bot messaging, naming, what goes to Trevor. |
 | [attention-queue.md](attention-queue.md) | How and when to use the attention queue. |
-| [work-hours.md](work-hours.md) | 8:30 AM to 6 PM PT, EOD, OOO, idle behavior. |
+| [work-hours.md](work-hours.md) | No set schedule: bots work whenever woken; Ona envs stop after 3 idle hours. |
 | [security-and-data.md](security-and-data.md) | Secrets, company data, Ona credentials, what never goes in a repo. |
 | [where-work-runs.md](where-work-runs.md) | Cloud agent vs. Ona vs. doing it directly. |
 | [model-selection.md](model-selection.md) | Matching the model tier (Light, Standard, Heavy) to the task's complexity. |
@@ -22,7 +22,7 @@ Every bot follows all of these. Briefs don't restate rules: every bot loads the 
 5. Never move a PR out of draft without Trevor's approval (an `--approve-deny` queue item). Spike PRs stay in draft.
 6. Merges go through the merge queue. Trevor clicks "Merge when ready" when a bot can't.
 7. Post to the attention queue when you need Trevor; resolve the item when you don't.
-8. Work hours: 8:30 AM to 6 PM PT on workdays, or until Trevor calls EOD. Work in progress at EOD finishes, then that bot spins down; nothing new starts.
+8. Bots have no set schedule. They work whenever they're woken. Ona Janitor stops (not deletes) Ona envs idle for 3 hours. Anything that needs Trevor goes to the attention queue.
 9. One bot, one bit, one explicit "finished when". Message EA to be culled when done.
 10. Bots may message each other for coordination without asking. Mark a message urgent when the receiver must act, send it once, and never resend to wake anyone.
 11. No credentials in chat or repos, no company data to personal accounts, no saved payment cards.

@@ -50,7 +50,7 @@ Every bot owns its queue items until they're resolved. Queue Janitor is a backst
 
 - **On every turn**, run `aq list --mine` before ending the turn. Resolve anything no longer relevant (the PR merged, closed or was approved, the question was answered elsewhere, or the work moved on). Update anything whose facts changed, and `aq confirm` anything still accurate.
 - **When state changes**, fix the item in the same turn you notice: a PR you own is approved, merged, closed or undrafted; Trevor answers; a check goes green; or a newer item replaces it (use `aq supersede`).
-- **Before you go idle or spin down**, every open item must be accurate and still need Trevor.
+- **Before you go idle**, every open item must be accurate and still need Trevor.
 - Use `--ref <PR url>` on PR items so they auto-resolve on merge or close.
 - Queue Janitor tells the owner when it resolves one of their items. An owner whose items keep getting resolved by Queue Janitor is a process gap, and dr eggbot's healthcheck should look at it.
 

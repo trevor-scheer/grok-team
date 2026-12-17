@@ -1,6 +1,6 @@
 # Standing workstream bots
 
-Long-lived bots that own a domain rather than a single PR. They hold context, own a few long-running PRs, and answer questions from single-task bots. They follow the same rules (queue, PR conventions, work hours) and come online last in the morning.
+Long-lived bots that own a domain rather than a single PR. They hold context, own a few long-running PRs, and answer questions from single-task bots. They follow the same rules (queue, PR conventions) and work whenever woken.
 
 ## Northstar bot
 

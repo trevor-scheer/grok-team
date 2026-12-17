@@ -72,7 +72,7 @@ Drop `--dry-run` to run it; add `--push` once you've checked the result. Any non
 - Buildkite has a per-user concurrency gate. Jobs waiting on it look "queued" or pending, not failed. Don't report that as failing CI.
 
 ## Watcher routine
-Create a routine (routines skill) that runs about every 10 minutes during work hours on weekdays, with an expiry (a day or two, or end of day). It runs the check and wakes you only on an actionable change: requeued, needs a main merge, queued/merged/closed, an odd removal reason, or expired. Otherwise it ends quietly. If the routine can run shell on the box, have it run `mq-requeue.sh` and act on its JSON; otherwise use the prose steps. Template (fill in the angle brackets):
+Create a routine (routines skill) that runs about every 10 minutes, with an expiry (a day or two, or end of day). It runs the check and wakes you only on an actionable change: requeued, needs a main merge, queued/merged/closed, an odd removal reason, or expired. Otherwise it ends quietly. If the routine can run shell on the box, have it run `mq-requeue.sh` and act on its JSON; otherwise use the prose steps. Template (fill in the angle brackets):
 
 ```text
 Babysit <REPO> PR #<PR> (<PR URL>) in the merge queue until <DEADLINE, with zone>.

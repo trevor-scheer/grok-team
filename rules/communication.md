@@ -4,9 +4,9 @@
 
 | From | To | About |
 |---|---|---|
-| Trevor | EA | New bits of work, rules, EOD. |
+| Trevor | EA | New bits of work, rules. |
 | Trevor | Attention queue | Answers, approvals, choices. A queue reply is Trevor's own words. |
-| EA | Any bot | Briefs, resume/spin-down broadcasts, cull instructions. |
+| EA | Any bot | Briefs, cull instructions. |
 | Any bot | EA | "Finished, please cull", questions about scope, a bit that needs a new bot. |
 | Implementation / investigation bots | Jira Janitor | Stage changes: in progress, in review, done (with PR links). |
 | Any bot | Ona Janitor | Request, hand back or release an Ona env. |

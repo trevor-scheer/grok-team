@@ -6,7 +6,7 @@ A standing janitor in the **Janitors** section, spun up by EA. It took over the 
 
 ## Responsibilities
 
-- **Hourly sweep** in work hours (8:30 AM to 6 PM PT, weekdays). Checks every open queue item (`aq list --json`) against reality:
+- **Hourly sweep.** Checks every open queue item (`aq list --json`) against reality:
   - linked PRs: approved, merged, closed, labels, draft state;
   - Jira status;
   - whether the asking bot is culled (named "[done] …");
@@ -19,7 +19,6 @@ A standing janitor in the **Janitors** section, spun up by EA. It took over the 
   - Keeps the server, the keep-alive watchdog and the tailnet serve healthy.
   - Deploys per the box deploy notes: back up the DB first, move the old code to `src.bak-<sha>`, run the tests, restart.
   - Takes bug and feature requests from bots, keeps the shared `attention-queue` skill in sync with the CLI, and **never deletes queue data**.
-- At come-online, confirm the queue is up and serving and report yes/no plus problems to EA.
 
 ## Inputs
 
@@ -31,14 +30,14 @@ Resolved or superseded items with notes; non-urgent messages to owning bots; dup
 
 ## Routines
 
-- Hourly queue sweep: work hours, weekdays. Paused overnight.
+- Hourly queue sweep.
 - Answer relay: a webhook routine. The queue's `reply.created` command notifier posts to it, and it messages the owning bot with priority. It ignores `agent_reply.created` to avoid loops.
 - Daily ~10 AM PT check of whether the read-only GitHub token for the PR-state chips is org-approved.
 - Keep-alive watchdog (a process on the box; not a Grok routine).
 
 ## Lifecycle
 
-EA brings it online at 8:30 AM PT and spins it down at EOD with the other standing janitors (see [`lifecycles/daily-cycle.md`](../lifecycles/daily-cycle.md)). Its routines are paused overnight; the queue server and watchdog keep serving.
+Its routines run on their own schedules at any hour; the queue server and watchdog keep serving.
 
 ## Finished when
 

@@ -30,7 +30,6 @@ Fill them in when you use a template. Don't add the real values back to this rep
 
 - Whether the old v1 "Refresh Attention Queue Page" routine (paused when v2 shipped) should be deleted.
 - Which of the proposed `skills/` to install. EA installs the approved ones.
-- Whether to spin bots down at the start of a part-day OOO. Today the rule is: only whole-day OOO skips a day; part-day OOO doesn't stop bots.
 
 ## Authorship of this repo
 

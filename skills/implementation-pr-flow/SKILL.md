@@ -57,5 +57,4 @@ When finished-when holds, follow the bot side of `cull-bot`: delete routines, ar
 ## Always
 
 - Full URLs for PRs, never bare numbers.
-- Work hours only; pause on spin-down, resume on the morning message.
 - No secrets in commits, PR text, chat or queue items.

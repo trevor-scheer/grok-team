@@ -12,7 +12,6 @@
 - **Run it** on the shared box and keep it reachable on Trevor's devices. A keep-alive watchdog checks the server and its network every minute and restarts either if it drops.
 - **Answer relay**: when Trevor answers an item, the queue can't message bots itself, so the relay hands the answer to Queue Builder, which messages the posting bot.
 - **Teach bots** how to report status, activity and boards, and keep the shared `attention-queue` skill current.
-- At come-online, confirm the queue is up and serving and report yes/no plus problems to EA.
 
 ## Inputs
 

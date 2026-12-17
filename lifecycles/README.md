@@ -7,4 +7,3 @@
 | PR review for Trevor | [review.md](review.md) |
 | Investigation and scouting | [investigation.md](investigation.md) |
 | Finishing and culling a bot | [culling.md](culling.md) |
-| Daily come-online and spin-down | [daily-cycle.md](daily-cycle.md) |

@@ -1,6 +1,6 @@
 # grok-team
 
-How Trevor Scheer (<team> at <work-org>) runs a team of Grok Bots: who does what, the rules every bot follows, how work flows from "Trevor mentions something" to "PR merged and bot culled", and the daily up/down cycle.
+How Trevor Scheer (<team> at <work-org>) runs a team of Grok Bots: who does what, the rules every bot follows, how work flows from "Trevor mentions something" to "PR merged and bot culled", and how Ona envs are managed.
 
 This repo is documentation plus **proposed** skills. Nothing here is installed automatically; EA installs the skills Trevor approves.
 
@@ -59,42 +59,20 @@ stateDiagram-v2
   Culled --> [*]
 ```
 
-### Daily cycle (Pacific time, workdays)
+### When bots work
 
-```mermaid
-sequenceDiagram
-  autonumber
-  participant R as EA routine (8:30 AM)
-  participant OJ as Ona Janitor
-  participant J as Jira / PR / Queue Janitor
-  participant I as Implementation bots
-  participant V as Review bots
-  participant S as Standing bots
-  participant T as Trevor
-  R->>R: Check calendar, skip only whole-day OOO
-  R->>OJ: Come online first: restart in-use envs, top up pool
-  OJ-->>R: Which envs are up for which bots
-  R->>J: Resume routines, Queue Janitor confirms queue is up
-  R->>I: Re-check PRs (merged? CI? reviews?), reclaim env, continue
-  R->>V: Re-check PR, culled if approved, merged/closed or ~3 days quiet
-  R->>S: Resume normal work
-  R->>T: Morning summary
-  Note over R,T: Work hours 8:30 AM to 6 PM PT
-  T->>R: "EOD" (or 6 PM PT safety-net routine)
-  R->>OJ: Stop (not delete) in-use envs
-  R->>I: Spin down: clean stopping point, pause routines, no new work
-```
+Bots have no set schedule: there is no daily up/down cycle (Trevor, Dec 16, 2026). Bots work whenever something wakes them: a message, a queue reply, or their PR's GitHub listener. Cost is controlled by idleness instead: Ona Janitor stops (not deletes) any Ona env with no activity for 3 hours, and a bot that needs a stopped env asks for it back. Anything that needs Trevor goes to the attention queue, so nobody pings him at odd hours.
 
 ## Map of this repo
 
 | Path | What's in it |
 |---|---|
-| [`rules/`](rules/) | The rules every bot follows: workspace rules, PR conventions, communication, attention queue, work hours, security and data. |
+| [`rules/`](rules/) | The rules every bot follows: workspace rules, PR conventions, communication, attention queue, when bots work, security and data. |
 | [`roles/`](roles/) | One file per role: responsibilities, inputs/outputs, finished-when, who it talks to. |
-| [`lifecycles/`](lifecycles/) | Step-by-step flows: bit intake, implementation, review, investigation, culling, daily up/down. |
+| [`lifecycles/`](lifecycles/) | Step-by-step flows: bit intake, implementation, review, investigation, culling. |
 | [`routines/`](routines/) | Every scheduled routine and listener, its trigger and what it does. |
 | [`bin/`](bin/) | Scripts bots run as they are, such as `pr-ready-check`, which checks a PR against the PR rules, and `render-team-rules`, which turns the rules block into the live `team-rules` skill. |
-| [`templates/`](templates/) | The briefs and broadcast messages EA sends when spinning bots up or down. |
+| [`templates/`](templates/) | The briefs EA sends when spinning bots up. |
 | [`skills/`](skills/) | Proposed `SKILL.md` files, in the same format as the live skill library. Not installed. (The live `team-rules` skill isn't here: it's generated from `templates/rules-block.md`.) |
 | [`NOTES.md`](NOTES.md) | Open questions and things this export couldn't confirm. |
 

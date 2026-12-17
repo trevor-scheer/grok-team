@@ -15,8 +15,6 @@ They're written generically: roles by name (the coordinator, Ona Janitor, Jira J
 | [draft-slack-review-request](draft-slack-review-request/SKILL.md) | Implementation bots | PR is blocked on a human review. |
 | [ona-env](ona-env/SKILL.md) | Any bot | Work needs the full stack. |
 | [cull-bot](cull-bot/SKILL.md) | Coordinator and finishing bots | Finished-when is met. |
-| [daily-come-online](daily-come-online/SKILL.md) | Coordinator and every bot | 8:30 AM PT resume. |
-| [daily-spin-down](daily-spin-down/SKILL.md) | Coordinator and every bot | EOD or 6 PM PT. |
 | [janitor-sweep](janitor-sweep/SKILL.md) | Janitors | Writing or running a recurring sweep. |
 | [qa-infra-deploy](qa-infra-deploy/SKILL.md) | Implementation bots | A VantaInc/obsidian branch needs a manual QA infra deploy (app, infra, or both). |
 | [merge-queue-babysit](merge-queue-babysit/SKILL.md) | Implementation bots | The human asked to keep requeueing a PR that the merge queue keeps removing for conflicts with PRs ahead of it. Has helper scripts. |

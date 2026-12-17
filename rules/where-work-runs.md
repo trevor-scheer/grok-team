@@ -10,9 +10,9 @@ Pick the lightest place that can actually validate the change.
 
 ## Using Ona
 
-1. Message Ona Janitor asking for an env for your bot. It hands one out from the warm pool (or returns the one you had yesterday) and tells you its id and name.
+1. Message Ona Janitor asking for an env for your bot. It hands one out from the warm pool (or returns the one you had before) and tells you its id and name.
 2. Work in it with `$HOME/.local/bin/ona environment ssh <env-id> -- <command>`. Address it only by id.
-3. Tell Ona Janitor when you're done, or at EOD if you won't need it overnight. Never delete envs yourself.
-4. In the morning, ask Ona Janitor to hand your env back; it keeps your workspace (even uncommitted changes) where it can.
+3. Tell Ona Janitor when you're done. Never delete envs yourself. Ona Janitor stops (not deletes) envs with no activity for 3 hours.
+4. When you need a stopped env again, ask Ona Janitor to hand it back; it keeps your workspace (even uncommitted changes) where it can.
 
 EA uses judgment and launches the standard flow without asking Trevor first. Trevor overrides per task ("these need full e2e validation, so Ona boxes please").

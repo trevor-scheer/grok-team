@@ -24,7 +24,7 @@ A janitor keeps a shared thing tidy so nobody else has to think about it. The us
 
 ## Routine rules
 
-- Pause at spin-down; resume on the morning message. At come-online, report overnight changes to the coordinator.
+- Run on your own schedule at any hour.
 - Respect scope the user set (for example "only work-org PRs", "leave the backlog alone", "ignore those old drafts").
 - Accept ownership updates from bots ("I own <PR URL>, send its failures to me") and handoffs between bots.
 - Never approve PRs, never post on GitHub as the user, never print credentials.
